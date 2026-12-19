@@ -322,7 +322,7 @@ def avro_json(s, v):
     if t == "array":
         return [avro_json(s["items"], x) for x in v]
     if t == "map":
-        return [[k, avro_json(s["values"], x)] for k, x in sorted(v.items())]
+        return [[k, avro_json(s["values"], x)] for k, x in v.items()]
     if t == "record":
         return {f["name"]: avro_json(f["type"], v[f["name"]]) for f in s["fields"]}
     if t == "float":
