@@ -255,3 +255,56 @@ func scalarText(f *gen.Field, s string) (string, error) {
 	}
 	return "", errText
 }
+
+// The canonical texts of contract/openapi.yaml (info.description) for the adapters of other implementations in
+// bench/adapt, so that every candidate's cells are written the same way.
+
+func FormatFloat(f float64, bits int) string { return formatFloat(f, bits) }
+
+func FormatDecimal(u *big.Int, scale int) string { return formatDecimal(u, scale) }
+
+func FormatTimestamp(v int64, unit string, zoned bool) string { return formatTimestamp(v, unit, zoned) }
+
+func FormatDate(days int64) string { return formatDate(days) }
+
+func ParseDecimal(f *gen.Field, s string) (*big.Int, error) { return parseDecimalText(f, s) }
+
+func ParseTimestamp(f *gen.Field, s string) (int64, error) { return parseTimestampText(f, s) }
+
+func ParseDate(s string) (int32, error) { return parseDateText(s) }
+
+func ValueOf(f *gen.Field, c gen.NilString) (any, error) {
+	v, err := valueOf(f, c)
+	if s, ok := v.(structVal); ok {
+		return []any(s), err
+	}
+	return v, err
+}
+
+func CellOf(f *gen.Field, v any) gen.NilString { return cellOf(f, toStruct(f, v)) }
+
+func toStruct(f *gen.Field, v any) any {
+	switch f.Type {
+	case TypeStruct:
+		fs, ok := v.([]any)
+		if !ok {
+			return v
+		}
+		out := make(structVal, len(fs))
+		for i := range fs {
+			out[i] = toStruct(&f.Fields[i], fs[i])
+		}
+		return out
+	case TypeList:
+		items, ok := v.([]any)
+		if !ok {
+			return v
+		}
+		out := make([]any, len(items))
+		for i := range items {
+			out[i] = toStruct(f.Item, items[i])
+		}
+		return out
+	}
+	return v
+}

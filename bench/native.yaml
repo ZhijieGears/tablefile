@@ -1,0 +1,6 @@
+# Candidates in other languages, measured natively (devkit README, bench/native.yaml).
+- {part: 字符集探测, candidate: chardetng, dir: native/chardetng, run: [./run.sh]}
+- {part: 字符集探测, candidate: charset-normalizer, run: [uv, run, --no-project, --python, "3.14", --with, charset-normalizer==3.5.3, --with, chardet==7.7.0, --with, clevercsv==0.8.5, python, -I, native/detect.py, charset-normalizer, 字符集探测]}
+- {part: 字符集探测, candidate: chardet, run: [uv, run, --no-project, --python, "3.14", --with, charset-normalizer==3.5.3, --with, chardet==7.7.0, --with, clevercsv==0.8.5, python, -I, native/detect.py, chardet, 字符集探测]}
+- {part: CSV 方言探测, candidate: clevercsv, run: [uv, run, --no-project, --python, "3.14", --with, charset-normalizer==3.5.3, --with, chardet==7.7.0, --with, clevercsv==0.8.5, python, -I, native/detect.py, clevercsv, CSV 方言探测]}
+- {part: CSV 方言探测, candidate: csv.Sniffer, run: [uv, run, --no-project, --python, "3.14", --with, charset-normalizer==3.5.3, --with, chardet==7.7.0, --with, clevercsv==0.8.5, python, -I, native/detect.py, csv.Sniffer, CSV 方言探测]}

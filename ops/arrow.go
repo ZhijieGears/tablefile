@@ -640,3 +640,22 @@ func appendArrow(b array.Builder, f *gen.Field, v any) error {
 	}
 	return err
 }
+
+func ArrowTableFile(t arrow.Table) ([]byte, error) {
+	var buf bytes.Buffer
+	w, err := ipc.NewFileWriter(&buf, ipc.WithSchema(t.Schema()))
+	if err != nil {
+		return nil, err
+	}
+	r := array.NewTableReader(t, 4096)
+	defer r.Release()
+	for r.Next() {
+		if err := w.Write(r.RecordBatch()); err != nil {
+			return nil, err
+		}
+	}
+	if err := w.Close(); err != nil {
+		return nil, err
+	}
+	return buf.Bytes(), nil
+}

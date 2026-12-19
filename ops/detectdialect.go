@@ -367,3 +367,13 @@ func DetectCSV(f gen.File, req *gen.DetectRequest, l Limits) (gen.DetectResult, 
 	}
 	return res, nil
 }
+
+func DetectCharset(b []byte, l Limits) string {
+	return resolveCharset(b, 0, l, newIssues(1)).enc.Name()
+}
+
+func DetectDialect(text string) (delimiter, quote, escape string, header bool) {
+	d := detectDialect(text, true, defaultDelimiters)
+	r := d.d.result("")
+	return r.Delimiter.Value, r.Quote.Value, r.Escape.Value, d.header
+}
