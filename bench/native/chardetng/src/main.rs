@@ -64,6 +64,20 @@ fn main() {
         .iter()
         .map(|c| base64::engine::general_purpose::STANDARD.decode(c["file"].as_str().unwrap()).unwrap())
         .collect();
+    if std::env::args().nth(1).as_deref() == Some("export") {
+        // tests/sources/chardetng-detect.json: the charset chardetng names for each case's file, the differential
+        // reference of 字符集探测 (launchpad gears/README.md section 2.4).
+        let entries: Vec<serde_json::Value> = cases
+            .iter()
+            .zip(&files)
+            .map(|(c, b)| serde_json::json!({"note": c["note"], "encoding": detect(b).name()}))
+            .collect();
+        let doc = serde_json::json!({"reference": {"name": "chardetng", "version": "1.0.0", "runtime": "Rust 1.99.1",
+            "settings": "EncodingDetector::new(Iso2022JpDetection::Allow), feed(all, true), guess(None, Utf8Detection::Allow); a byte order mark first (encoding_rs 0.8.44)"},
+            "entries": entries});
+        println!("{}", serde_json::to_string_pretty(&doc).unwrap());
+        return;
+    }
     let mut passed = 0;
     for (c, b) in cases.iter().zip(&files) {
         let got = detect(b);

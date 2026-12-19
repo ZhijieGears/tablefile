@@ -19,7 +19,9 @@ import (
 	"time"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
+	"github.com/ZhijieGears/gearkit/go/charset"
 	"go.yaml.in/yaml/v4"
+	"golang.org/x/text/transform"
 
 	"github.com/ZhijieGears/tablefile/gen"
 	"github.com/ZhijieGears/tablefile/internal/casejson"
@@ -342,5 +344,46 @@ func TestHostileFiles(t *testing.T) {
 				t.Errorf("%s: read as valid", path)
 			}
 		}
+	}
+}
+
+// The charsets detection gives decode every case's file as chardetng 1.0.0 does (tests/sources/chardetng-detect.json),
+// but for UTF-16 without a byte order mark, which chardetng 1.0.0 does not detect (its README: it only detects
+// legacy charsets and UTF-8) and the case's expected value, written as UTF-16LE, holds.
+func TestCharsetAgainstChardetng(t *testing.T) {
+	raw, err := os.ReadFile(filepath.Join("tests", "sources", "chardetng-detect.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var ref struct {
+		Entries []struct{ Note, Encoding string } `json:"entries"`
+	}
+	if err := json.Unmarshal(raw, &ref); err != nil {
+		t.Fatal(err)
+	}
+	f := readCases(t, filepath.Join("tests", "cases", "detect-csv.json"))
+	if len(ref.Entries) != len(f.Cases) {
+		t.Fatalf("%d entries for %d cases", len(ref.Entries), len(f.Cases))
+	}
+	decode := func(b []byte, name string) string {
+		e := charset.Lookup(name)
+		if s, n := charset.Sniff(b); s != 0 {
+			e, b = s, b[n:]
+		}
+		out, _, _ := transform.Bytes(e.NewDecoder(), b)
+		return string(out)
+	}
+	var differ []string
+	for i, c := range f.Cases {
+		s, _ := c["file"].(string)
+		b, _ := base64.StdEncoding.DecodeString(s)
+		got := ops.DetectCharset(b, ops.DefaultLimits())
+		if decode(b, got) != decode(b, ref.Entries[i].Encoding) {
+			differ = append(differ, fmt.Sprintf("%v: %s, chardetng %s", c["note"], got, ref.Entries[i].Encoding))
+		}
+	}
+	want := []string{"UTF-16LE without a byte order mark: UTF-16LE, chardetng UTF-8"}
+	if !slices.Equal(differ, want) {
+		t.Errorf("differences from chardetng:\n got  %v\n want %v", differ, want)
 	}
 }

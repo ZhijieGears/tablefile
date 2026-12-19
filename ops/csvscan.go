@@ -56,9 +56,9 @@ type csvScanner struct {
 
 const chunk = 64 << 10
 
-func newCSVScanner(src io.Reader, d dialect, multi charset.Encoding, exact bool, base int64, line int64, l Limits) *csvScanner {
+func newCSVScanner(src io.Reader, size int, d dialect, multi charset.Encoding, exact bool, base int64, line int64, l Limits) *csvScanner {
 	s := &csvScanner{
-		src: src, buf: make([]byte, chunk), d: d, multi: multi, exact: exact, base: base, line: line,
+		src: src, buf: make([]byte, min(max(size, 16), chunk)), d: d, multi: multi, exact: exact, base: base, line: line,
 		fieldMax: l.FieldBytes, fieldsMax: l.Fields,
 	}
 	for _, b := range []byte{'\r', '\n'} {
@@ -339,7 +339,7 @@ func (s *csvScanner) field(f int) []byte {
 // CountRecords scans RFC 4180 CSV in UTF-8 from r and counts its records, calling each every 100000 records: the
 // streaming core alone, for the memory test and the benchmarks of large files.
 func CountRecords(r io.Reader, each func()) (int64, error) {
-	s := newCSVScanner(r, dialect{delim: ',', quote: '"', quoting: true}, 0, true, 0, 1, DefaultLimits())
+	s := newCSVScanner(r, chunk, dialect{delim: ',', quote: '"', quoting: true}, 0, true, 0, 1, DefaultLimits())
 	var n int64
 	for s.next() {
 		if n++; n%100000 == 0 && each != nil {

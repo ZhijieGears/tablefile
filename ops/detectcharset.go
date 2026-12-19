@@ -74,6 +74,8 @@ var legacies = [...]legacy{
 	{charset.Macintosh, scriptLatin, western},
 }
 
+const scoreBytes = 64 << 10
+
 // detectCharset finds the charset of bytes without a byte order mark (contract/openapi.yaml, detectCsv).
 func detectCharset(s []byte, complete bool) fileCharset {
 	if e, ok := wideUnicode(s); ok {
@@ -99,8 +101,14 @@ func detectCharset(s []byte, complete bool) fileCharset {
 	var best, second scored
 	best.score, second.score = math.Inf(-1), math.Inf(-1)
 	var alternatives []scored
+	// The legacy charsets are scored on the first scoreBytes of the sample: enough text to tell them apart, while
+	// the 26 decodings of a whole 1 MiB sample would cost tens of milliseconds.
+	if len(s) > scoreBytes {
+		s, complete = s[:scoreBytes], false
+	}
+	buf := make([]byte, 0, 3*len(s)+16)
 	for _, c := range legacies {
-		sc := scoreDecoding(s, c, complete)
+		sc := scoreDecoding(s, c, complete, &buf)
 		alternatives = append(alternatives, scored{c.enc, sc})
 		if sc > best.score {
 			best, second = scored{c.enc, sc}, best
@@ -202,15 +210,7 @@ func hasFourByteGB(s []byte) bool {
 
 const neutral = "€«»‘’‚“”„–—…•°·\u00a0§¿¡ºª×÷‹›†‡™"
 
-func scoreDecoding(s []byte, c legacy, complete bool) float64 {
-	text, _, err := transform.Bytes(c.enc.NewDecoder(), s)
-	if err != nil {
-		return math.Inf(-1)
-	}
-	t := string(text)
-	if !complete {
-		t = strings.TrimSuffix(t, "\uFFFD")
-	}
+func scoreDecoding(s []byte, c legacy, complete bool, buf *[]byte) float64 {
 	high := 0
 	for _, b := range s {
 		if b >= 0x80 {
@@ -220,92 +220,183 @@ func scoreDecoding(s []byte, c legacy, complete bool) float64 {
 	if high == 0 {
 		return 0
 	}
-	score := 0.0
-	var prev rune
-	wordASCII, wordOther, wordInnerUpper, wordForeign := 0, 0, 0, 0
-	vowels, letters := 0, 0
-	endWord := func() {
-		if wordOther >= 2 && wordOther > 2*wordASCII && c.script == scriptLatin {
-			score -= 1.5 * float64(wordOther)
+	sc := scorer{c: c}
+	if multiByte(c.enc) == 0 {
+		var table [128]rune
+		var high128 [128]byte
+		for i := range high128 {
+			high128[i] = byte(0x80 + i)
 		}
-		if wordASCII > 0 && wordForeign > 0 {
-			score -= 3 * float64(wordForeign)
+		out := (*buf)[:0]
+		out, _, err := transform.Append(c.enc.NewDecoder(), out, high128[:])
+		if err != nil {
+			return math.Inf(-1)
 		}
-		score -= 2 * float64(wordInnerUpper)
-		wordASCII, wordOther, wordInnerUpper, wordForeign = 0, 0, 0, 0
+		*buf = out
+		k := 0
+		for _, r := range string(out) {
+			if k < 128 {
+				table[k] = r
+			}
+			k++
+		}
+		var infos [128]runeInfo
+		var known [128]bool
+		for _, b := range s {
+			if b < 0x80 {
+				sc.ascii(rune(b))
+				continue
+			}
+			i := b - 0x80
+			if !known[i] {
+				infos[i], known[i] = classify(table[i], c), true
+			}
+			sc.other(infos[i])
+		}
+		return sc.finish(high)
 	}
-	cjkRun, cjkRuns, spacedCJK := 0, 0, 0
-	for _, r := range t {
+	out := (*buf)[:0]
+	out, _, err := transform.Append(c.enc.NewDecoder(), out, s)
+	if err != nil {
+		return math.Inf(-1)
+	}
+	*buf = out
+	if !complete && len(out) >= 3 && string(out[len(out)-3:]) == "\uFFFD" {
+		out = out[:len(out)-3]
+	}
+	for i := 0; i < len(out); {
+		r, n := rune(out[i]), 1
+		if r >= utf8.RuneSelf {
+			r, n = utf8.DecodeRune(out[i:])
+		}
+		i += n
 		if r < 0x80 {
-			if unicode.IsLetter(r) {
-				wordASCII++
-			} else {
-				endWord()
-			}
-			if r == ' ' && cjkRun > 0 {
-				spacedCJK++
-			}
-			if cjkRun > 0 && r != ' ' {
-				cjkRuns++
-				cjkRun = 0
-			}
-			prev = r
+			sc.ascii(r)
 			continue
 		}
-		score += scoreRune(r, c)
-		if isCJK(r) {
-			cjkRun++
-		} else if cjkRun > 0 {
-			cjkRuns++
-			cjkRun = 0
-		}
-		if unicode.IsLetter(r) && !isCJK(r) {
-			if unicode.IsUpper(r) && unicode.IsLetter(prev) && !isCJK(prev) {
-				wordInnerUpper++
-			}
-			wordOther++
-			if !unicode.Is(unicode.Latin, r) {
-				wordForeign++
-			}
-			if unicode.Is(unicode.Cyrillic, r) {
-				letters++
-				if strings.ContainsRune("аеёиоуыэюяіїєАЕЁИОУЫЭЮЯІЇЄ", r) {
-					vowels++
-				}
-			}
-		} else {
-			endWord()
-		}
-		prev = r
+		sc.other(classify(r, c))
 	}
-	endWord()
+	return sc.finish(high)
+}
+
+type runeInfo struct {
+	score                       float64
+	cjk, letter, upper, foreign bool
+	cyrillic, vowel             bool
+}
+
+func classify(r rune, c legacy) runeInfo {
+	cjk := isCJK(r)
+	in := runeInfo{score: scoreRune(r, c), cjk: cjk, letter: !cjk && unicode.IsLetter(r)}
+	if in.letter {
+		in.upper = unicode.IsUpper(r)
+		in.foreign = !unicode.Is(unicode.Latin, r)
+		in.cyrillic = unicode.Is(unicode.Cyrillic, r)
+		in.vowel = in.cyrillic && strings.ContainsRune("аеёиоуыэюяіїєАЕЁИОУЫЭЮЯІЇЄ", r)
+	}
+	return in
+}
+
+// scorer adds up the scores of one decoding and the word and run patterns of ./README.md section 字符集's detection.
+type scorer struct {
+	c                                                 legacy
+	score                                             float64
+	prevLetter                                        bool
+	wordASCII, wordOther, wordInnerUpper, wordForeign int
+	vowels, letters                                   int
+	cjkRun, cjkRuns, spacedCJK                        int
+}
+
+func (s *scorer) endWord() {
+	if s.wordOther >= 2 && s.wordOther > 2*s.wordASCII && s.c.script == scriptLatin {
+		s.score -= 1.5 * float64(s.wordOther)
+	}
+	if s.wordASCII > 0 && s.wordForeign > 0 {
+		s.score -= 3 * float64(s.wordForeign)
+	}
+	s.score -= 2 * float64(s.wordInnerUpper)
+	s.wordASCII, s.wordOther, s.wordInnerUpper, s.wordForeign = 0, 0, 0, 0
+}
+
+func (s *scorer) ascii(r rune) {
+	letter := r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z'
+	if letter {
+		s.wordASCII++
+	} else {
+		s.endWord()
+	}
+	if r == ' ' && s.cjkRun > 0 {
+		s.spacedCJK++
+	}
+	if s.cjkRun > 0 && r != ' ' {
+		s.cjkRuns++
+		s.cjkRun = 0
+	}
+	s.prevLetter = letter
+}
+
+func (s *scorer) other(in runeInfo) {
+	s.score += in.score
+	if in.cjk {
+		s.cjkRun++
+	} else if s.cjkRun > 0 {
+		s.cjkRuns++
+		s.cjkRun = 0
+	}
+	if in.letter {
+		if in.upper && s.prevLetter {
+			s.wordInnerUpper++
+		}
+		s.wordOther++
+		if in.foreign {
+			s.wordForeign++
+		}
+		if in.cyrillic {
+			s.letters++
+			if in.vowel {
+				s.vowels++
+			}
+		}
+	} else {
+		s.endWord()
+	}
+	s.prevLetter = in.letter
+}
+
+func (s *scorer) finish(high int) float64 {
+	s.endWord()
 	// About two letters in five of Russian, Ukrainian and Bulgarian text are vowels (Wikipedia, "Russian
 	// alphabet", letter frequencies); a decoding in another Cyrillic charset mixes them at random, with far fewer.
-	if c.script == scriptCyrillic && letters >= 8 && float64(vowels) < 0.25*float64(letters) {
-		score -= 1.5 * float64(letters)
+	if s.c.script == scriptCyrillic && s.letters >= 8 && float64(s.vowels) < 0.25*float64(s.letters) {
+		s.score -= 1.5 * float64(s.letters)
 	}
-	if cjkRun > 0 {
-		cjkRuns++
+	if s.cjkRun > 0 {
+		s.cjkRuns++
 	}
-	// Chinese and Japanese are written without spaces between words, Korean with them (Wikipedia, "Word divider"): many CJK runs parted by
-	// spaces speak against the first two, long unspaced runs against Korean.
-	if cjkRuns > 4 {
-		ratio := float64(spacedCJK) / float64(cjkRuns)
-		switch c.script { //nolint:exhaustive // the alphabets score Han characters below
+	// Chinese and Japanese are written without spaces between words, Korean with them (Wikipedia, "Word
+	// divider"): many CJK runs parted by spaces speak against the first two, long unspaced runs against Korean.
+	if s.cjkRuns > 4 {
+		ratio := float64(s.spacedCJK) / float64(s.cjkRuns)
+		switch s.c.script { //nolint:exhaustive // only the CJK scripts have runs
 		case scriptHans, scriptHant, scriptJapanese:
 			if ratio > 0.3 {
-				score -= ratio * float64(high) / 2
+				s.score -= ratio * float64(high) / 2
 			}
 		case scriptKorean:
 			if ratio < 0.1 {
-				score -= float64(high) / 4
+				s.score -= float64(high) / 4
 			}
 		}
 	}
-	return score / float64(high)
+	return s.score / float64(high)
 }
 
 func isCJK(r rune) bool {
+	if r >= 0x4E00 && r <= 0x9FFF || r >= 0xAC00 && r <= 0xD7A3 || r >= 0x3041 && r <= 0x3096 || r >= 0x30A1 && r <= 0x30FA {
+		// The common blocks (CJK Unified Ideographs, Hangul Syllables, Hiragana, Katakana; Unicode 16.0 chapter
+		// 18) before the full tables.
+		return true
+	}
 	return unicode.Is(unicode.Han, r) || unicode.Is(unicode.Hangul, r) || unicode.Is(unicode.Hiragana, r) ||
 		unicode.Is(unicode.Katakana, r)
 }
@@ -336,9 +427,9 @@ func scoreRune(r rune, c legacy) float64 {
 		return -10
 	case r < 0xA0:
 		return -5
-	case strings.ContainsRune(neutral, r):
+	case r < 0x2200 && strings.ContainsRune(neutral, r):
 		return 0
-	case unicode.Is(unicode.Han, r):
+	case r >= 0x4E00 && r <= 0x9FFF || r >= 0x2E80 && unicode.Is(unicode.Han, r):
 		hans, hant, joyo := hanTiers(r)
 		switch c.script { //nolint:exhaustive // the alphabets score kana below
 		case scriptHans:

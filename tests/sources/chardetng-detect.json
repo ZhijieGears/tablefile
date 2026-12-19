@@ -1,0 +1,126 @@
+{
+  "entries": [
+    {
+      "encoding": "windows-1252",
+      "note": "en/fr/de/es in windows-1252, delimiter \",\""
+    },
+    {
+      "encoding": "windows-1250",
+      "note": "pl/cs in windows-1250, delimiter \";\""
+    },
+    {
+      "encoding": "ISO-8859-2",
+      "note": "pl in iso-8859-2, delimiter \"\\t\""
+    },
+    {
+      "encoding": "windows-1251",
+      "note": "ru in windows-1251, delimiter \"|\""
+    },
+    {
+      "encoding": "KOI8-U",
+      "note": "ru in koi8-r, delimiter \",\""
+    },
+    {
+      "encoding": "KOI8-U",
+      "note": "uk in koi8-u, delimiter \",\""
+    },
+    {
+      "encoding": "IBM866",
+      "note": "ru in ibm866, delimiter \";\""
+    },
+    {
+      "encoding": "windows-1253",
+      "note": "el in windows-1253, delimiter \"\\t\""
+    },
+    {
+      "encoding": "windows-1254",
+      "note": "tr in windows-1254, delimiter \"|\""
+    },
+    {
+      "encoding": "windows-1255",
+      "note": "he in windows-1255, delimiter \",\""
+    },
+    {
+      "encoding": "windows-1256",
+      "note": "ar in windows-1256, delimiter \",\""
+    },
+    {
+      "encoding": "windows-1257",
+      "note": "lt/lv in windows-1257, delimiter \";\""
+    },
+    {
+      "encoding": "windows-1258",
+      "note": "vi in windows-1258, delimiter \"\\t\""
+    },
+    {
+      "encoding": "windows-874",
+      "note": "th in windows-874, delimiter \"|\""
+    },
+    {
+      "encoding": "GBK",
+      "note": "zh-Hans in gbk, delimiter \",\""
+    },
+    {
+      "encoding": "GBK",
+      "note": "zh-Hans in gb18030, delimiter \",\""
+    },
+    {
+      "encoding": "Big5",
+      "note": "zh-Hant in big5, delimiter \";\""
+    },
+    {
+      "encoding": "Shift_JIS",
+      "note": "ja in shift_jis, delimiter \"\\t\""
+    },
+    {
+      "encoding": "EUC-JP",
+      "note": "ja in euc-jp, delimiter \"|\""
+    },
+    {
+      "encoding": "EUC-KR",
+      "note": "ko in euc-kr, delimiter \",\""
+    },
+    {
+      "encoding": "UTF-8",
+      "note": "ASCII only: UTF-8 by default"
+    },
+    {
+      "encoding": "UTF-8",
+      "note": "valid UTF-8 without a byte order mark"
+    },
+    {
+      "encoding": "UTF-8",
+      "note": "UTF-8 with a byte order mark"
+    },
+    {
+      "encoding": "UTF-16LE",
+      "note": "UTF-16LE with a byte order mark"
+    },
+    {
+      "encoding": "UTF-8",
+      "note": "UTF-16LE without a byte order mark"
+    },
+    {
+      "encoding": "GBK",
+      "note": "gb18030 with its byte order mark 84 31 95 33"
+    },
+    {
+      "encoding": "UTF-8",
+      "note": "UTF-8 declared as windows-1252"
+    },
+    {
+      "encoding": "Shift_JIS",
+      "note": "declared and right"
+    },
+    {
+      "encoding": "UTF-8",
+      "note": "RFC 4180 section 2 rules 6 and 7"
+    }
+  ],
+  "reference": {
+    "name": "chardetng",
+    "runtime": "Rust 1.99.1",
+    "settings": "EncodingDetector::new(Iso2022JpDetection::Allow), feed(all, true), guess(None, Utf8Detection::Allow); a byte order mark first (encoding_rs 0.8.44)",
+    "version": "1.0.0"
+  }
+}

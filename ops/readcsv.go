@@ -455,7 +455,7 @@ type csvReading struct {
 
 func (r *csvReading) scanner(offset, line, record int64) *csvScanner {
 	src, multi, exact := textReader(r.b, r.cs, offset)
-	s := newCSVScanner(src, r.d, multi, exact, offset, line, r.l)
+	s := newCSVScanner(src, len(r.b)-int(offset)+8, r.d, multi, exact, offset, line, r.l)
 	s.records = record - 1
 	return s
 }

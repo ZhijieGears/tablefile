@@ -34,6 +34,7 @@ func detectDialect(text string, complete bool, delimiters string) detected {
 		return detected{d: dialect{delim: ',', quote: '"', quoting: true}}
 	}
 	var best detected
+	var bestRecs [][]string
 	bestScore := -1.0
 	quotes := []byte{0}
 	for _, q := range []byte{'"', '\''} {
@@ -65,7 +66,7 @@ func detectDialect(text string, complete bool, delimiters string) detected {
 				score := patternScore(recs) * typeScore(recs)
 				if score > bestScore+1e-12 || bestScore < 0 {
 					bestScore = score
-					best = detected{d: d, ok: len(recs) > 0, fields: modeLength(recs)}
+					best, bestRecs = detected{d: d, ok: len(recs) > 0, fields: modeLength(recs)}, recs
 					if len(recs) > 0 {
 						best.confidence = min(1, score/float64(len(recs)))
 					}
@@ -79,7 +80,7 @@ func detectDialect(text string, complete bool, delimiters string) detected {
 			best.d.quote = '\''
 		}
 	}
-	best.header = detectHeader(sampleRecords(text, true, best.d))
+	best.header = detectHeader(bestRecs)
 	return best
 }
 
@@ -97,7 +98,7 @@ func cutText(text string, complete bool) string {
 
 func sampleRecords(text string, complete bool, d dialect) [][]string {
 	text = cutText(text, complete)
-	s := newCSVScanner(strings.NewReader(text), d, 0, true, 0, 1, DefaultLimits())
+	s := newCSVScanner(strings.NewReader(text), len(text)+8, d, 0, true, 0, 1, DefaultLimits())
 	var out [][]string
 	for s.next() && len(out) < 5000 {
 		rec := make([]string, len(s.rec.ends))
