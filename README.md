@@ -50,9 +50,10 @@
   - Parquet 读、写：apache/arrow-go 的 pqarrow 读 parquet-testing 的 17 个文件 14 个一致，但初始化分配约 1.1 MB（超过 gearcheck 的总额度）并带进 gRPC；xitongsys/parquet-go 停止维护。页用 parquet-go/parquet-go 读写，模式映射、记录拼装与限额自己写；读出的格子与 pyarrow 26.0.1 逐个一致，写出的文件 pyarrow 读回一致。
   - Arrow IPC：apache/arrow-go 是 Go 里唯一的实现，自己写的建在它上面。
   - Avro：容器与二进制编码自己写。twmb/avro 把 map 当 Go 的 map，条目顺序随机，同一张表每次写出不同的字节（补了一个乱序 map 的用例，它只过 1/5）；hamba/avro 有三个未修的漏洞，local-timestamp 按主机时区换算；linkedin/goavro 不认 local-timestamp 与 zstd。
-- **计时的部分**（按识别率比；读数见 `candidates.yaml`，原始输出在 `bench/results/`，性能电源模式，别的程序约占 0.1 个核）：
-  - 字符集探测：选自己写的。识别率最高（29/29；chardetng 28/29，不认不带 BOM 的 UTF-16；chardet 7.7.0 27/29；charset-normalizer 25/29；wlynxg/chardet 21/29）。chardetng 快得多（原生 26–37 µs），但要编成 WASM 作为数据包发布；一个文件只探测一次，这几十微秒相对读文件本身可以忽略。计时后按剖析改过（单字节字符集每个字节值只分类一次、解码进同一块缓冲、只在样本前 64 KiB 上打分），本机未计时的基准从约 250 µs、26.7 KB 降到约 119 µs、8.1 KB，待重测。chardetng 是差分参照（`tests/sources/chardetng-detect.json`）。
-  - CSV 方言探测：选自己写的。自己写的、wildcsv、csv-nose 识别率都是 29/29（clevercsv、csv.Sniffer 26/29）。计时的那一轮 wildcsv 更快、更省（85 µs、148 µs CPU、94 KB，对 97 µs、234 µs CPU、283 KB）；剖析显示自己写的时间多花在垃圾回收上，原因是每个候选方言都开一块 64 KiB 的缓冲。改成按文字长度开、最好方言的记录留给表头判断之后，本机未计时的基准约 46 µs、56 µs CPU、17.6 KB，待重测。csv-nose 墙钟 77 µs，但 CPU 约 690 µs（多线程），还要 WASM 交付。wildcsv 是差分参照。
+- **计时的部分**（按识别率比；读数见 `candidates.yaml`）：
+  - 字符集探测：选自己写的。识别率最高（29/29；chardetng 28/29，不认不带 BOM 的 UTF-16；chardet 7.7.0 27/29；charset-normalizer 25/29；wlynxg/chardet 21/29）。每个文件 118 µs、123 µs CPU、分配 8.1 KB（按剖析改过之后；之前 252 µs、26.7 KB）。chardetng 快约 4 倍（原生 27–38 µs），但要编成 WASM 作为数据包发布；一个文件只探测一次，这点差距相对读文件可以忽略，所以也不把分类表预先生成成常量。chardetng 是差分参照（`tests/sources/chardetng-detect.json`）。
+  - CSV 方言探测：选自己写的。自己写的、wildcsv、csv-nose 识别率都是 29/29（clevercsv、csv.Sniffer 26/29）。自己写的每个文件 45.5 µs、56 µs CPU、分配 17.6 KB，wildcsv 85 µs、150 µs CPU、94 KB；改之前自己写的每个候选方言都开一块 64 KiB 的缓冲，是 97 µs、234 µs CPU、283 KB。csv-nose 墙钟 77 µs，但 CPU 约 690 µs（多线程），还要 WASM 交付。wildcsv 是差分参照。
+  - 读数的原始输出在 `bench/results/2026-12-19-8240384` 与 `bench/results/2026-12-19-663015f`（性能电源模式，别的程序约占 0.1 个核）。加载 147 µs：这个 Gear 没有加载单位。
 - **什么时候该复测**：Go、parquet-go、arrow-go 或 twmb/avro 换大版本，或 chardetng、clevercsv 有新版本时；pyarrow、fastavro 换大版本时重跑 `tests/sources/reference.sh` 再看差别。
 
 用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`；报“可以测了”之前跑 `gearbench -check <部分名>…`。`bench/` 的分工：
