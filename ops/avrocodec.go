@@ -73,7 +73,9 @@ func (r *avroReader) blocks(each func() error) error {
 			return nil
 		}
 		if n < 0 {
-			n = -n
+			if n = -n; n < 0 {
+				return errAvro
+			}
 			if _, err := r.long(); err != nil {
 				return err
 			}

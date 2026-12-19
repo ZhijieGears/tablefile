@@ -509,6 +509,10 @@ func (c *columnRows) next() ([]parquet.Value, error) {
 		if len(c.row) > 0 && v.RepetitionLevel() == 0 {
 			return c.row, nil
 		}
+		if len(c.row) == 0 && v.RepetitionLevel() != 0 {
+			// A record starts at repetition level 0 ("Dremel" (2010), section 4.2).
+			return nil, errors.New("a record starts at a repetition level other than 0")
+		}
 		c.row = append(c.row, v)
 		c.i++
 	}

@@ -16,6 +16,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	gearkit "github.com/ZhijieGears/gearkit/go"
 	"go.yaml.in/yaml/v4"
@@ -297,5 +298,49 @@ func TestHanTableIsCurrent(t *testing.T) {
 	want, err := os.ReadFile(filepath.Join("ops", "han.go"))
 	if err != nil || string(got) != string(want) {
 		t.Error("ops/han.go is not what internal/genhan writes: go run ./internal/genhan internal/genhan/unihan.txt ops/han.go")
+	}
+}
+
+// The untrusted-input corpora of tests/data/hostile (sources.json: parquet-testing bad_data and the clusterfuzz
+// cases of arrow-testing) read to a result, none to an error, a panic or past a 10 s deadline; the files of
+// parquet-testing bad_data that pyarrow 26.0.1 refuses are not valid (it reads ARROW-GH-43605.parquet, a dictionary
+// page of bit width 0 over a one-entry dictionary, and so does this Gear).
+func TestHostileFiles(t *testing.T) {
+	g := newGear(t, "")
+	for _, dir := range []string{"parquet-bad", "parquet-fuzz", "ipc-fuzz", "csv-fuzz", "avro"} {
+		files, err := filepath.Glob(filepath.Join("tests", "data", "hostile", dir, "*"))
+		if err != nil || len(files) == 0 {
+			t.Fatalf("%s: %v", dir, err)
+		}
+		for _, path := range files {
+			if strings.HasSuffix(path, ".json") {
+				continue
+			}
+			b, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+			var valid bool
+			if dir == "csv-fuzz" {
+				r, err := g.ReadCsv(ctx, &gen.ReadCsvRequest{Files: gen.Files{file(b)}})
+				if err != nil {
+					t.Errorf("%s: %v", path, err)
+				} else {
+					valid = r.Results[0].Valid
+				}
+			} else {
+				r, err := g.ReadTable(ctx, &gen.ReadTableRequest{Files: gen.Files{file(b)}})
+				if err != nil {
+					t.Errorf("%s: %v", path, err)
+				} else {
+					valid = r.Results[0].Valid
+				}
+			}
+			cancel()
+			if dir == "parquet-bad" && valid && filepath.Base(path) != "ARROW-GH-43605.parquet" {
+				t.Errorf("%s: read as valid", path)
+			}
+		}
 	}
 }

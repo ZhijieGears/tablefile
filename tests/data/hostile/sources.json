@@ -1,0 +1,886 @@
+{
+ "description": "Untrusted-input corpora the hostile-input tests read (behavior_test.go TestHostileFiles, ops/avrocodec_test.go): parquet-testing bad_data, arrow-testing's clusterfuzz cases (Parquet under 5 KB, IPC streams under 20 KB, CSV under 20 KB) and Avro's share/test/data, fetched 2026-12-19. All are Apache-2.0 (the repositories' LICENSE).",
+ "license": "Apache-2.0",
+ "files": {
+  "avro/binary-rejections.json": {
+   "source": "https://github.com/apache/avro/tree/main/share/test/data/binary-rejections.json",
+   "sha256": "37c94cc805245155fe2045f224c90de81707d911904c3825f8302a8bacef6f57",
+   "bytes": 3208
+  },
+  "avro/syncInMeta.avro": {
+   "source": "https://github.com/apache/avro/tree/main/share/test/data/syncInMeta.avro",
+   "sha256": "e93c13df236563d85da309754f459b186b42d89d35fc5403a9ebaa20fab3a633",
+   "bytes": 22609
+  },
+  "avro/test.avro12": {
+   "source": "https://github.com/apache/avro/tree/main/share/test/data/test.avro12",
+   "sha256": "b556a6a0b1d6742430e752eeac1ec67388f45767ac6cb2cb4cb2c7f02340aa9a",
+   "bytes": 3120
+  },
+  "avro/weather-sorted.avro": {
+   "source": "https://github.com/apache/avro/tree/main/share/test/data/weather-sorted.avro",
+   "sha256": "b79d3effa80f19b4f79417db7f8d5ffd4e05ddcc52ec08869652ca73f0b3c28a",
+   "bytes": 335
+  },
+  "csv-fuzz/clusterfuzz-testcase-minimized-arrow-csv-fuzz-4523557272223744": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/csv/fuzzing/clusterfuzz-testcase-minimized-arrow-csv-fuzz-4523557272223744",
+   "sha256": "8811bfb1be47744b2d697e607a1f9fd0c067e656feadc42cbb70a0995054bcf8",
+   "bytes": 14
+  },
+  "csv-fuzz/clusterfuzz-testcase-minimized-arrow-csv-fuzz-5003506164760576": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/csv/fuzzing/clusterfuzz-testcase-minimized-arrow-csv-fuzz-5003506164760576",
+   "sha256": "3ec91a89b93a9a41bf2b5eada5f3648c5fe259e3c566b2e12e7a431d9d6cdc02",
+   "bytes": 73
+  },
+  "csv-fuzz/clusterfuzz-testcase-minimized-arrow-csv-fuzz-5085419734892544": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/csv/fuzzing/clusterfuzz-testcase-minimized-arrow-csv-fuzz-5085419734892544",
+   "sha256": "372d0c4cd15df6c0066693f9f87dd335598bbb91dad68efa854014c6f662151a",
+   "bytes": 2019
+  },
+  "csv-fuzz/clusterfuzz-testcase-minimized-arrow-csv-fuzz-5308706540814336": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/csv/fuzzing/clusterfuzz-testcase-minimized-arrow-csv-fuzz-5308706540814336",
+   "sha256": "04c9efe9a87b5139c431f52e53a9b414c6514daab251b775f7c278659f5fe92c",
+   "bytes": 16609
+  },
+  "csv-fuzz/clusterfuzz-testcase-minimized-arrow-csv-fuzz-6261070185693184": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/csv/fuzzing/clusterfuzz-testcase-minimized-arrow-csv-fuzz-6261070185693184",
+   "sha256": "e679a4f20d9f52cb4c1f642137e18b162119b658565bdcd4c9becae9f2fcd431",
+   "bytes": 10424
+  },
+  "ipc-fuzz/clusterfuzz-testcase-arrow-ipc-stream-fuzz-4561555323944960": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-arrow-ipc-stream-fuzz-4561555323944960",
+   "sha256": "f25de98dd2847dfc648094bd4d9341f9affcb71c036f3ba6b780e1211696a805",
+   "bytes": 18819
+  },
+  "ipc-fuzz/clusterfuzz-testcase-arrow-ipc-stream-fuzz-4895056843112448": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-arrow-ipc-stream-fuzz-4895056843112448",
+   "sha256": "76dfca3d1d9bd82af34ae9bccbb7adacb563f6dd579e5e7a0a6aa139fdafe7a6",
+   "bytes": 554
+  },
+  "ipc-fuzz/clusterfuzz-testcase-arrow-ipc-stream-fuzz-4904988668854272": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-arrow-ipc-stream-fuzz-4904988668854272",
+   "sha256": "f8b9b40d88e928119af6fec58d6b2cb184a0f54cad8ac0242018f5ce18a14e7b",
+   "bytes": 6062
+  },
+  "ipc-fuzz/clusterfuzz-testcase-arrow-ipc-stream-fuzz-5077390980284416": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-arrow-ipc-stream-fuzz-5077390980284416",
+   "sha256": "21b5a946da43c8d5f35952b84fe6a1b6d91810945b5ae82e0770ae89d23ca17e",
+   "bytes": 635
+  },
+  "ipc-fuzz/clusterfuzz-testcase-arrow-ipc-stream-fuzz-5085285868371968": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-arrow-ipc-stream-fuzz-5085285868371968",
+   "sha256": "777273289613cd52c7c584aa5cc3d7417fd95ad02422eb05e5ac48fe1560909b",
+   "bytes": 2223
+  },
+  "ipc-fuzz/clusterfuzz-testcase-arrow-ipc-stream-fuzz-5151909853528064": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-arrow-ipc-stream-fuzz-5151909853528064",
+   "sha256": "36c982af5ee439d122819d0b15fa3531676500f27b133bf76771d02e0188a4d6",
+   "bytes": 3928
+  },
+  "ipc-fuzz/clusterfuzz-testcase-arrow-ipc-stream-fuzz-5183543628791808": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-arrow-ipc-stream-fuzz-5183543628791808",
+   "sha256": "c7827a4809fbd31c6b9320965102b4bcfc61965d40e2f457d9266a15917cc997",
+   "bytes": 1132
+  },
+  "ipc-fuzz/clusterfuzz-testcase-arrow-ipc-stream-fuzz-5435281763467264": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-arrow-ipc-stream-fuzz-5435281763467264",
+   "sha256": "5dcc1bb4fab3125d99350c954828c381d55152d41f3d7b8121dbf88648454beb",
+   "bytes": 1218
+  },
+  "ipc-fuzz/clusterfuzz-testcase-arrow-ipc-stream-fuzz-5634103970103296": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-arrow-ipc-stream-fuzz-5634103970103296",
+   "sha256": "9604df1b1eddf7bb1254455be28cbe95d2a2798c46f475e0a4e3799e4873a1cc",
+   "bytes": 1581
+  },
+  "ipc-fuzz/clusterfuzz-testcase-arrow-ipc-stream-fuzz-5651311318269952": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-arrow-ipc-stream-fuzz-5651311318269952",
+   "sha256": "067b5fb269d597cd16d1231d959439f257cfa685e0ef3e77d9e815deac7d89c8",
+   "bytes": 1398
+  },
+  "ipc-fuzz/clusterfuzz-testcase-arrow-ipc-stream-fuzz-5675895545397248": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-arrow-ipc-stream-fuzz-5675895545397248",
+   "sha256": "2c8a6493fedc0b0e0eedfc2a26daafdf27a64c371923af2c373587ca098f601d",
+   "bytes": 18481
+  },
+  "ipc-fuzz/clusterfuzz-testcase-arrow-ipc-stream-fuzz-5677954426994688": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-arrow-ipc-stream-fuzz-5677954426994688",
+   "sha256": "ee1d9cc60bde9657ff86d77001b38295e40fa75b7e9ad1c3d99284880956a2c2",
+   "bytes": 1134
+  },
+  "ipc-fuzz/clusterfuzz-testcase-arrow-ipc-stream-fuzz-5682204130934784": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-arrow-ipc-stream-fuzz-5682204130934784",
+   "sha256": "f39daa27da7561f0e86969a2555036a552b40f9abfc094b75966c577f5ee5a48",
+   "bytes": 2162
+  },
+  "ipc-fuzz/clusterfuzz-testcase-arrow-ipc-stream-fuzz-5719752899297280": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-arrow-ipc-stream-fuzz-5719752899297280",
+   "sha256": "c4848bd77ac9c9c486e9205239e4f455c78c6886b8eae417fb343ec08e538d1f",
+   "bytes": 923
+  },
+  "ipc-fuzz/clusterfuzz-testcase-arrow-ipc-stream-fuzz-5738372907925504": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-arrow-ipc-stream-fuzz-5738372907925504",
+   "sha256": "7c8dbebf528686de5c2ff56d69d412bb80d64e156c70256f83ba9594170d1f92",
+   "bytes": 2529
+  },
+  "ipc-fuzz/clusterfuzz-testcase-arrow-ipc-stream-fuzz-5756862809243648": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-arrow-ipc-stream-fuzz-5756862809243648",
+   "sha256": "0778ec5d690b2f78ad07de33d808ddfa63bd1568b37201b204bfde510fb86159",
+   "bytes": 1382
+  },
+  "ipc-fuzz/clusterfuzz-testcase-arrow-ipc-stream-fuzz-5768423720353792": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-arrow-ipc-stream-fuzz-5768423720353792",
+   "sha256": "130050736d4410193c3fde648ec0f3006c50b886e0284cef172d731a96b1587f",
+   "bytes": 1311
+  },
+  "ipc-fuzz/clusterfuzz-testcase-arrow-ipc-stream-fuzz-5837681544396800": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-arrow-ipc-stream-fuzz-5837681544396800",
+   "sha256": "84b543fca341703e8d9ddcd4ac817b64552df464aea2443a209f6ad0a141ee38",
+   "bytes": 8388
+  },
+  "ipc-fuzz/clusterfuzz-testcase-arrow-ipc-stream-fuzz-6232191822725120": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-arrow-ipc-stream-fuzz-6232191822725120",
+   "sha256": "ee6c9fb6413e0c596552cd7a4fab5001b2312a96debe10b296e5d45a843b05dd",
+   "bytes": 1006
+  },
+  "ipc-fuzz/clusterfuzz-testcase-arrow-ipc-stream-fuzz-6234449985142784": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-arrow-ipc-stream-fuzz-6234449985142784",
+   "sha256": "837d0a414ce4c66a75d2ee1bff6edc8e43cfdbd0fd1ce6ce10c4fa223de22784",
+   "bytes": 3022
+  },
+  "ipc-fuzz/clusterfuzz-testcase-arrow-ipc-stream-fuzz-6245758969577472": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-arrow-ipc-stream-fuzz-6245758969577472",
+   "sha256": "2015e096bbbe97ce87a1c30081e1240ee4b44ff48f8b9d9593704946a016bf81",
+   "bytes": 9779
+  },
+  "ipc-fuzz/clusterfuzz-testcase-arrow-ipc-stream-fuzz-6254629906808832": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-arrow-ipc-stream-fuzz-6254629906808832",
+   "sha256": "f89dab3415a578c5bc08bce7ad258f2f604cd048ff911b33c64c8a3938c9463f",
+   "bytes": 1632
+  },
+  "ipc-fuzz/clusterfuzz-testcase-arrow-ipc-stream-fuzz-6311624808595456.fuzz": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-arrow-ipc-stream-fuzz-6311624808595456.fuzz",
+   "sha256": "ca52c8d1c63602151b989bce1afaa96dff245dfd52a0ffcfb62fac97e444e23d",
+   "bytes": 1134
+  },
+  "ipc-fuzz/clusterfuzz-testcase-arrow-ipc-stream-fuzz-6321355259904000": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-arrow-ipc-stream-fuzz-6321355259904000",
+   "sha256": "1529725a96a72660ba5edbb5289fdc77471cc1c9d84bc3090ad96be6e994c96b",
+   "bytes": 751
+  },
+  "ipc-fuzz/clusterfuzz-testcase-arrow-ipc-stream-fuzz-6321882936901632": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-arrow-ipc-stream-fuzz-6321882936901632",
+   "sha256": "559f4bb6f0329d1d85fa66391dfcd8a73950a844709e5d369e8ede188a8b8eec",
+   "bytes": 1317
+  },
+  "ipc-fuzz/clusterfuzz-testcase-arrow-ipc-stream-fuzz-6487596632637440": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-arrow-ipc-stream-fuzz-6487596632637440",
+   "sha256": "b4457f8dcb8cf934a57c9178de4f5249512660acaa0a785c123e59d2a931ac07",
+   "bytes": 3931
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-4757582821064704": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-4757582821064704",
+   "sha256": "e21b9eed2e08e4626ddad58fca4c26253cacb64a61dd4254931f5451ed80020a",
+   "bytes": 782
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-4831362862022656.fuzz": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-4831362862022656.fuzz",
+   "sha256": "dc2417141b34094e2f75bf4978d1ca101d4cd1d3cb81d058d0113260da2131ac",
+   "bytes": 1756
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-4851743764250624": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-4851743764250624",
+   "sha256": "71e8b1f59850f6ff3ae9ed17b683e4c23e8d63dead4c3d32c53335b5bc66c51e",
+   "bytes": 3394
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-4889687236018176": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-4889687236018176",
+   "sha256": "c1364c62b499b1495a28e613c119cd044412ea45fff0af2a0adb6657408c6a21",
+   "bytes": 32
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-4961281405222912": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-4961281405222912",
+   "sha256": "bca6eb4d6953eacbcd01a14ae2f6afc8c0a670cda36621ee9b2b8586ed3ea622",
+   "bytes": 361
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-4964779626856448": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-4964779626856448",
+   "sha256": "3583731db3106e2cf126aacd7d0f022d83f410879df3bcf5d45b075cbfe2da8b",
+   "bytes": 1140
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5048291196731392": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5048291196731392",
+   "sha256": "2b1936bcaa19b4b22117437e4558cbe9a68eb114fa4d5f60de4223b251992905",
+   "bytes": 740
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5067615893192704": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5067615893192704",
+   "sha256": "1db42907641a81cb37bca72260b552761b21aab2a0a9ce08c4bdc97e05a11e84",
+   "bytes": 2200
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5089431154589696": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5089431154589696",
+   "sha256": "b71763779874a440bf40f9ced656e8402923f19669ddd2adcc9d063b3afc0787",
+   "bytes": 715
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5091511766417408": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5091511766417408",
+   "sha256": "e214ec59fb1141fc76889358b75e964cb9fd5ef33d5d58aa03e74052b63ae6bd",
+   "bytes": 360
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5113616637100032": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5113616637100032",
+   "sha256": "0d363a60f03352f8d10c31ac6bf03577a6217a9bfb011976d1c4a58f160ad654",
+   "bytes": 4575
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5144746570022912": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5144746570022912",
+   "sha256": "cf4e8f16e55084d9f0a5722373a98fa56bc7bd1ba35ba986b925cd3a0238b879",
+   "bytes": 634
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5157190818332672.fuzz": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5157190818332672.fuzz",
+   "sha256": "02d8b963de0581b73655716a9ab2fcaf3dd0a250fde8ebe4d0cb25ee71c90ffc",
+   "bytes": 2216
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5159348220461056": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5159348220461056",
+   "sha256": "e05059930be08ff49c231a729b145353dfcf31cde6b7edc9976c1e3943ae6367",
+   "bytes": 1084
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5183404614352896": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5183404614352896",
+   "sha256": "1ad672638900c1347a9ba183f5a1b990207c48fd55a06b2696f5c26e168bf0ce",
+   "bytes": 652
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5185274653179904": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5185274653179904",
+   "sha256": "d2b78580d851105d11de03475df7fce5e2807f14bceb782c21a0f592640f1887",
+   "bytes": 1669
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5235940308811776.fuzz": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5235940308811776.fuzz",
+   "sha256": "1d6a75148477a418483d61f52ce145684940a71d23096829152eed748dfdd2ea",
+   "bytes": 3522
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5268486039142400": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5268486039142400",
+   "sha256": "936afd441780de86efb06bba145d7bcca0964695f8e9ca7fc8f7ef08af87535e",
+   "bytes": 284
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5281967462023168": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5281967462023168",
+   "sha256": "0fa63228da1c289bb41ae842f5209c46390cbaacf3522fc3ee85173453aaf5ca",
+   "bytes": 345
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5435281763467264": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5435281763467264",
+   "sha256": "af8d189c321ce5d507e2af96e7d1d7a69e646fe61dffeb7486083f07fff49abb",
+   "bytes": 580
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5455172100423680": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5455172100423680",
+   "sha256": "014209defc4a192714ba032914bf748e921611d97305e01cf4b638321b1f3e52",
+   "bytes": 1168
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5639621460099072": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5639621460099072",
+   "sha256": "435ade9b41a1fc1c1bf59d62b577a640535e89e6efb2f2158bde73f33b406ea3",
+   "bytes": 1968
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5661776796712960": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5661776796712960",
+   "sha256": "bf496f8f1ac19a92a604c1f8db0056d6e974fc26a998c18d16c895d7f55286a5",
+   "bytes": 9018
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5666296880168960": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5666296880168960",
+   "sha256": "750a680ea58f3fef65a511a9a4f45f8b24154b0377719856a2e69ea619c8b894",
+   "bytes": 1828
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5675895545397248": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5675895545397248",
+   "sha256": "97b2a5e266bcc3f29b3c9d076f8d3bfff14dd09cf99e924a8eb4b636489cbe2f",
+   "bytes": 11651
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5678890496557056": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5678890496557056",
+   "sha256": "fb3f8952f2bc0cd941d69c67d7cc9a5d9e7013f57ef35bca8173747080462dcf",
+   "bytes": 896
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5682204130934784": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5682204130934784",
+   "sha256": "3ad1a7d10ba86006449166f5e746ee7e0c2a0e4a172081e5aba7ad6544458520",
+   "bytes": 633
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5685159454310400": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5685159454310400",
+   "sha256": "4aa5edd99d5505871b2112116f29442dd0955646b9bd7eab4d3e0b90b7fb66c1",
+   "bytes": 384
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5685713856888832": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5685713856888832",
+   "sha256": "984f93a40569c347a8809fd4db25ed7377f330a9c5af0ef6ee9315f7c049bea4",
+   "bytes": 1388
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5701512139636736": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5701512139636736",
+   "sha256": "ec7efde48ce38bf27ec27b1fd1fc6eb2eaf7c9a923f025e7f9a718d96514d6f5",
+   "bytes": 1589
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5712457209479168": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5712457209479168",
+   "sha256": "c1f76325a81042d874e0169408be7bdfd2b06880d657724ac2aec0ff370bb562",
+   "bytes": 2549
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5718685113384960": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5718685113384960",
+   "sha256": "28aa3828e6a71b263041bff4b1354b25553f2bcc89c6aeecb16a037ebeb71c66",
+   "bytes": 656
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5729978629226496": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5729978629226496",
+   "sha256": "1b244d63181e8459d099da68b4b91539ae0c4ac108059f67af0e48381c0600a4",
+   "bytes": 2296
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5760415636389888": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-5760415636389888",
+   "sha256": "4983b93b2a057819f373db5adde931978ece5602cb455361d36c3a10c2ec4d43",
+   "bytes": 13326
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-6234073570279424": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-6234073570279424",
+   "sha256": "375cc8f7578992ea71ceea2d409d961d9822e40d1dde425f6b8c8a40525192a8",
+   "bytes": 540
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-6310318291288064.fuzz": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-6310318291288064.fuzz",
+   "sha256": "49536854b2ae712bd5ff924b607b5e1aac771f5b4adfa2a4b53170d69e244fa0",
+   "bytes": 2192
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-6311775452790784": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-6311775452790784",
+   "sha256": "01ce4c2c8ab9404e83d7de1b78127721e7f13f8674f74d1f542c818771350b23",
+   "bytes": 652
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-6321355259904000": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-6321355259904000",
+   "sha256": "82eeac2bd33e29d62685d058c1639fd3859fedeb40c709c766da8c2e8587833b",
+   "bytes": 632
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-6440533038989312": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-6440533038989312",
+   "sha256": "f4b6ddb122bb900be1651aaaf6a47a9727fc65f05b035605eeb2de44bf650519",
+   "bytes": 1068
+  },
+  "ipc-fuzz/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-6589380504977408.fuzz": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/clusterfuzz-testcase-minimized-arrow-ipc-stream-fuzz-6589380504977408.fuzz",
+   "sha256": "be0eb37f9a7ff1e56a6be1a53e0a850aca51b58ce180118c1ea582c0be237e6b",
+   "bytes": 345
+  },
+  "parquet-bad/ARROW-GH-41317.parquet": {
+   "source": "https://github.com/apache/parquet-testing/tree/master/bad_data/ARROW-GH-41317.parquet",
+   "sha256": "a9c2b53992b6c017d3cbe44b9d3a0b2ebbb0f68c8eda424f11942d3313bd5696",
+   "bytes": 72995
+  },
+  "parquet-bad/ARROW-GH-43605.parquet": {
+   "source": "https://github.com/apache/parquet-testing/tree/master/bad_data/ARROW-GH-43605.parquet",
+   "sha256": "9f81fe00d9b9732ecb17375c6997c85f8ad52a90709ef3cd72dfcdb458fd7248",
+   "bytes": 3077
+  },
+  "parquet-bad/ARROW-GH-45185.parquet": {
+   "source": "https://github.com/apache/parquet-testing/tree/master/bad_data/ARROW-GH-45185.parquet",
+   "sha256": "62f64f2d7eb04ccb8188a61cad402819905426e867adaff134e850d055997e2e",
+   "bytes": 264
+  },
+  "parquet-bad/ARROW-GH-47662.parquet": {
+   "source": "https://github.com/apache/parquet-testing/tree/master/bad_data/ARROW-GH-47662.parquet",
+   "sha256": "00804313753fa04c3ef662e436da221e9a61d1732db020cdfe351c188f240391",
+   "bytes": 4335
+  },
+  "parquet-bad/ARROW-RS-GH-11261-FLBA-DICT.parquet": {
+   "source": "https://github.com/apache/parquet-testing/tree/master/bad_data/ARROW-RS-GH-11261-FLBA-DICT.parquet",
+   "sha256": "89ae3906f61fbaab8d4ca08df6ff944188d3c15bc3ac13f37e1839434be58e46",
+   "bytes": 6013
+  },
+  "parquet-bad/ARROW-RS-GH-6229-DICTHEADER.parquet": {
+   "source": "https://github.com/apache/parquet-testing/tree/master/bad_data/ARROW-RS-GH-6229-DICTHEADER.parquet",
+   "sha256": "cbc54d6738ea0bf9c941151b5b59cd71597beb0517d949539db59f99c18e9998",
+   "bytes": 533
+  },
+  "parquet-bad/ARROW-RS-GH-6229-LEVELS.parquet": {
+   "source": "https://github.com/apache/parquet-testing/tree/master/bad_data/ARROW-RS-GH-6229-LEVELS.parquet",
+   "sha256": "28d689c63418273b3dfe51ea971ff321c090413bfec66da379aa602165ecb5dd",
+   "bytes": 609
+  },
+  "parquet-bad/PARQUET-1481.parquet": {
+   "source": "https://github.com/apache/parquet-testing/tree/master/bad_data/PARQUET-1481.parquet",
+   "sha256": "65dfd7e8fa9284a3e4c79bf72bb73e4297f457069df9f47cff5880701da6d71c",
+   "bytes": 451
+  },
+  "parquet-fuzz/clusterfuzz-testcase-5913005913407488": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-5913005913407488",
+   "sha256": "24620e5d7ea766a61529e9f3fe3d78889ee780584493c1d519643c7bb9d80d3e",
+   "bytes": 178
+  },
+  "parquet-fuzz/clusterfuzz-testcase-6606237035003904": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-6606237035003904",
+   "sha256": "26217708810cd74f866a8c0cd7ad2ce335d8eac7cde953b138f2efc1a9c63be3",
+   "bytes": 300
+  },
+  "parquet-fuzz/clusterfuzz-testcase-dictbitwidth-4680774947569664": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-dictbitwidth-4680774947569664",
+   "sha256": "a90e2120148d249436fad3d918a9ecd202cd7c01212ca0eb1b4bca361287d145",
+   "bytes": 172
+  },
+  "parquet-fuzz/clusterfuzz-testcase-dictbitwidth-5882232959270912": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-dictbitwidth-5882232959270912",
+   "sha256": "6a735e17d619c1558e4d456c74d3531585983b5c1ec3da5d66b016cda5e690a3",
+   "bytes": 2331
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-4577763874111488": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-4577763874111488",
+   "sha256": "d8dea21c2813685102cbe352000aa5bd4e7df27ed8f8672cee21c465dab57e8b",
+   "bytes": 170
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-4656328221196288": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-4656328221196288",
+   "sha256": "1bb6f0e64762d889ebfaf1d120a9f0c03c1f914d1312ef50fb837f3cd421a75b",
+   "bytes": 1037
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-4705426173394944": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-4705426173394944",
+   "sha256": "5a142efade5a1a04a4a9ab0cf05129f22b460a180c485a5332ed04296640672d",
+   "bytes": 136
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-4740205688193024": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-4740205688193024",
+   "sha256": "48b992a18c25d663b1ae8cb96b2cf466dd618b20a833f8dcbd055b80599ddc42",
+   "bytes": 90
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-4787906620489728": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-4787906620489728",
+   "sha256": "06373d245626c32d314e8d22374eb140b2be6f860cc12caebec123a347b66861",
+   "bytes": 2753
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-4819270771146752": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-4819270771146752",
+   "sha256": "79b317b0a64bbcfd63784294513f194224349d57c17c2b7de8d4848ea4632da5",
+   "bytes": 50
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-4890562181464064": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-4890562181464064",
+   "sha256": "288c8a2d43d7839c0fa19190e9f4f37317645d99c5c98c8adb46e3ad83ee5ebb",
+   "bytes": 172
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-4899358320623616": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-4899358320623616",
+   "sha256": "74521414e0a7d72a11dc3e396bf02587b71b96268785150c6965f24aa8400259",
+   "bytes": 1509
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-4914963406389248.fuzz": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-4914963406389248.fuzz",
+   "sha256": "abb69bdb056271549530035b329130485c81530c680710515f6ddfefe5d436de",
+   "bytes": 637
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5004902418481152": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5004902418481152",
+   "sha256": "179d373a8cf21829b9f830146fbc781e577091c8cec3d7edb451a92ff44d50d3",
+   "bytes": 124
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5017972913864704": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5017972913864704",
+   "sha256": "7d5d479b607dff7abd8df1522f48f31c2207fb0e127a1d7774de72ca5e5b9718",
+   "bytes": 159
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5068991573000192": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5068991573000192",
+   "sha256": "458c0ddd835d66fb4448c9ff4f80c69cf9fee93051802761c01a04a7b3320e84",
+   "bytes": 474
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5104438567239680": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5104438567239680",
+   "sha256": "52237f6874262c361b3d04fd793720b77301edeedf74324082ce8dfc2b5df520",
+   "bytes": 172
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5125226590633984": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5125226590633984",
+   "sha256": "ad4aa2f47ebf26793a7a18692cd5604b01b7d6408f012087259f3d2abb702787",
+   "bytes": 173
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5138681717587968": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5138681717587968",
+   "sha256": "9b0e72e5816397e508d1e599337e3b16710c1f2e748a9a195d12e53dd8e53de3",
+   "bytes": 2762
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5157653963866112": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5157653963866112",
+   "sha256": "cd62bbbb4a4e30fd08811294a0d03b4bd00b5d725439c6e170fbd0151b47088e",
+   "bytes": 2900
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5166462995267584": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5166462995267584",
+   "sha256": "725675ec31195281f1c31c0aa4f6a3c0ab44122a4660ba3d41def55789a93436",
+   "bytes": 172
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5191952833445888": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5191952833445888",
+   "sha256": "45b4a398fc9136c6592eff3565c0502f3aba272df39ba7ee0af86705511b1103",
+   "bytes": 172
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5336907530960896": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5336907530960896",
+   "sha256": "027b38641bb2104afb2e646b6442ce8c738859d460b0b3d88d53733269c3763b",
+   "bytes": 124
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5362519066279936": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5362519066279936",
+   "sha256": "dcdc976587af24248bf3eede196d48694faf2b1da5fa0630b50b6dc4dbc46e3d",
+   "bytes": 1639
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5382863341289472": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5382863341289472",
+   "sha256": "031b615746a9cdf70173e46709c450f365d3caef49d292bb90e4bbfd7b1d1fb3",
+   "bytes": 3380
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5504019512754176": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5504019512754176",
+   "sha256": "4742d788a27a366adde120d24a3b3c67d0dab8c82f9dc7b45d95078634aa95ef",
+   "bytes": 1048
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5634349073694720": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5634349073694720",
+   "sha256": "14c0dfa831c4f8057774ed3e10ada8adf08d589d31b24ae88e3caebdcc195f3b",
+   "bytes": 386
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5639431718699008": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5639431718699008",
+   "sha256": "cc4ed14c64cd42278a721a1f94619d9d8566dc8c7063eef8aad955e2ef94c0fc",
+   "bytes": 1897
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5640198106120192": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5640198106120192",
+   "sha256": "b8ec2623841aa35845c96ad466e64830884b4f77feae334fd703ff826d9a38de",
+   "bytes": 2598
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5653681249976320": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5653681249976320",
+   "sha256": "3b6b92addc57e10c781f3053231bbda2ebf5ac0eaeadb3e5dcae37df6b376959",
+   "bytes": 269
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5654199003250688": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5654199003250688",
+   "sha256": "05786d983f345373386b90e141a86c5e45481715e68f1078e6a35e93652185fb",
+   "bytes": 1027
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5662105355419648": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5662105355419648",
+   "sha256": "09ac5700a13954a6e0c244b0f632e03dca6a06daa00629a8ddf8e2b089a45e9e",
+   "bytes": 8
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5663528385249280": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5663528385249280",
+   "sha256": "06ac98ca37afb04eb7c65f23fdf347a67b9168cc30ee50a0b43337ea5437c04f",
+   "bytes": 286
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5664058981548032": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5664058981548032",
+   "sha256": "1aa4b4fd7d4da12b83d7a8caf7416917ba4d703044e75a1832e9e5968f120570",
+   "bytes": 324
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5664112902930432": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5664112902930432",
+   "sha256": "82994ca8b72fdc8b1252cf22209ce9371c696ebe8a8b402b858d4d085d213d5a",
+   "bytes": 1639
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5665099979423744": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5665099979423744",
+   "sha256": "483103e78d668c4ec3674f1e30755a7edcdadfba30a3f9e17d2e5791e80daada",
+   "bytes": 520
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5665152419758080": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5665152419758080",
+   "sha256": "b2f0c530597ddff80281e4aaf3a7b08d4e2a7a21db52b5700d594921c4e46aab",
+   "bytes": 172
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5667493425446912": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5667493425446912",
+   "sha256": "697d64910999e60cea90bb7bd805c5b8414ca1e6ba63617f74d55ea39490e7aa",
+   "bytes": 2894
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5670235492581376": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5670235492581376",
+   "sha256": "166bc6344a04e011c774a790ba90e0c2c9bf3a874820526fe7a0f9ecef57bd9a",
+   "bytes": 172
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5672125707059200": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5672125707059200",
+   "sha256": "c3b49af43ff9a2c6f8b2fcc693bbfa34af5efcbbd15009b6bfa0cc3551b64a4d",
+   "bytes": 1461
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5674948678123520": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5674948678123520",
+   "sha256": "3c02d9ae2be55baf7d61ad082a7646a91f9f078a5540fe66778d11acc45cf9d9",
+   "bytes": 172
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5682250927833088": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5682250927833088",
+   "sha256": "5d9cfae9f228bd615a2aff8ad694c2f2d23abc7f6dab896d2cd6fc3391df5c25",
+   "bytes": 211
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5683528215035904": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5683528215035904",
+   "sha256": "372c82fff275bc8ea3861da75deb5644097ecd995802ef4f82401fe54948d9dc",
+   "bytes": 451
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5688350264786944": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5688350264786944",
+   "sha256": "42c5bd60360d8213240dbff5b2bc9c6eedd371ab3e3260701f409d292be31f63",
+   "bytes": 1553
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5689850864074752.fuzz": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5689850864074752.fuzz",
+   "sha256": "33e83f54def63d6c8146ca72b4060363d67631bb7d950e6e6ed8e472623174d8",
+   "bytes": 761
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5691277162315776": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5691277162315776",
+   "sha256": "c89384996c74730391864c5494e1b8133f8f6543c515b072295ea27461518c8f",
+   "bytes": 172
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5697144926502912.fuzz": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5697144926502912.fuzz",
+   "sha256": "fde98153c4e31551d494568007d1dee2e8ac258b573ee0481da6e5781c8a6d1c",
+   "bytes": 386
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5706704584179712": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5706704584179712",
+   "sha256": "ea8a2810fbbe9735009ad4d24509a464c0d06a0ec324bdac648e57113b4650a6",
+   "bytes": 174
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5707695493742592": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5707695493742592",
+   "sha256": "0451b3b5d19f3bc12e89e0cc770fc1ff82cd86e79873897dfcece71a01ac0d81",
+   "bytes": 2890
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5708286756388864": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5708286756388864",
+   "sha256": "6a295a99140e77da420a9173242edf0ba03c9c0075642c1492435882a011290f",
+   "bytes": 1463
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5725463236575232": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5725463236575232",
+   "sha256": "cd4aaa395792fb61ace9dce3694eddb2a18af730863470364bdf6e8a9384e422",
+   "bytes": 1706
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5737320855896064": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5737320855896064",
+   "sha256": "08abc8749c32a21b1306875af2624c7b703da7be562c25cf92f1d77dde2423be",
+   "bytes": 174
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5741282380742656": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5741282380742656",
+   "sha256": "9bbd44558f23abf71f706f268fe6964dff795a7cb12b6206179c05220e0b7f31",
+   "bytes": 3687
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5742713808093184": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5742713808093184",
+   "sha256": "405df2c797931c1187a1ea4a4e07e84946f1f4ac0daaf5ac82e5ce1df7856c35",
+   "bytes": 381
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5747849626386432": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5747849626386432",
+   "sha256": "c8462507d0bce4a591f00abe1f2997e91147b5bf66f66e3ff55c59c1bed5620a",
+   "bytes": 213
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5749006555938816": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5749006555938816",
+   "sha256": "6613a23a7e16784e59036b744dbce477e80f36b66501d819f26551a06df6647b",
+   "bytes": 172
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5749399310565376": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5749399310565376",
+   "sha256": "4e8e0022fbc577e560a0336e550577e7457674e67891f7153a098d7f51b34937",
+   "bytes": 172
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5751743737757696": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5751743737757696",
+   "sha256": "c6c0addd6d0ace2669fe01bd5460261f7a626f6ac180ed32ac3ecfcb7aa67f06",
+   "bytes": 2355
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5754721228029952": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5754721228029952",
+   "sha256": "66bd9cea1331c47436d414992c4468af65579c88a8b2cc7f04133e3707bd8a2a",
+   "bytes": 172
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5759654514917376": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5759654514917376",
+   "sha256": "753c8b436073037aeb04d59879051e76f107794dc0262982e9e2867aef640a6a",
+   "bytes": 1464
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5761340172140544": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5761340172140544",
+   "sha256": "5f16eb9510a87d931722bf25dc8a31a975f9d49180d6eb727a67cede492d7f7a",
+   "bytes": 1707
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5841507574743040": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5841507574743040",
+   "sha256": "2e5f0ff9e95b98314f46b2acb036eef9ea129fa42b349a07691436151604f997",
+   "bytes": 172
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5843248142942208": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5843248142942208",
+   "sha256": "b2c55a0f05a3481e32c08798e2c48d4b0b979d19e11457fd6f8cb01bafbfcaa1",
+   "bytes": 343
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5992530547310592.fuzz": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-5992530547310592.fuzz",
+   "sha256": "cc6d3941c627f491d2b32993e9d838822535eb3fe9a0c32f9d1fdb273ee6cb35",
+   "bytes": 551
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-6125206807642112.fuzz": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-6125206807642112.fuzz",
+   "sha256": "02426babcc20e715d5b08c54f679be0ce8f7c29597d5276224727d6b2ba49fb8",
+   "bytes": 324
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-6149453871644672": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-6149453871644672",
+   "sha256": "437df0cce8b902feb14757e1ad80aadcbd5a80d0814d9a03b0e6597a5a79da23",
+   "bytes": 649
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-6308870479937536": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-6308870479937536",
+   "sha256": "c4474da380586f6f82f76c9e2b6c2aa197dd1cece3f42a44837568341233bb42",
+   "bytes": 112
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-6431142657196032": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-6431142657196032",
+   "sha256": "686fa1de66c957281ae1e8b2099db16815680ee80f94e694e63d7aef8151dc79",
+   "bytes": 122
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-6539993600884736": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-6539993600884736",
+   "sha256": "d4c7e1cec4979edba8d81b095638e3cd1aae9ab91a0a6ccd4ad594b681beed22",
+   "bytes": 127
+  },
+  "parquet-fuzz/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-6634425377161216": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-minimized-parquet-arrow-fuzz-6634425377161216",
+   "sha256": "e178ead00728e5d5442d481d1ef6f196801fcb9092c61352aa692f04ee9c0277",
+   "bytes": 106
+  },
+  "parquet-fuzz/clusterfuzz-testcase-parquet-arrow-fuzz-4550303804620800": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-parquet-arrow-fuzz-4550303804620800",
+   "sha256": "3ee59bd3790d95e57e72b72d0feb2d87dad55b75d02b2057d699c3cab9cf3a86",
+   "bytes": 1408
+  },
+  "parquet-fuzz/clusterfuzz-testcase-parquet-arrow-fuzz-4747568180101120": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-parquet-arrow-fuzz-4747568180101120",
+   "sha256": "4d38d2b75233bc104581a8a2c4d55cb9ed500256fbc253e2b681474910c58d4b",
+   "bytes": 1205
+  },
+  "parquet-fuzz/clusterfuzz-testcase-parquet-arrow-fuzz-5004902418481152": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-parquet-arrow-fuzz-5004902418481152",
+   "sha256": "469c1763e7a55bd57c176806057e0e346f383bd6227d74c753fc778adba6234c",
+   "bytes": 136
+  },
+  "parquet-fuzz/clusterfuzz-testcase-parquet-arrow-fuzz-5076612654301184": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-parquet-arrow-fuzz-5076612654301184",
+   "sha256": "fb6887b486befe05dd6c3edf45d011f442547ef84ad6e7a554a6cd95859934ff",
+   "bytes": 2004
+  },
+  "parquet-fuzz/clusterfuzz-testcase-parquet-arrow-fuzz-5086499571499008": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-parquet-arrow-fuzz-5086499571499008",
+   "sha256": "148eef0c2798ad09b00bac9db0f578d7eb77413de29d7b9a1100a6f22b34d618",
+   "bytes": 999
+  },
+  "parquet-fuzz/clusterfuzz-testcase-parquet-arrow-fuzz-5131422543904768": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-parquet-arrow-fuzz-5131422543904768",
+   "sha256": "6b53dc0ec54086a93142b2c48226ed5b6c2f587fd8cf745676c3020e609c365d",
+   "bytes": 591
+  },
+  "parquet-fuzz/clusterfuzz-testcase-parquet-arrow-fuzz-5139857778409472": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-parquet-arrow-fuzz-5139857778409472",
+   "sha256": "4b443ff969ce0927f1ad431278fb90421aec2ae3bb1c4061fe53331ea17f2fd1",
+   "bytes": 202
+  },
+  "parquet-fuzz/clusterfuzz-testcase-parquet-arrow-fuzz-5630594391474176.fuzz": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-parquet-arrow-fuzz-5630594391474176.fuzz",
+   "sha256": "e0e52b8751efa27bdc32fb3ba685504a64a7c5b3b05cf810d3e4910425ef4a03",
+   "bytes": 3896
+  },
+  "parquet-fuzz/clusterfuzz-testcase-parquet-arrow-fuzz-5657332229603328": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-parquet-arrow-fuzz-5657332229603328",
+   "sha256": "53fcdf4b2be1ba61964845306f2870948d296c121390094151aa9a2883f4cdef",
+   "bytes": 2335
+  },
+  "parquet-fuzz/clusterfuzz-testcase-parquet-arrow-fuzz-5673014655188992": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-parquet-arrow-fuzz-5673014655188992",
+   "sha256": "620d7d4aad324fe503a978bf1a219fcdbce958d091a16886cb387e92d02bf6c1",
+   "bytes": 174
+  },
+  "parquet-fuzz/clusterfuzz-testcase-parquet-arrow-fuzz-5694968720261120": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-parquet-arrow-fuzz-5694968720261120",
+   "sha256": "0cc8eebe45938a9636c85a714cd839f3993c6f16b4f2c274760eaa7eaba086aa",
+   "bytes": 646
+  },
+  "parquet-fuzz/clusterfuzz-testcase-parquet-arrow-fuzz-5706564565729280": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-parquet-arrow-fuzz-5706564565729280",
+   "sha256": "7412e8ec56fc5d06a394b420f2e9cc1124b13f32dae7759701f424cb6597a147",
+   "bytes": 174
+  },
+  "parquet-fuzz/clusterfuzz-testcase-parquet-arrow-fuzz-5726376042954752": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-parquet-arrow-fuzz-5726376042954752",
+   "sha256": "3a1e0fde078a50a63f83618e0b07b81d400eb478489962a603d3e11d0995c4a7",
+   "bytes": 243
+  },
+  "parquet-fuzz/clusterfuzz-testcase-parquet-arrow-fuzz-5737307070791680": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-parquet-arrow-fuzz-5737307070791680",
+   "sha256": "4bd5e7e7ad3686ec2757b844626623085f939efaf4541a8ba15649d2113fe3f1",
+   "bytes": 818
+  },
+  "parquet-fuzz/clusterfuzz-testcase-parquet-arrow-fuzz-5747222405447680.fuzz": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-parquet-arrow-fuzz-5747222405447680.fuzz",
+   "sha256": "46e00c5f2a08f367c7122652aab7f98e6901cba6de8e810fec3715e78ab1d075",
+   "bytes": 1228
+  },
+  "parquet-fuzz/clusterfuzz-testcase-parquet-arrow-fuzz-5763056434151424.fuzz": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-parquet-arrow-fuzz-5763056434151424.fuzz",
+   "sha256": "04620faa3b975c669baf606a084137c69336e8127e030eef869cb5f9587ab891",
+   "bytes": 207
+  },
+  "parquet-fuzz/clusterfuzz-testcase-parquet-arrow-fuzz-6015129204424704": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-parquet-arrow-fuzz-6015129204424704",
+   "sha256": "757b513b0bdce6bd531833a7cf86ea0da4a42a0f3a8b0d03797c9f3200fcb928",
+   "bytes": 698
+  },
+  "parquet-fuzz/clusterfuzz-testcase-parquet-arrow-fuzz-6193345128038400": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-parquet-arrow-fuzz-6193345128038400",
+   "sha256": "4ab72d73c1f3fe77c17f0aa2a1113d4adf5272a7f2e69fd297cda240dbf6f93d",
+   "bytes": 2777
+  },
+  "parquet-fuzz/clusterfuzz-testcase-parquet-arrow-fuzz-6196357887557632.fuzz": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-parquet-arrow-fuzz-6196357887557632.fuzz",
+   "sha256": "268a54831f3371aeda38ef500aaac5ea4757a3bf01e4869edff6b66c81c86468",
+   "bytes": 1763
+  },
+  "parquet-fuzz/clusterfuzz-testcase-parquet-arrow-fuzz-6246447962652672": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-parquet-arrow-fuzz-6246447962652672",
+   "sha256": "130363116bc656196d78dc7df15b20e72eeca6cf24fe7d1eb0aa4a58950a259a",
+   "bytes": 1746
+  },
+  "parquet-fuzz/clusterfuzz-testcase-parquet-arrow-fuzz-6268365762199552": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-parquet-arrow-fuzz-6268365762199552",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0
+  },
+  "parquet-fuzz/clusterfuzz-testcase-parquet-arrow-fuzz-6307367001784320": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-parquet-arrow-fuzz-6307367001784320",
+   "sha256": "00c644b0d829207e49144b8bfef23c952d3f76b8686525c0a915bbde5677e983",
+   "bytes": 3566
+  },
+  "parquet-fuzz/clusterfuzz-testcase-parquet-arrow-fuzz-6702965604876288": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/parquet/fuzzing/clusterfuzz-testcase-parquet-arrow-fuzz-6702965604876288",
+   "sha256": "0b3216e89cde5dcde1b73389badb5733854d7ea4f30ba2c374b677590e563b55",
+   "bytes": 573
+  }
+ }
+}
