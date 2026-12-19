@@ -1,0 +1,83 @@
+# power profile: performance (was performance)
+# go version go1.27.5 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 8240384; 2026-12-19T06:00:01Z
+# parts: 字符集探测, CSV 方言探测; load: true; round 1 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/tablefile/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkParts/字符集探测/c0-12                	     163	     26675 B/value	        82.66 allocs/value	    269091 cpu-ns/value	    253343 ns/value
+BenchmarkParts/字符集探测/c0-12                	     163	     26675 B/value	        82.66 allocs/value	    275891 cpu-ns/value	    259103 ns/value
+BenchmarkParts/字符集探测/c0-12                	     162	     26675 B/value	        82.66 allocs/value	    268233 cpu-ns/value	    252275 ns/value
+BenchmarkParts/字符集探测/c0-12                	     164	     26675 B/value	        82.66 allocs/value	    266920 cpu-ns/value	    250318 ns/value
+BenchmarkParts/字符集探测/c0-12                	     164	     26675 B/value	        82.66 allocs/value	    268734 cpu-ns/value	    252236 ns/value
+BenchmarkParts/字符集探测/c2-12                	     135	    723384 B/value	       942.3 allocs/value	    662607 cpu-ns/value	    304510 ns/value
+BenchmarkParts/字符集探测/c2-12                	     138	    723378 B/value	       942.3 allocs/value	    659516 cpu-ns/value	    300975 ns/value
+BenchmarkParts/字符集探测/c2-12                	     136	    723378 B/value	       942.3 allocs/value	    664642 cpu-ns/value	    301862 ns/value
+BenchmarkParts/字符集探测/c2-12                	     138	    723378 B/value	       942.3 allocs/value	    663110 cpu-ns/value	    298350 ns/value
+BenchmarkParts/字符集探测/c2-12                	     140	    723378 B/value	       942.3 allocs/value	    652883 cpu-ns/value	    293648 ns/value
+BenchmarkParts/CSV_方言探测/c0-12             	     432	    282986 B/value	       656.7 allocs/value	    233569 cpu-ns/value	     96718 ns/value
+BenchmarkParts/CSV_方言探测/c0-12             	     429	    282986 B/value	       656.7 allocs/value	    232552 cpu-ns/value	     95634 ns/value
+BenchmarkParts/CSV_方言探测/c0-12             	     428	    282986 B/value	       656.7 allocs/value	    232585 cpu-ns/value	     96130 ns/value
+BenchmarkParts/CSV_方言探测/c0-12             	     427	    282986 B/value	       656.7 allocs/value	    234656 cpu-ns/value	     97117 ns/value
+BenchmarkParts/CSV_方言探测/c0-12             	     422	    282986 B/value	       656.7 allocs/value	    234642 cpu-ns/value	     96745 ns/value
+BenchmarkParts/CSV_方言探测/c1-12             	     493	     93751 B/value	       399.2 allocs/value	    146249 cpu-ns/value	     83859 ns/value
+BenchmarkParts/CSV_方言探测/c1-12             	     496	     93751 B/value	       399.2 allocs/value	    145973 cpu-ns/value	     82805 ns/value
+BenchmarkParts/CSV_方言探测/c1-12             	     501	     93751 B/value	       399.2 allocs/value	    147209 cpu-ns/value	     83335 ns/value
+BenchmarkParts/CSV_方言探测/c1-12             	     498	     93751 B/value	       399.2 allocs/value	    146864 cpu-ns/value	     83165 ns/value
+BenchmarkParts/CSV_方言探测/c1-12             	     484	     93751 B/value	       399.2 allocs/value	    148221 cpu-ns/value	     84486 ns/value
+PASS
+ok  	github.com/ZhijieGears/tablefile/bench/compare	24.094s
+native	字符集探测	chardetng	cases 28/29
+native	字符集探测	chardetng	mem 0
+native	字符集探测	chardetng	value 25640 25611 0
+native	字符集探测	chardetng	value 26372 26373 0
+native	字符集探测	chardetng	value 26768 26769 0
+native	字符集探测	chardetng	value 25139 25140 0
+native	字符集探测	chardetng	value 26196 26201 0
+native	字符集探测	charset-normalizer	cases 25/29
+native	字符集探测	charset-normalizer	mem 4904
+native	字符集探测	charset-normalizer	value 156774 156754 2215
+native	字符集探测	charset-normalizer	value 154098 154105 2215
+native	字符集探测	charset-normalizer	value 154466 154476 2215
+native	字符集探测	charset-normalizer	value 154166 154172 2215
+native	字符集探测	charset-normalizer	value 154199 154210 2215
+native	字符集探测	chardet	cases 27/29
+native	字符集探测	chardet	mem 22335
+native	字符集探测	chardet	value 495563 493967 19501
+native	字符集探测	chardet	value 488254 488311 19501
+native	字符集探测	chardet	value 486738 486778 19501
+native	字符集探测	chardet	value 489305 488984 19501
+native	字符集探测	chardet	value 492114 492153 19501
+native	CSV 方言探测	clevercsv	cases 26/29
+native	CSV 方言探测	clevercsv	mem 115923
+native	CSV 方言探测	clevercsv	value 988897 988879 15809
+native	CSV 方言探测	clevercsv	value 989513 989529 15809
+native	CSV 方言探测	clevercsv	value 1006117 1006134 15809
+native	CSV 方言探测	clevercsv	value 980945 980765 15809
+native	CSV 方言探测	clevercsv	value 988762 988798 15809
+native	CSV 方言探测	csv.Sniffer	cases 26/29
+native	CSV 方言探测	csv.Sniffer	mem 158251
+native	CSV 方言探测	csv.Sniffer	value 193141 193098 6342
+native	CSV 方言探测	csv.Sniffer	value 208903 208918 6342
+native	CSV 方言探测	csv.Sniffer	value 191908 191915 6342
+native	CSV 方言探测	csv.Sniffer	value 191757 191766 6342
+native	CSV 方言探测	csv.Sniffer	value 192003 192012 6342
+native	CSV 方言探测	csv-nose	cases 29/29
+native	CSV 方言探测	csv-nose	mem 304912
+native	CSV 方言探测	csv-nose	value 83262 702345 167000
+native	CSV 方言探测	csv-nose	value 91997 700087 169675
+native	CSV 方言探测	csv-nose	value 75858 704254 165883
+native	CSV 方言探测	csv-nose	value 74817 666086 168541
+native	CSV 方言探测	csv-nose	value 71258 641633 167976
+footprint baseline heap_bytes 490448
+footprint own-charset heap_bytes 629496
+footprint wlynxg-charset heap_bytes 1111304
+footprint own-dialect heap_bytes 648432
+footprint wildcsv-dialect heap_bytes 647248
+load-all ns 185780 cpu 190000 heap_bytes 176
+load-all ns 187063 cpu 192000 heap_bytes 176
+load-all ns 129176 cpu 135000 heap_bytes 176
+load-all ns 131058 cpu 133000 heap_bytes 176
+load-all ns 178265 cpu 182000 heap_bytes 176
+# other programs used 0.11 cores during the round
