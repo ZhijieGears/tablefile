@@ -2,9 +2,169 @@ openapi: 3.0.3
 info:
   title: tablefile
   version: 0.1.0
+  description: |
+    Reads and writes table files: CSV and its dialects in any charset (RFC 4180 and the deviations found in real
+    files), Parquet, Arrow IPC (file and stream) and Avro object container files.
+
+    Every reader gives the same table: columns (names) and rows of cells, a cell being text or null, with a schema
+    of typed fields. Cells hold their values as exact canonical text, never binary floating point: booleans true and
+    false; integers in decimal; decimals exactly, with as many fraction digits as the scale; floating-point numbers
+    as the shortest text that reads back to the same number (NaN, Infinity, -Infinity); dates YYYY-MM-DD; times
+    hh:mm:ss with the unit's fraction digits; timestamps with a time zone as the UTC instant
+    YYYY-MM-DDThh:mm:ss[.f]Z and without one as the local date and time YYYY-MM-DDThh:mm:ss[.f]; durations as the
+    count of their unit; binary as base64 (RFC 4648 section 4); UUIDs as 8-4-4-4-12 lower-case hex; lists, structs,
+    maps and unions as JSON text whose scalars are the same canonical texts (a list is an array, a struct an object
+    by field name, a map an array of [key, value] pairs, a union an object with the variant's name as its only key,
+    as Avro's JSON encoding writes it); intervals as ISO 8601 durations PnMnDTn.nS (months, days and time apart, as
+    Parquet, Arrow and Avro keep them). Writers read the same texts.
+
+    Files come from anyone: a file that cannot be read is a normal result (valid false with its problems), not an
+    error; damage inside a readable file (a malformed CSV record, a cell that does not read as its type, bytes that
+    are not valid in the charset) is reported with its position (record, line and byte offset for CSV, row for the
+    others) and reading goes on. Errors are only for requests the Gear cannot process (gear.invalid_request, never
+    retried) and for time running out (gear.timeout, retryable).
+
+    Files travel as base64 in the request and come back the same way; a reader streams through a file and keeps
+    only the window of rows asked for (rows.first and rows.count), so a large file is read page by page with memory
+    for one page; a CSV page can start where the previous one stopped (next). Every input is read under limits set by
+    the Gear's configuration (gear.yaml config limits): file_bytes (default 67108864, a file), field_bytes (default
+    1048576, one CSV field or one cell), fields (default 16384, the fields of one record or the columns of a
+    schema), depth (default 32, nested types), cells (default 4000000, the cells one response carries), problems
+    (default 1000 per file; more are counted, not listed), decoded_bytes (default 1073741824, the bytes a reader
+    decompresses or decodes from one file) and sample_bytes (default 1048576, the bytes detection reads).
   license:
     name: Apache-2.0
-paths: {}
+paths:
+  /csv/detect:
+    post:
+      operationId: detectCsv
+      summary: The charset and the dialect of CSV files
+      description: |
+        For each file, the charset: a byte order mark decides it (UTF-8, UTF-16, UTF-32, gb18030); otherwise valid
+        UTF-8 is UTF-8, and other bytes are scored in every legacy charset of the WHATWG Encoding Standard by how
+        much of the text decodes to the letters and characters the languages written in it use most. Then the
+        dialect, in the manner of CleverCSV (van den Burg et al., 2019): for every delimiter, quote and escape that
+        could have produced the sample, the pattern score (how consistently the records have the same number of
+        fields) times the type score (how many cells read as numbers, dates, booleans, empty or other known values);
+        the best wins. The header is whether the first record's cells differ in kind from those below them.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/DetectRequest'}
+      responses:
+        '200':
+          description: One result per file
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/DetectResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /csv/read:
+    post:
+      operationId: readCsv
+      summary: Read CSV files as tables, streaming, with malformed records reported where they are
+      description: |
+        Decodes each file from its charset (given or detected) and parses it in its dialect (given or detected,
+        each property given overriding the detected one). Records follow RFC 4180 and, as real files do, may end in
+        LF or CR alone, may hold the escape character before a quote instead of doubling it, may hold a stray
+        quote inside an unquoted field (kept as text, reported) and may have more or fewer fields than the header
+        (padded with null or cut, reported). An unterminated quoted field runs to the end of the file and is
+        reported at the record where it opened. With columns given, cells are read as those types; a cell that does
+        not read as its type is null and reported. Empty lines are skipped, as pandas and most readers do.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ReadCsvRequest'}
+      responses:
+        '200':
+          description: One result per file
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/ReadCsvResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /csv/write:
+    post:
+      operationId: writeCsv
+      summary: Write a table as a CSV file in a dialect and a charset
+      description: |
+        Fields are quoted as quoting says (minimal: only those holding the delimiter, the quote, the escape, CR or
+        LF, or starting or ending with a space); quotes inside quoted fields are doubled, or preceded by the escape
+        when one is given. With formula_guard, a cell starting with =, +, -, @, tab or CR is written with a leading
+        apostrophe, so that spreadsheet programs show it instead of running it (OWASP, CSV injection). A cell holding
+        a character the charset cannot write is a problem, and no file is given.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/WriteCsvRequest'}
+      responses:
+        '200':
+          description: The file
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/WriteResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /table/read:
+    post:
+      operationId: readTable
+      summary: Read Parquet, Arrow IPC and Avro files as tables
+      description: |
+        Each file is recognised by its content: Parquet (PAR1 at both ends), the Arrow IPC file format (ARROW1), the
+        Arrow IPC stream format (a schema message first) or an Avro object container file (Obj and version 1). The
+        schema is mapped to fields; only the columns asked for are decoded, and Parquet row groups before the window
+        are skipped by their row counts. Declared sizes are checked against the limits before anything is
+        allocated or decompressed for them.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ReadTableRequest'}
+      responses:
+        '200':
+          description: One result per file
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [results]
+                properties:
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/ReadTableResult'}
+        default: {$ref: '#/components/responses/Problem'}
+  /table/write:
+    post:
+      operationId: writeTable
+      summary: Write a table as a Parquet, Arrow IPC or Avro file
+      description: |
+        The table's cells are read as the fields' types (the canonical texts above) and written in the format with
+        the codec asked for. A cell that does not read as its type, or a null in a field that is not nullable, is a
+        problem, and no file is given.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/WriteTableRequest'}
+      responses:
+        '200':
+          description: The file
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/WriteResult'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -26,3 +186,320 @@ components:
           type: boolean
           description: True when the same request may succeed later (unavailable, timed out); false when it never will
         detail: {type: string}
+    File:
+      type: string
+      maxLength: 1431655768
+      description: The file in base64 (at most 1 GiB; the configured file_bytes limits it further)
+    Files:
+      type: array
+      minItems: 1
+      maxItems: 10
+      items: {$ref: '#/components/schemas/File'}
+    Columns:
+      type: array
+      maxItems: 100000
+      items: {type: string}
+      description: The column names, distinct
+    Rows:
+      type: array
+      maxItems: 10000000
+      items:
+        type: array
+        maxItems: 100000
+        items: {type: string, nullable: true}
+    Table:
+      type: object
+      required: [columns, rows]
+      properties:
+        columns: {$ref: '#/components/schemas/Columns'}
+        rows: {$ref: '#/components/schemas/Rows'}
+    Window:
+      type: object
+      description: The rows to give; all rows when absent (the cells limit still applies)
+      properties:
+        first: {type: integer, format: int64, minimum: 1, default: 1, description: The first data row (1 is the first after the header)}
+        count: {type: integer, format: int64, minimum: 1, maximum: 10000000, description: How many rows at most; to the end when absent}
+    Encoding:
+      type: string
+      maxLength: 64
+      description: |
+        A charset label of the WHATWG Encoding Standard (https://encoding.spec.whatwg.org/#names-and-labels) or
+        UTF-7, UTF-32, UTF-32LE, UTF-32BE and the IBM DOS code pages (IBM437, IBM850, IBM852, IBM855, IBM00858,
+        IBM860, IBM862, IBM863, IBM865); case and surrounding spaces do not matter. Results give the standard's name.
+    EncodingResult:
+      type: object
+      required: [name, source]
+      properties:
+        name: {type: string, description: The charset's name as the Encoding Standard spells it (UTF-8, Shift_JIS, gb18030, windows-1252)}
+        source:
+          type: string
+          description: |
+            bom: a byte order mark named it (and is not part of the text); declared: the request named it;
+            mislabeled: the request named a legacy charset but the bytes are UTF-8, read as UTF-8; detected: scored
+            from the bytes; default: nothing to tell (ASCII only), read as UTF-8.
+          x-extensible-enum: [bom, declared, mislabeled, detected, default]
+        confidence:
+          type: number
+          description: For detected, how far the winner's score is ahead of the runner-up's, 0 (a tie) to 1
+        alternatives:
+          type: array
+          maxItems: 3
+          description: For detected, the next charsets by score
+          items: {type: string}
+    Dialect:
+      type: object
+      properties:
+        delimiter: {type: string, minLength: 1, maxLength: 1, description: 'The field delimiter: one ASCII character, for example , ; tab or |'}
+        quote: {type: string, maxLength: 1, description: 'The quote character, " or '' usually (ASCII); empty for none'}
+        escape: {type: string, maxLength: 1, description: 'The ASCII character that escapes a quote inside a quoted field (\ usually); empty when quotes are doubled (RFC 4180)'}
+        line_ending:
+          type: string
+          description: The record terminator; reading accepts CRLF, LF and CR whatever it says, writing writes it
+          enum: [crlf, lf, cr]
+        comment: {type: string, maxLength: 1, description: 'Lines starting with this ASCII character are skipped; empty for none'}
+    DetectRequest:
+      type: object
+      required: [files]
+      properties:
+        files: {$ref: '#/components/schemas/Files'}
+        encoding: {$ref: '#/components/schemas/Encoding'}
+        delimiters:
+          type: string
+          minLength: 1
+          maxLength: 32
+          description: 'The delimiters to consider, as characters; default comma, semicolon, tab, pipe, colon and space'
+    DetectResult:
+      type: object
+      required: [valid, problems]
+      properties:
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/Issue'}
+        encoding: {$ref: '#/components/schemas/EncodingResult'}
+        dialect: {$ref: '#/components/schemas/Dialect'}
+        header: {type: boolean, description: The first record is a header}
+        fields: {type: integer, description: The fields of the sample's typical record}
+        confidence: {type: number, description: The winning dialect's score, 0 to 1}
+    CsvColumn:
+      type: object
+      required: [type]
+      properties:
+        name: {type: string, description: The header's column name; by position when absent}
+        type: {$ref: '#/components/schemas/FieldType'}
+        precision: {type: integer, minimum: 1, maximum: 76, description: For decimal, the digits in all}
+        scale: {type: integer, minimum: 0, maximum: 76, description: For decimal, the digits after the point}
+        unit: {$ref: '#/components/schemas/TimeUnit'}
+        timezone: {type: string, maxLength: 64, description: 'For timestamp: the zone (IANA name, or an offset +hh:mm) local times in the file are in; the value is then the UTC instant. Absent: a local date and time, and values with an offset are problems'}
+    ReadCsvRequest:
+      type: object
+      required: [files]
+      properties:
+        files: {$ref: '#/components/schemas/Files'}
+        encoding: {$ref: '#/components/schemas/Encoding'}
+        dialect: {$ref: '#/components/schemas/Dialect'}
+        header: {type: boolean, description: The first record is the header; detected when absent}
+        columns:
+          type: array
+          maxItems: 16384
+          description: |
+            The types of the columns: by name, or by position when no column has a name. Columns not listed are
+            strings. Booleans read true/false/t/f/yes/no/y/n/1/0 in any case; numbers may carry the decimal and
+            grouping separators given; dates, times and timestamps read ISO 8601 (YYYY-MM-DD, hh:mm[:ss[.f]],
+            the two joined by T or a space, with Z or an offset).
+          items: {$ref: '#/components/schemas/CsvColumn'}
+        decimal_separator: {type: string, enum: [., ','], default: ., description: The decimal separator of number cells}
+        grouping_separator: {type: string, maxLength: 1, default: '', description: 'A grouping separator to ignore in number cells (, . '' or space); none by default'}
+        nulls:
+          type: array
+          maxItems: 100
+          items: {type: string, maxLength: 256}
+          description: The cell texts read as null; by default none for string columns and the empty text for typed ones
+        rows: {$ref: '#/components/schemas/Window'}
+        start: {$ref: '#/components/schemas/Position'}
+    Position:
+      type: object
+      required: [record, line, offset]
+      description: Where a CSV record starts; give a result's next as start to read on from there without scanning again
+      properties:
+        record: {type: integer, format: int64, minimum: 1, description: The record's number, the header being 1 when there is one}
+        line: {type: integer, format: int64, minimum: 1}
+        offset: {type: integer, format: int64, minimum: 0, description: The byte offset in the file}
+    ReadCsvResult:
+      type: object
+      required: [valid, problems]
+      properties:
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/Issue'}
+        problems_count: {type: integer, format: int64, description: All problems found, more than listed when the problems limit was reached}
+        encoding: {$ref: '#/components/schemas/EncodingResult'}
+        dialect: {$ref: '#/components/schemas/Dialect'}
+        header: {type: boolean}
+        schema:
+          type: array
+          items: {$ref: '#/components/schemas/Field'}
+        table: {$ref: '#/components/schemas/Table'}
+        records: {type: integer, format: int64, description: The data records read up to where reading stopped}
+        more: {type: boolean, description: Records follow after the window}
+        next:
+          allOf: [{$ref: '#/components/schemas/Position'}]
+          description: Where the record after the window starts, when more; absent for the charsets that are not ASCII-compatible
+    WriteCsvRequest:
+      type: object
+      required: [table]
+      properties:
+        table: {$ref: '#/components/schemas/Table'}
+        header: {type: boolean, default: true, description: Write the column names first}
+        dialect: {$ref: '#/components/schemas/Dialect'}
+        quoting:
+          type: string
+          default: minimal
+          description: 'minimal: as RFC 4180 needs; all: every field; text: every field but those that are numbers; none: never (a field that would need quotes is a problem)'
+          enum: [minimal, all, text, none]
+        null_text: {type: string, maxLength: 256, default: '', description: What a null cell is written as}
+        encoding: {$ref: '#/components/schemas/Encoding'}
+        bom: {type: boolean, default: false, description: Write the charset's byte order mark first (UTF-8 with it is what spreadsheet programs recognise)}
+        formula_guard: {type: boolean, default: false}
+    WriteResult:
+      type: object
+      required: [valid, problems]
+      properties:
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/Issue'}
+        file: {type: string, description: The file in base64}
+        bytes: {type: integer, format: int64, description: The file's size}
+    TimeUnit:
+      type: string
+      enum: [s, ms, us, ns]
+      description: The unit of a time, timestamp or duration
+    FieldType:
+      type: string
+      description: |
+        The type of a field. More values are added as formats grow; treat an unknown one as text in its cells.
+        null: every value is null; integers are int8 to int64 and uint8 to uint64; float16 to float64; decimal has
+        precision and scale; fixed_binary has width; time, timestamp and duration have unit, timestamp has timezone;
+        list has item; struct and union have fields; map has key and value; enum has symbols.
+      x-extensible-enum: [null, boolean, int8, int16, int32, int64, uint8, uint16, uint32, uint64, float16, float32, float64, decimal, string, binary, fixed_binary, date, time, timestamp, duration, interval, uuid, enum, list, struct, map, union]
+    Field:
+      type: object
+      required: [name, type, nullable]
+      properties:
+        name: {type: string}
+        type: {$ref: '#/components/schemas/FieldType'}
+        nullable: {type: boolean}
+        precision: {type: integer, minimum: 1, maximum: 76}
+        scale: {type: integer, minimum: -76, maximum: 76}
+        width: {type: integer, minimum: 1, maximum: 2147483647, description: The bytes of a fixed_binary}
+        unit: {$ref: '#/components/schemas/TimeUnit'}
+        timezone: {type: string, maxLength: 64, description: 'A timestamp''s zone as the file names it (UTC, an IANA name or an offset); absent: a local timestamp'}
+        symbols:
+          type: array
+          maxItems: 100000
+          items: {type: string}
+          description: An enum's symbols
+        item: {$ref: '#/components/schemas/Field'}
+        key: {$ref: '#/components/schemas/Field'}
+        value: {$ref: '#/components/schemas/Field'}
+        fields:
+          type: array
+          maxItems: 16384
+          items: {$ref: '#/components/schemas/Field'}
+    TableFormat:
+      type: string
+      description: 'parquet; arrow: the Arrow IPC file format; arrow_stream: the Arrow IPC stream format; avro: an Avro object container file'
+      enum: [parquet, arrow, arrow_stream, avro]
+    ReadTableRequest:
+      type: object
+      required: [files]
+      properties:
+        files: {$ref: '#/components/schemas/Files'}
+        columns:
+          type: array
+          maxItems: 16384
+          items: {type: string}
+          description: The top-level columns to read, in this order; all when absent
+        rows: {$ref: '#/components/schemas/Window'}
+    ReadTableResult:
+      type: object
+      required: [valid, problems]
+      properties:
+        valid: {type: boolean}
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/Issue'}
+        problems_count: {type: integer, format: int64, description: All problems found, more than listed when the problems limit was reached}
+        format: {$ref: '#/components/schemas/TableFormat'}
+        schema:
+          type: array
+          items: {$ref: '#/components/schemas/Field'}
+        table: {$ref: '#/components/schemas/Table'}
+        records: {type: integer, format: int64, description: The rows the file holds, when it says so (Parquet, Arrow IPC files); else the rows read up to where reading stopped}
+        more: {type: boolean, description: Rows follow after the window}
+        metadata:
+          type: array
+          maxItems: 10000
+          description: The file's key-value metadata (Parquet, Arrow schema metadata, Avro header metadata but avro.schema and avro.codec)
+          items: {$ref: '#/components/schemas/KeyValue'}
+        codec: {type: string, description: 'The compression codec of the data: none, snappy, gzip, deflate, brotli, lz4, lz4_raw, zstd, xz or bzip2; for Parquet, the first column''s'}
+        created_by: {type: string, description: The writer Parquet names}
+        row_groups: {type: integer, description: Parquet's row groups, Arrow's record batches, Avro's blocks read}
+    KeyValue:
+      type: object
+      required: [key, value]
+      properties:
+        key: {type: string}
+        value: {type: string}
+    WriteTableRequest:
+      type: object
+      required: [format, schema, table]
+      properties:
+        format: {$ref: '#/components/schemas/TableFormat'}
+        schema:
+          type: array
+          minItems: 1
+          maxItems: 16384
+          items: {$ref: '#/components/schemas/Field'}
+          description: One field per column of the table, in order, named as the columns
+        table: {$ref: '#/components/schemas/Table'}
+        codec:
+          type: string
+          default: none
+          description: 'Parquet: none, snappy, gzip, brotli, lz4_raw or zstd. Arrow: none, lz4 (LZ4 frames) or zstd. Avro: none, deflate, snappy or zstd'
+          enum: [none, snappy, gzip, deflate, brotli, lz4, lz4_raw, zstd]
+        row_group_rows: {type: integer, format: int64, minimum: 1, maximum: 100000000, default: 1048576, description: Rows per Parquet row group, Arrow record batch or Avro block}
+        metadata:
+          type: array
+          maxItems: 10000
+          items: {$ref: '#/components/schemas/KeyValue'}
+    Issue:
+      type: object
+      required: [code]
+      properties:
+        code: {$ref: '#/components/schemas/IssueCode'}
+        record: {type: integer, format: int64, description: The CSV record (1 is the first, the header when there is one)}
+        line: {type: integer, format: int64, description: The CSV line the record or the problem starts on}
+        offset: {type: integer, format: int64, description: The byte offset in the file; absent for the charsets that are not ASCII-compatible (UTF-16, UTF-32, UTF-7, ISO-2022-JP), which are decoded before they are parsed}
+        row: {type: integer, format: int64, description: The data row (1 is the first after any header); for writing, the table's row}
+        column: {type: integer, description: The column (1 is the first)}
+        detail: {type: string}
+    IssueCode:
+      type: string
+      description: |
+        What is wrong. More values are added as checks are added; treat an unknown one as a problem of the file.
+        not_base64: the file is not base64. too_large: the file is over file_bytes. limit: a limit was reached
+        (detail names it) and what is past it is left out. not_table: the content is none of the formats.
+        malformed: the file's structure is broken (detail says where); unsupported: a feature the Gear does not
+        read (detail names it). encoding_unknown: the label names no charset. encoding_invalid: bytes not valid in
+        the charset became U+FFFD. encoding_mislabeled: the charset named is not the one of the bytes, which were
+        read as UTF-8. unterminated_quote: a quoted field runs to the end of the file. stray_quote: a quote inside
+        an unquoted field, or text after a closing quote. field_count: a record with more or fewer fields than the
+        header (or the first record). field_too_large: a field over field_bytes, null. type: a cell that does not
+        read as its column's type, null. not_nullable: a null in a field that is not nullable. unencodable: a
+        character the charset cannot write. unknown_column: a column asked for is not in the file. column_renamed: a
+        header's name that is empty or repeats an earlier one was given a new one (column_N, or the name with _2,
+        _3 ...), detail the original. quoting: with quoting none, a field that needs quotes.
+      x-extensible-enum: [not_base64, too_large, limit, not_table, malformed, unsupported, encoding_unknown, encoding_invalid, encoding_mislabeled, unterminated_quote, stray_quote, field_count, field_too_large, type, not_nullable, unencodable, unknown_column, column_renamed, quoting]

@@ -2,4 +2,6 @@
 
 package gen
 
-const ()
+const (
+	MediaTypeApplicationJSON string = "application/json"
+)

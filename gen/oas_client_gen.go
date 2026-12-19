@@ -4,8 +4,20 @@ package gen
 
 import (
 	"context"
+	"io"
 	"net/url"
 	"strings"
+	"time"
+
+	"github.com/go-faster/errors"
+	ht "github.com/ogen-go/ogen/http"
+	"github.com/ogen-go/ogen/otelogen"
+	"github.com/ogen-go/ogen/uri"
+	"go.opentelemetry.io/otel/attribute"
+	"go.opentelemetry.io/otel/codes"
+	"go.opentelemetry.io/otel/metric"
+	semconv "go.opentelemetry.io/otel/semconv/v1.39.0"
+	"go.opentelemetry.io/otel/trace"
 )
 
 func trimTrailingSlashes(u *url.URL) {
@@ -15,6 +27,60 @@ func trimTrailingSlashes(u *url.URL) {
 
 // Invoker invokes operations described by OpenAPI v3 specification.
 type Invoker interface {
+	// DetectCsv invokes detectCsv operation.
+	//
+	// For each file, the charset: a byte order mark decides it (UTF-8, UTF-16, UTF-32, gb18030); otherwise
+	// valid UTF-8 is UTF-8, and other bytes are scored in every legacy charset of the WHATWG Encoding
+	// Standard by how much of the text decodes to the letters and characters the languages written in it
+	// use most. Then the dialect, in the manner of CleverCSV (van den Burg et al., 2019): for every
+	// delimiter, quote and escape that could have produced the sample, the pattern score (how consistently
+	// the records have the same number of fields) times the type score (how many cells read as numbers,
+	// dates, booleans, empty or other known values); the best wins. The header is whether the first
+	// record's cells differ in kind from those below them.
+	//
+	// POST /csv/detect
+	DetectCsv(ctx context.Context, request *DetectRequest) (*DetectCsvOK, error)
+	// ReadCsv invokes readCsv operation.
+	//
+	// Decodes each file from its charset (given or detected) and parses it in its dialect (given or
+	// detected, each property given overriding the detected one). Records follow RFC 4180 and, as real
+	// files do, may end in LF or CR alone, may hold the escape character before a quote instead of
+	// doubling it, may hold a stray quote inside an unquoted field (kept as text, reported) and may have
+	// more or fewer fields than the header (padded with null or cut, reported). An unterminated quoted
+	// field runs to the end of the file and is reported at the record where it opened. With columns given,
+	// cells are read as those types; a cell that does not read as its type is null and reported.
+	//
+	// POST /csv/read
+	ReadCsv(ctx context.Context, request *ReadCsvRequest) (*ReadCsvOK, error)
+	// ReadTable invokes readTable operation.
+	//
+	// Each file is recognised by its content: Parquet (PAR1 at both ends), the Arrow IPC file format
+	// (ARROW1), the Arrow IPC stream format (a schema message first) or an Avro object container file (Obj
+	// and version 1). The schema is mapped to fields; only the columns asked for are decoded, and Parquet
+	// row groups before the window are skipped by their row counts. Declared sizes are checked against the
+	// limits before anything is allocated or decompressed for them.
+	//
+	// POST /table/read
+	ReadTable(ctx context.Context, request *ReadTableRequest) (*ReadTableOK, error)
+	// WriteCsv invokes writeCsv operation.
+	//
+	// Fields are quoted as quoting says (minimal: only those holding the delimiter, the quote, the escape,
+	// CR or LF, or starting or ending with a space); quotes inside quoted fields are doubled, or preceded
+	// by the escape when one is given. With formula_guard, a cell starting with =, +, -, @, tab or CR is
+	// written with a leading apostrophe, so that spreadsheet programs show it instead of running it
+	// (OWASP, CSV injection). A cell holding a character the charset cannot write is a problem, and no
+	// file is given.
+	//
+	// POST /csv/write
+	WriteCsv(ctx context.Context, request *WriteCsvRequest) (*WriteResult, error)
+	// WriteTable invokes writeTable operation.
+	//
+	// The table's cells are read as the fields' types (the canonical texts above) and written in the
+	// format with the codec asked for. A cell that does not read as its type, or a null in a field that is
+	// not nullable, is a problem, and no file is given.
+	//
+	// POST /table/write
+	WriteTable(ctx context.Context, request *WriteTableRequest) (*WriteResult, error)
 }
 
 // Client implements OAS client.
@@ -54,4 +120,443 @@ func (c *Client) requestURL(ctx context.Context) *url.URL {
 		return c.serverURL
 	}
 	return u
+}
+
+// DetectCsv invokes detectCsv operation.
+//
+// For each file, the charset: a byte order mark decides it (UTF-8, UTF-16, UTF-32, gb18030); otherwise
+// valid UTF-8 is UTF-8, and other bytes are scored in every legacy charset of the WHATWG Encoding
+// Standard by how much of the text decodes to the letters and characters the languages written in it
+// use most. Then the dialect, in the manner of CleverCSV (van den Burg et al., 2019): for every
+// delimiter, quote and escape that could have produced the sample, the pattern score (how consistently
+// the records have the same number of fields) times the type score (how many cells read as numbers,
+// dates, booleans, empty or other known values); the best wins. The header is whether the first
+// record's cells differ in kind from those below them.
+//
+// POST /csv/detect
+func (c *Client) DetectCsv(ctx context.Context, request *DetectRequest) (*DetectCsvOK, error) {
+	res, err := c.sendDetectCsv(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendDetectCsv(ctx context.Context, request *DetectRequest) (res *DetectCsvOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("detectCsv"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/csv/detect"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, DetectCsvOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/csv/detect"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeDetectCsvRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeDetectCsvResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ReadCsv invokes readCsv operation.
+//
+// Decodes each file from its charset (given or detected) and parses it in its dialect (given or
+// detected, each property given overriding the detected one). Records follow RFC 4180 and, as real
+// files do, may end in LF or CR alone, may hold the escape character before a quote instead of
+// doubling it, may hold a stray quote inside an unquoted field (kept as text, reported) and may have
+// more or fewer fields than the header (padded with null or cut, reported). An unterminated quoted
+// field runs to the end of the file and is reported at the record where it opened. With columns given,
+// cells are read as those types; a cell that does not read as its type is null and reported.
+//
+// POST /csv/read
+func (c *Client) ReadCsv(ctx context.Context, request *ReadCsvRequest) (*ReadCsvOK, error) {
+	res, err := c.sendReadCsv(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendReadCsv(ctx context.Context, request *ReadCsvRequest) (res *ReadCsvOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("readCsv"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/csv/read"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ReadCsvOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/csv/read"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeReadCsvRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeReadCsvResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ReadTable invokes readTable operation.
+//
+// Each file is recognised by its content: Parquet (PAR1 at both ends), the Arrow IPC file format
+// (ARROW1), the Arrow IPC stream format (a schema message first) or an Avro object container file (Obj
+// and version 1). The schema is mapped to fields; only the columns asked for are decoded, and Parquet
+// row groups before the window are skipped by their row counts. Declared sizes are checked against the
+// limits before anything is allocated or decompressed for them.
+//
+// POST /table/read
+func (c *Client) ReadTable(ctx context.Context, request *ReadTableRequest) (*ReadTableOK, error) {
+	res, err := c.sendReadTable(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendReadTable(ctx context.Context, request *ReadTableRequest) (res *ReadTableOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("readTable"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/table/read"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, ReadTableOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/table/read"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeReadTableRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeReadTableResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// WriteCsv invokes writeCsv operation.
+//
+// Fields are quoted as quoting says (minimal: only those holding the delimiter, the quote, the escape,
+// CR or LF, or starting or ending with a space); quotes inside quoted fields are doubled, or preceded
+// by the escape when one is given. With formula_guard, a cell starting with =, +, -, @, tab or CR is
+// written with a leading apostrophe, so that spreadsheet programs show it instead of running it
+// (OWASP, CSV injection). A cell holding a character the charset cannot write is a problem, and no
+// file is given.
+//
+// POST /csv/write
+func (c *Client) WriteCsv(ctx context.Context, request *WriteCsvRequest) (*WriteResult, error) {
+	res, err := c.sendWriteCsv(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendWriteCsv(ctx context.Context, request *WriteCsvRequest) (res *WriteResult, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("writeCsv"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/csv/write"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, WriteCsvOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/csv/write"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeWriteCsvRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeWriteCsvResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// WriteTable invokes writeTable operation.
+//
+// The table's cells are read as the fields' types (the canonical texts above) and written in the
+// format with the codec asked for. A cell that does not read as its type, or a null in a field that is
+// not nullable, is a problem, and no file is given.
+//
+// POST /table/write
+func (c *Client) WriteTable(ctx context.Context, request *WriteTableRequest) (*WriteResult, error) {
+	res, err := c.sendWriteTable(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendWriteTable(ctx context.Context, request *WriteTableRequest) (res *WriteResult, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("writeTable"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/table/write"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, WriteTableOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/table/write"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeWriteTableRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeWriteTableResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
 }

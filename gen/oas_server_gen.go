@@ -2,8 +2,70 @@
 
 package gen
 
+import (
+	"context"
+)
+
 // Handler handles operations described by OpenAPI v3 specification.
 type Handler interface {
+	// DetectCsv implements detectCsv operation.
+	//
+	// For each file, the charset: a byte order mark decides it (UTF-8, UTF-16, UTF-32, gb18030); otherwise
+	// valid UTF-8 is UTF-8, and other bytes are scored in every legacy charset of the WHATWG Encoding
+	// Standard by how much of the text decodes to the letters and characters the languages written in it
+	// use most. Then the dialect, in the manner of CleverCSV (van den Burg et al., 2019): for every
+	// delimiter, quote and escape that could have produced the sample, the pattern score (how consistently
+	// the records have the same number of fields) times the type score (how many cells read as numbers,
+	// dates, booleans, empty or other known values); the best wins. The header is whether the first
+	// record's cells differ in kind from those below them.
+	//
+	// POST /csv/detect
+	DetectCsv(ctx context.Context, req *DetectRequest) (*DetectCsvOK, error)
+	// ReadCsv implements readCsv operation.
+	//
+	// Decodes each file from its charset (given or detected) and parses it in its dialect (given or
+	// detected, each property given overriding the detected one). Records follow RFC 4180 and, as real
+	// files do, may end in LF or CR alone, may hold the escape character before a quote instead of
+	// doubling it, may hold a stray quote inside an unquoted field (kept as text, reported) and may have
+	// more or fewer fields than the header (padded with null or cut, reported). An unterminated quoted
+	// field runs to the end of the file and is reported at the record where it opened. With columns given,
+	// cells are read as those types; a cell that does not read as its type is null and reported.
+	//
+	// POST /csv/read
+	ReadCsv(ctx context.Context, req *ReadCsvRequest) (*ReadCsvOK, error)
+	// ReadTable implements readTable operation.
+	//
+	// Each file is recognised by its content: Parquet (PAR1 at both ends), the Arrow IPC file format
+	// (ARROW1), the Arrow IPC stream format (a schema message first) or an Avro object container file (Obj
+	// and version 1). The schema is mapped to fields; only the columns asked for are decoded, and Parquet
+	// row groups before the window are skipped by their row counts. Declared sizes are checked against the
+	// limits before anything is allocated or decompressed for them.
+	//
+	// POST /table/read
+	ReadTable(ctx context.Context, req *ReadTableRequest) (*ReadTableOK, error)
+	// WriteCsv implements writeCsv operation.
+	//
+	// Fields are quoted as quoting says (minimal: only those holding the delimiter, the quote, the escape,
+	// CR or LF, or starting or ending with a space); quotes inside quoted fields are doubled, or preceded
+	// by the escape when one is given. With formula_guard, a cell starting with =, +, -, @, tab or CR is
+	// written with a leading apostrophe, so that spreadsheet programs show it instead of running it
+	// (OWASP, CSV injection). A cell holding a character the charset cannot write is a problem, and no
+	// file is given.
+	//
+	// POST /csv/write
+	WriteCsv(ctx context.Context, req *WriteCsvRequest) (*WriteResult, error)
+	// WriteTable implements writeTable operation.
+	//
+	// The table's cells are read as the fields' types (the canonical texts above) and written in the
+	// format with the codec asked for. A cell that does not read as its type, or a null in a field that is
+	// not nullable, is a problem, and no file is given.
+	//
+	// POST /table/write
+	WriteTable(ctx context.Context, req *WriteTableRequest) (*WriteResult, error)
+	// NewError creates *ProblemStatusCode from error returned by handler.
+	//
+	// Used for common default response.
+	NewError(ctx context.Context, err error) *ProblemStatusCode
 }
 
 // Server implements http server based on OpenAPI v3 specification and

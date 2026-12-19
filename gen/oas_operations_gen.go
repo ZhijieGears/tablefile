@@ -5,4 +5,10 @@ package gen
 // OperationName is the ogen operation name
 type OperationName = string
 
-const ()
+const (
+	DetectCsvOperation  OperationName = "DetectCsv"
+	ReadCsvOperation    OperationName = "ReadCsv"
+	ReadTableOperation  OperationName = "ReadTable"
+	WriteCsvOperation   OperationName = "WriteCsv"
+	WriteTableOperation OperationName = "WriteTable"
+)

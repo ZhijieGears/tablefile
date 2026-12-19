@@ -3,7 +3,12 @@ category: A3
 language: go
 license: Apache-2.0
 contract: contract/openapi.yaml
-operations: {}
+operations:
+  detectCsv: {call: request}
+  readCsv: {call: request}
+  writeCsv: {call: request}
+  readTable: {call: request}
+  writeTable: {call: request}
 config:
   type: object
   additionalProperties: false
@@ -11,7 +16,20 @@ config:
     lazy:
       type: array
       items: {type: string}
-      description: Load units loaded on first use instead of at start-up, as path.Match patterns (gearkit's serve --config FILE).
+      description: Load units loaded on first use instead of at start-up, as path.Match patterns; the Gear has none.
+    limits:
+      type: object
+      additionalProperties: false
+      description: Limits every input is read under, against hostile files (contract/openapi.yaml, info.description).
+      properties:
+        file_bytes: {type: integer, minimum: 1, maximum: 1073741824, default: 67108864, description: A file, read or written}
+        field_bytes: {type: integer, minimum: 1, maximum: 1073741824, default: 1048576, description: One CSV field or one cell}
+        fields: {type: integer, minimum: 1, maximum: 100000, default: 16384, description: The fields of one record or the columns of a schema}
+        depth: {type: integer, minimum: 1, maximum: 1000, default: 32, description: Nested types}
+        cells: {type: integer, minimum: 1, maximum: 1000000000, default: 4000000, description: The cells one response carries or one request writes}
+        problems: {type: integer, minimum: 1, maximum: 1000000, default: 1000, description: Problems listed per file}
+        decoded_bytes: {type: integer, minimum: 1, maximum: 1099511627776, default: 1073741824, description: Bytes a reader decompresses or decodes from one file}
+        sample_bytes: {type: integer, minimum: 1024, maximum: 1073741824, default: 1048576, description: Bytes charset and dialect detection read}
     needs:
       type: object
       additionalProperties: false
