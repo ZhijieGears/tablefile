@@ -37,7 +37,8 @@ func (UnimplementedHandler) DetectCsv(ctx context.Context, req *DetectRequest) (
 // doubling it, may hold a stray quote inside an unquoted field (kept as text, reported) and may have
 // more or fewer fields than the header (padded with null or cut, reported). An unterminated quoted
 // field runs to the end of the file and is reported at the record where it opened. With columns given,
-// cells are read as those types; a cell that does not read as its type is null and reported.
+// cells are read as those types; a cell that does not read as its type is null and reported. Empty
+// lines are skipped, as pandas and most readers do.
 //
 // POST /csv/read
 func (UnimplementedHandler) ReadCsv(ctx context.Context, req *ReadCsvRequest) (r *ReadCsvOK, _ error) {

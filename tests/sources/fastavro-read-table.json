@@ -1,0 +1,202 @@
+{
+ "reference": {
+  "name": "fastavro",
+  "version": "1.14.0",
+  "runtime": "Python 3.14.4",
+  "settings": "fastavro.reader"
+ },
+ "files": {
+  "weather-deflate.avro": {
+   "source": "https://github.com/apache/avro/tree/main/share/test/data/weather-deflate.avro",
+   "sha256": "aa0e92d1f64d86405a5ce96e52c29919832b9c79f1d5717eba4bb57f766a0a44",
+   "schema": [
+    {
+     "name": "station",
+     "type": "string",
+     "nullable": false
+    },
+    {
+     "name": "time",
+     "type": "int64",
+     "nullable": false
+    },
+    {
+     "name": "temp",
+     "type": "int32",
+     "nullable": false
+    }
+   ],
+   "rows": [
+    [
+     "011990-99999",
+     "-619524000000",
+     "0"
+    ],
+    [
+     "011990-99999",
+     "-619506000000",
+     "22"
+    ],
+    [
+     "011990-99999",
+     "-619484400000",
+     "-11"
+    ],
+    [
+     "012650-99999",
+     "-655531200000",
+     "111"
+    ],
+    [
+     "012650-99999",
+     "-655509600000",
+     "78"
+    ]
+   ]
+  },
+  "weather-snappy.avro": {
+   "source": "https://github.com/apache/avro/tree/main/share/test/data/weather-snappy.avro",
+   "sha256": "7c640d43a2f61bbf7851e2d3df4cee71e9aa8c0f420cef169c23b43fcc216c3b",
+   "schema": [
+    {
+     "name": "station",
+     "type": "string",
+     "nullable": false
+    },
+    {
+     "name": "time",
+     "type": "int64",
+     "nullable": false
+    },
+    {
+     "name": "temp",
+     "type": "int32",
+     "nullable": false
+    }
+   ],
+   "rows": [
+    [
+     "011990-99999",
+     "-619524000000",
+     "0"
+    ],
+    [
+     "011990-99999",
+     "-619506000000",
+     "22"
+    ],
+    [
+     "011990-99999",
+     "-619484400000",
+     "-11"
+    ],
+    [
+     "012650-99999",
+     "-655531200000",
+     "111"
+    ],
+    [
+     "012650-99999",
+     "-655509600000",
+     "78"
+    ]
+   ]
+  },
+  "weather-zstd.avro": {
+   "source": "https://github.com/apache/avro/tree/main/share/test/data/weather-zstd.avro",
+   "sha256": "46c50f7a8928b1ef576b8defae7504d14a166afc745a616e3fba6322ecf0b36c",
+   "schema": [
+    {
+     "name": "station",
+     "type": "string",
+     "nullable": false
+    },
+    {
+     "name": "time",
+     "type": "int64",
+     "nullable": false
+    },
+    {
+     "name": "temp",
+     "type": "int32",
+     "nullable": false
+    }
+   ],
+   "rows": [
+    [
+     "011990-99999",
+     "-619524000000",
+     "0"
+    ],
+    [
+     "011990-99999",
+     "-619506000000",
+     "22"
+    ],
+    [
+     "011990-99999",
+     "-619484400000",
+     "-11"
+    ],
+    [
+     "012650-99999",
+     "-655531200000",
+     "111"
+    ],
+    [
+     "012650-99999",
+     "-655509600000",
+     "78"
+    ]
+   ]
+  },
+  "weather.avro": {
+   "source": "https://github.com/apache/avro/tree/main/share/test/data/weather.avro",
+   "sha256": "9298fc50cd99571b8480af60886cd6b10c5dd1cc0aea2d91b444e1c66befd25f",
+   "schema": [
+    {
+     "name": "station",
+     "type": "string",
+     "nullable": false
+    },
+    {
+     "name": "time",
+     "type": "int64",
+     "nullable": false
+    },
+    {
+     "name": "temp",
+     "type": "int32",
+     "nullable": false
+    }
+   ],
+   "rows": [
+    [
+     "011990-99999",
+     "-619524000000",
+     "0"
+    ],
+    [
+     "011990-99999",
+     "-619506000000",
+     "22"
+    ],
+    [
+     "011990-99999",
+     "-619484400000",
+     "-11"
+    ],
+    [
+     "012650-99999",
+     "-655531200000",
+     "111"
+    ],
+    [
+     "012650-99999",
+     "-655509600000",
+     "78"
+    ]
+   ]
+  }
+ }
+}

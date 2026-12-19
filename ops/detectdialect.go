@@ -284,7 +284,7 @@ func isTimeCell(c string) bool {
 // detectHeader decides whether the first record names the columns, as Python's csv.Sniffer.has_header does
 // (Lib/csv.py of Python 3.14): each column votes for a header when its first cell is of another kind than the cells
 // below it, or when the cells below all have one length and the first another; against when they agree. Columns
-// whose cells below are all text and of mixed lengths abstain.
+// whose cells below are all text and of mixed lengths abstain. Unlike Python, a vote on kinds weighs two.
 func detectHeader(recs [][]string) bool {
 	if len(recs) < 2 {
 		return false
@@ -323,10 +323,11 @@ func detectHeader(recs [][]string) bool {
 				}
 			}
 			if bodyKind != kindText {
+				// A type that differs counts twice as much as a length that does: it rarely happens by chance.
 				if hk != bodyKind && hk != kindEmpty {
-					votes++
+					votes += 2
 				} else {
-					votes--
+					votes -= 2
 				}
 				continue
 			}

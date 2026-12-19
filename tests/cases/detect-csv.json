@@ -1,0 +1,601 @@
+{
+ "cases": [
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ",",
+    "escape": "",
+    "line_ending": "crlf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "windows-1252",
+    "source": "detected"
+   },
+   "fields": 6,
+   "file": "SUQsTmFtZSxTdGFkdCxQcm9kdWt0LEJlbWVya3VuZywyMDI0DQoxMDAxLEZyYW7nb2lzIER1cHLpLEJlc2Fu529uLENy6G1lIGJy+2zpZSxMaXZy6SDgIGwnZW50cmVw9HQgbnVt6XJvIDMsMjAyNC0wMy0wMQ0KMTAwMixK/HJnZW4gTfxsbGVyLE38bmNoZW4sS+RzZXNw5HR6bGUsIkdy9t9lIHBhc3N0LCBMaWVmZXJ1bmcgcPxua3RsaWNoIiwyMDI0LTAzLTAyDQoxMDAzLEpvc+kgTXXxb3osTG9ncm/xbyxQafFhIGNvbGFkYSxQYWfzIGNvbiB0YXJqZXRhOyBlbnbtbyBtYfFhbmEsMjAyNC0wMy0wMw0KMTAwNCxT+HJlbiDGcvgsxXJodXMsU234cnJlYnL4ZCxMZXZlcmV0IGb4ciB0aWRlbiwyMDI0LTAzLTA0DQoxMDA1LFpv6yBCcm9udOssUmV5a2phdu1rLENhZukgYXUgbGFpdCxS6XNlcnbpIHBvdXIgbCfpdOksMjAyNC0wMy0wNQ0K",
+   "header": true,
+   "note": "en/fr/de/es in windows-1252, delimiter \",\"",
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ";",
+    "escape": "",
+    "line_ending": "lf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "windows-1250",
+    "source": "detected"
+   },
+   "fields": 6,
+   "file": "SUQ7TmF6d2lza287TWlhc3RvO1Rvd2FyO1V3YWdpOzIwMjQKMTAwMTujdWthc3ogV/NqY2lrO6PzZJ87r/OzdGUgamFis2thO0Rvc3Rhd2EgdyCccm9k6iwgcLNhdG5vnOYgZ29083druTsyMDI0LTAzLTAxCjEwMDI7TWGzZ29yemF0YSBLb3dhbGN6eWs7S3Jha/N3O4x3aWW/ZSCcbGVkemllO1phbfN3aWVuaWUgcG90d2llcmR6b25lIHByemV6IGtzaepnb3e5OzIwMjQtMDMtMDIKMTAwMztKafjtIE5vduFrO1BsemXyO1CaZW5p6G7hIG1vdWthO9roZXQgemFwbGFjZW4sIHpib57tIHD4ZXZlem1lIPhpZGnoOzIwMjQtMDMtMDMKMTAwNDtaZGVu7GsgRHZv+OFrO8hlc2vpIEJ1ZOxqb3ZpY2U7jmx1dOkgmnZlc3RreTtEb2Thbu0gcPjtmnTtIOh0dnJ0ZWs7MjAyNC0wMy0wNAo=",
+   "header": true,
+   "note": "pl/cs in windows-1250, delimiter \";\"",
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": "\t",
+    "escape": "",
+    "line_ending": "lf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "ISO-8859-2",
+    "source": "detected"
+   },
+   "fields": 5,
+   "file": "SUQJTmF6d2lza28JTWlhc3RvCVV3YWdpCTIwMjQKMTAwMQmjdWthc3ogV/NqY2lrCaPzZLwJRG9zdGF3YSB3ILZyb2TqLCBws2F0bm+25iBnb3Tzd2uxCTIwMjQtMDMtMDEKMTAwMglBZ25pZXN6a2EgpmzqemFrCUdkYfFzawmmY2mxZ25p6nRvIG5hbGW/bm+25iB6YSBwYbxkemllcm5pawkyMDI0LTAzLTAyCjEwMDMJQm+/ZW5hIEphtmtpZXdpY3oJpndpbm91arZjaWUJrGxlIHpha3Np6mdvd2FuYSBmYWt0dXJhLCBwcm+2YmEgbyBrb3Jla3TqCTIwMjQtMDMtMDMK",
+   "header": true,
+   "note": "pl in iso-8859-2, delimiter \"\\t\"",
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": "|",
+    "escape": "",
+    "line_ending": "crlf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "windows-1251",
+    "source": "detected"
+   },
+   "fields": 6,
+   "file": "SUR81ODs6Ovo/3zD7vDu5HzS7uLg8HzP8Ojs5ffg7ejlfDIwMjQNCjEwMDF8yOLg7e7iINHl8OPl6XzM7vHq4uB81+DpIPe48O376XzE7vHy4OLq4CDiIO//8u3o9vMg7+7x6+Ug7uHl5OB8MjAyNC0wMy0wMQ0KMTAwMnzP5fLw7uLgIMDt7eB80eDt6vItz+Xy5fDh8/DjfMzu6+7q7nzO7+vg8uAg7eDr6Pft++zoIO/w6CDv7uvz9+Xt6Oh8MjAyNC0wMy0wMg0KMTAwM3zR6OTu8O7iIM3o6u7r4Ol8ze7i7vHo4ejw8ep81evl4SDw5uDt7ul8x+Dq4Ocg7+7k8uLl8ObkuO0g7OXt5eTm5fDu7HwyMDI0LTAzLTAzDQoxMDA0fMrz5+3l9u7i4CDO6/zj4HzF6uDy5fDo7eHz8ON80fvwIPLiuPDk++l80fe48iDi+/Hy4OLr5e0sIObkuOwg7u/r4PLzfDIwMjQtMDMtMDQNCg==",
+   "header": true,
+   "note": "ru in windows-1251, delimiter \"|\"",
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ",",
+    "escape": "",
+    "line_ending": "lf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "KOI8-U",
+    "source": "detected"
+   },
+   "fields": 5,
+   "file": "SUQs5sHNyczJ0Sznz9LPxCzw0snNxd7BzsnFLDIwMjQKMTAwMSzp18HOz9cg88XSx8XKLO3P08vXwSzkz9PUwdfLwSDXINDR1M7Jw9Ug0M/TzMUgz8LFxMEsMjAyNC0wMy0wMQoxMDAyLPDF1NLP18Eg4c7OwSzzwc7L1C3wxdTF0sLV0scs79DMwdTBIM7BzMneztnNySDQ0skg0M/M1d7FzsnJLDIwMjQtMDMtMDIKMTAwMyzzycTP0s/XIO7Jy8/Mwcos7s/Xz9PJwsnS08ss+sHLwdog0M/E1NfF0tbEo84gzcXOxcTWxdLPzSwyMDI0LTAzLTAzCg==",
+   "header": true,
+   "note": "ru in koi8-r, delimiter \",\"",
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ",",
+    "escape": "",
+    "line_ending": "crlf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "KOI8-U",
+    "source": "detected"
+   },
+   "fields": 5,
+   "file": "SUQs8NKm2tfJ3cUs7abT1M8s8NLJzabUy8EsMjAyNA0KMTAwMSz7xdfexc7LzyD0wdLB0yzryafXLOTP09TB18vBINcg0CfR1M7Jw8Ag0KbTzNEgz8KmxNUsMjAyNC0wMy0wMQ0KMTAwMizrz9fBzNje1csgttLJzsEs7NjXptcs79DMwdTBIMfP1KbXy8/AINCmxCDewdMgz9TSyc3Bzs7RLDIwMjQtMDMtMDINCjEwMDMs4s/OxMHSxc7LzyC018fFzizowdLLptcs+sHNz9fMxc7O0SDQpsTU18XSxNbFzsUgzcXOxcTWxdLPzSwyMDI0LTAzLTAzDQo=",
+   "header": true,
+   "note": "uk in koi8-u, delimiter \",\"",
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ";",
+    "escape": "",
+    "line_ending": "lf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "IBM866",
+    "source": "detected"
+   },
+   "fields": 5,
+   "file": "SUQ7lKCsqKuo7zuDruCupDuP4KispeegrailOzIwMjQKMTAwMTuIoqCtrqIgkaXgo6WpO4yu4aqioDuEruHioKKqoCCiIK/v4q2o5uMgr67hq6UgrqGlpKA7MjAyNC0wMy0wMQoxMDAyO4+l4uCuoqAggK2toDuRoK2q4i2PpeKl4KHj4KM7jq+roOKgIK2gq6jnreusqCCv4Kggr66r4+elraioOzIwMjQtMDMtMDIKMTAwMzuRqKSu4K6iII2oqq6roKk7ja6iruGooajg4ao7h6CqoKcgr66k4qKl4Kak8a0grKWtpaSmpeCurDsyMDI0LTAzLTAzCg==",
+   "header": true,
+   "note": "ru in ibm866, delimiter \";\"",
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": "\t",
+    "escape": "",
+    "line_ending": "lf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "windows-1253",
+    "source": "detected"
+   },
+   "fields": 5,
+   "file": "SUQJxfD+7fXs7wnQ/OvnCdPn7OXf+fPnCTIwMjQKMTAwMQnQ4fDh5Pzw7/Xr7/Igw+n+8ePv8gnB6N7t4QnQ4fHc5O/z5yD05+0g0OHx4fPq5fXeIPTvIOHw/OPl9ezhCTIwMjQtMDMtMDEKMTAwMgnN6erv69zv9SDM4fHf4QnI5fPz4evv7d/q5wnQ6+fx+ezeIOzlIOzl9PHn9Nwg6uH03CD05+0g8OHx4evh4t4JMjAyNC0wMy0wMgoxMDAzCcPl+fHj3+/1IMTn7N708efyCdDc9PHhCccg8OHx4ePj5evf4SDl8Oni5eLh6f7o5+rlIOHw/CD07+0g9fDl/ej17e8JMjAyNC0wMy0wMwo=",
+   "header": true,
+   "note": "el in windows-1253, delimiter \"\\t\"",
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": "|",
+    "escape": "",
+    "line_ending": "crlf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "windows-1254",
+    "source": "detected"
+   },
+   "fields": 5,
+   "file": "SUR8U295YWT9fN5laGlyfEHn/WtsYW1hfDIwMjQNCjEwMDF8Wf1sbWF6IEF5/mV83XN0YW5idWx8VGVzbGltYXQgY3VtYSD28GxlZGVuIHNvbnJhIHlhcP1sYWNha3wyMDI0LTAzLTAxDQoxMDAyfNZ6dPxyayBNZWhtZXR83XptaXJ81mRlbWUgdGVzbGltYXR0YSBuYWtpdCBvbGFyYWsgYWz9bmFjYWt8MjAyNC0wMy0wMg0KMTAwM3zHZWxpayBH/Gz+ZW58RXNraf5laGlyfFNpcGFyaf4gbfxk/HIgdGFyYWb9bmRhbiBvbmF5bGFuZP18MjAyNC0wMy0wMw0K",
+   "header": true,
+   "note": "tr in windows-1254, delimiter \"|\"",
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ",",
+    "escape": "",
+    "line_ending": "lf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "windows-1255",
+    "source": "detected"
+   },
+   "fields": 5,
+   "file": "SUQs+e0g7vn05+Qs8un4LOTy+OQsMjAyNAoxMDAxLOvk7yDj5eMs6fjl+ezp7Szu+ezl5yDh6eXtIPnp+ekg4Of46SDk9uT46entLDIwMjQtMDMtMDEKMTAwMizs5ekg+fjkLPrsIODh6eEs+vns5e0g4e7m5e7vIOHy+iD34ez6IOTu+ezl5ywyMDI0LTAzLTAyCjEwMDMs7ub45+kg6eXx8yzn6fTkLOTk5u7w5CDg5fn45CDy7CDp4+kg5O7w5OwsMjAyNC0wMy0wMwo=",
+   "header": true,
+   "note": "he in windows-1255, delimiter \",\"",
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ",",
+    "escape": "",
+    "line_ending": "crlf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "windows-1256",
+    "source": "detected"
+   },
+   "fields": 5,
+   "file": "SUQsx9PjIMfh2sfG4cksx+Hjz+3kySzj4cfN2cksMjAyNA0KMTAwMSzH4cPN488g483jzyzH4d7H5dHJLMfhyubV7eEg7ebjIMfhzOPaySDI2s8gx+HZ5dEsMjAyNC0wMy0wMQ0KMTAwMizH4c3T5CDdx9jjySzH4dHtx9Ysx+HP3dog5N7PxyDa5M8gx+HH08rhx+MsMjAyNC0wMy0wMg0KMTAwMyzH4drh7SDDzePPLM/I7SzK4yDKw9/tzyDH4djhyCDj5CDeyOEgx+Hjz+3RLDIwMjQtMDMtMDMNCg==",
+   "header": true,
+   "note": "ar in windows-1256, delimiter \",\"",
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ";",
+    "escape": "",
+    "line_ending": "lf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "windows-1257",
+    "source": "detected"
+   },
+   "fields": 5,
+   "file": "SUQ7UGF2YXJk6ztNaWVzdGFzO1Bhc3RhYmE7MjAyNAoxMDAxO0themxhdXNrYXMgSm9uYXM7Vmlsbml1cztQcmlzdGF0eW1hcyBwZW5rdGFkaWVu4SBwbyBwaWV0+DsyMDI0LTAzLTAxCjEwMDI7QudyemnyYSBM7mdhO1LuZ2E7QXBtYWtzYSBza2FpZHLiIG5hdWTiIHNh8mVtb3QgcHJlY2k7MjAyNC0wMy0wMgoxMDAzO951a2F1c2tpZW7rIFL7dGE7S2F1bmFzO1X+c2FreW3gIHBhdHZpcnRpbm8gdmFkb3ZhczsyMDI0LTAzLTAzCg==",
+   "header": true,
+   "note": "lt/lv in windows-1257, delimiter \";\"",
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": "\t",
+    "escape": "",
+    "line_ending": "lf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "windows-1258",
+    "source": "detected"
+   },
+   "fields": 5,
+   "file": "SUQJSG/yIHTqbglUaOBuaCBwaPTsCUdoaSBjaPoJMjAyNAoxMDAxCU5ndXnq3m4gVuNuIEFuCUjgIE708mkJR2lhbyBo4G5nIHbgbyBjaGnqzHUgdGj97CBz4XUJMjAyNC0wMy0wMQoxMDAyCVRy4sxuIFRoafIgQmnMbmgJ0OAgTuPebmcJVGhhbmggdG/hbiBi48xuZyB0aerMbiBt4/J0IGtoaSBuaOLybiBo4G5nCTIwMjQtMDMtMDIKMTAwMwlM6iBIb+BuZyBD/fXMbmcJSGHSaSBQaG/MbmcJ0PVuIGjgbmcg8GHeIPD99fJjIHF1YdJuIGx57CB44WMgbmji8m4JMjAyNC0wMy0wMwo=",
+   "header": true,
+   "note": "vi in windows-1258, delimiter \"\\t\"",
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": "|",
+    "escape": "",
+    "line_ending": "crlf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "windows-874",
+    "source": "detected"
+   },
+   "fields": 5,
+   "file": "SUR8udLByqHYxXzgwdfNp3zLwdLC4Mu12HwyMDI0DQoxMDAxfMrBqtLCIOOotNV8ocPYp+C3vsHL0rmkw3yo0bTK6KfH0bnI2KHD7Krox6e66NLCfDIwMjQtMDMtMDENCjEwMDJ8ysHLrdSnIMPRoeS3wnzgqtXCp+PLweh8qtPD0OCn1LnKtODB1+jN5LTpw9G6ytS5pOnSfDIwMjQtMDMtMDINCjEwMDN8u8PQ4MrD1LAgwdHouaSnfMDZ4KHntXy82emo0bSh0sPC17nC0bmk08rR6Ker1+nN4cXpx3wyMDI0LTAzLTAzDQo=",
+   "header": true,
+   "note": "th in windows-874, delimiter \"|\"",
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ",",
+    "escape": "",
+    "line_ending": "lf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "GBK",
+    "source": "detected"
+   },
+   "fields": 6,
+   "file": "SUQs0NXD+yyzx8rQLLL6xrcssbjXoiwyMDI0CjEwMDEs1cXOsCyxsb6pLMLMsugs1tzO5c/CzufLzbv1o6zH68zhx7DBqs+1LDIwMjQtMDMtMDEKMTAwMizN9be8LMnPuqMsxaPEzCy79bW9uLa/7qOs0OjSqr+qvt+3osaxLDIwMjQtMDMtMDIKMTAwMyzA7sTILLnj1t0stPPD1yy2qbWl0tG+rdPJvq3A7ci3yM8sMjAyNC0wMy0wMwoxMDA0LMH10fMsye7b2izGu7n7LL/Nu6fSqsfzw/fM7MnPzue1vbTvLDIwMjQtMDMtMDQK",
+   "header": true,
+   "note": "zh-Hans in gbk, delimiter \",\"",
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ",",
+    "escape": "",
+    "line_ending": "crlf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "gb18030",
+    "source": "detected"
+   },
+   "fields": 5,
+   "file": "SUQs0NXD+yyzx8rQLLG416IsMjAyNA0KMTAwMSzVxc6wLLGxvqks1tzO5c/CzufLzbv1o6zH68zhx7DBqs+1LDIwMjQtMDMtMDENCjEwMDIszfW3vCzJz7qjLLv1tb24tr/uo6zQ6NKqv6q+37eixrEsMjAyNC0wMy0wMg0KMTAwMyzA7sTILLPJtrwsyfrGp9fWlTKCNtLRvq3CvMjrz7XNsywyMDI0LTAzLTAzDQo=",
+   "header": true,
+   "note": "zh-Hans in gb18030, delimiter \",\"",
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ";",
+    "escape": "",
+    "line_ending": "lf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "Big5",
+    "source": "detected"
+   },
+   "fields": 6,
+   "file": "SUQ7qW2mVzursKWrO7Kjq347s8a1+TsyMDI0CjEwMDE7s6+n06n6O6V4pV87uvGv+Tu2Z6StpFWkyLBls2ahQb3QtKOrZcFwtbg7MjAyNC0wMy0wMQoxMDAyO6pMrPyswjuwqravO6T7paQ7s2ao7KVJtNqhQbvdrW62faXftW+yvDsyMDI0LTAzLTAyCjEwMDM7tsCr2LDqO6V4pKQ7pdWmzDutcbPmpHe4Z6XRuGeyer1Uu3s7MjAyNC0wMy0wMwoxMDA0O7FprmG7qDutu/27O8Srqkc7q8ik4a1uqESp+qTRpFekyLBluUY7MjAyNC0wMy0wNAo=",
+   "header": true,
+   "note": "zh-Hant in big5, delimiter \";\"",
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": "\t",
+    "escape": "",
+    "line_ending": "lf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "Shift_JIS",
+    "source": "detected"
+   },
+   "fields": 6,
+   "file": "SUQJjoGWvAmTc45zCY+klWkJlPWNbAkyMDI0CjEwMDEJjbKToZG+mFkJk4yLngmXzpKDCYvgl2qT+oLMjN+M44LJlHqRl4K1gsSCrYK+grOCogkyMDI0LTAzLTAxCjEwMDIJl+mW2InUjnEJkeWN4wmLjZP7CZHji+CI+Iq3gsWOeJWlgqKC3IK3CTIwMjQtMDMtMDIKMTAwMwmNgou0jJKI6gmWvIzDia4Jg1yBW4NYCZKNlbaCzZJTk5aO0oKqim2URoK1gtyCtYK9CTIwMjQtMDMtMDMKMTAwNAmTY5KGlPyN5wmVn4mqCZVcjqaDiYN4g4sJlr6T+oLMjN+RT5KGgsmTzYKvgsSC2YK1gqIJMjAyNC0wMy0wNAo=",
+   "header": true,
+   "note": "ja in shift_jis, delimiter \"\\t\"",
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": "|",
+    "escape": "",
+    "line_ending": "crlf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "EUC-JP",
+    "source": "detected"
+   },
+   "fields": 5,
+   "file": "SUR8u+HMvnzF1LvUfMj3uc18MjAyNA0KMTAwMXy6tMajwsDPunzF7LX+fLbizcvG/KTOuOG45aTLx9vB96S3pMakr6TApLWkpHwyMDI0LTAzLTAxDQoxMDAyfM7rzNqy1rvSfMLnuuV8wuW24rD6tLmkx7vZyqekpKTepLl8MjAyNC0wMy0wMg0KMTAwM3y54ra2t/Kw7HzMvrjFsrB8w+3KuKTPw7TF9rzUpKyzzsenpLek3qS3pL98MjAyNC0wMy0wMw0K",
+   "header": true,
+   "note": "ja in euc-jp, delimiter \"|\"",
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ",",
+    "escape": "",
+    "line_ending": "lf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "EUC-KR",
+    "source": "detected"
+   },
+   "fields": 6,
+   "file": "SUQswMy4pyy1tb3DLLvzx7AsuvGw7SwyMDI0CjEwMDEssei5zsHYLLytv+8ss+zC9yyx3b/kwM8gv8DIxL+hILnovNvH2CDB1ry8v+QsMjAyNC0wMy0wMQoxMDAyLMDMvK2/rCy6zrvqLL/swK8subCwx8C7ILnewLsgtqcgx/ax3cC4t84gsOHBpsfVtM+02SwyMDI0LTAzLTAyCjEwMDMsudrB9sjGLLTrsbgsvdIswda5rsC6ILTjtOfA2rChIMiuwM7H373AtM+02SwyMDI0LTAzLTAzCjEwMDQsw9bAr8H4LMDOw7Usu+ew+iyzu8DPIL/AwPyx7sH2ILW1wvjHz7HiuKYgv/jH1bTPtNksMjAyNC0wMy0wNAo=",
+   "header": true,
+   "note": "ko in euc-kr, delimiter \",\"",
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ",",
+    "escape": "",
+    "line_ending": "crlf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "UTF-8",
+    "source": "default"
+   },
+   "fields": 4,
+   "file": "SUQsbmFtZSxjaXR5LDIwMjQNCjEwMDEsQW5hLExpbWEsMjAyNC0wMy0wMQ0KMTAwMixCbyxPc2xvLDIwMjQtMDMtMDINCjEwMDMsQ3ksUm9tZSwyMDI0LTAzLTAzDQo=",
+   "header": true,
+   "note": "ASCII only: UTF-8 by default",
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ";",
+    "escape": "",
+    "line_ending": "lf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "UTF-8",
+    "source": "detected"
+   },
+   "fields": 6,
+   "file": "SUQ7TmFtZTtTdGFkdDtQcm9kdWt0O0JlbWVya3VuZzsyMDI0CjEwMDE7RnJhbsOnb2lzIER1cHLDqTtCZXNhbsOnb247Q3LDqG1lIGJyw7tsw6llO0xpdnLDqSDDoCBsJ2VudHJlcMO0dCBudW3DqXJvIDM7MjAyNC0wMy0wMQoxMDAyO0rDvHJnZW4gTcO8bGxlcjtNw7xuY2hlbjtLw6RzZXNww6R0emxlO0dyw7bDn2UgcGFzc3QsIExpZWZlcnVuZyBww7xua3RsaWNoOzIwMjQtMDMtMDIKMTAwMztKb3PDqSBNdcOxb3o7TG9ncm/DsW87UGnDsWEgY29sYWRhOyJQYWfDsyBjb24gdGFyamV0YTsgZW52w61vIG1hw7FhbmEiOzIwMjQtMDMtMDMKMTAwNDtTw7hyZW4gw4Zyw7g7w4VyaHVzO1Ntw7hycmVicsO4ZDtMZXZlcmV0IGbDuHIgdGlkZW47MjAyNC0wMy0wNAoxMDA1O1pvw6sgQnJvbnTDqztSZXlramF2w61rO0NhZsOpIGF1IGxhaXQ7UsOpc2VydsOpIHBvdXIgbCfDqXTDqTsyMDI0LTAzLTA1Cg==",
+   "header": true,
+   "note": "valid UTF-8 without a byte order mark",
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ",",
+    "escape": "",
+    "line_ending": "crlf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "UTF-8",
+    "source": "bom"
+   },
+   "fields": 6,
+   "file": "77u/SUQsTmFtZSxTdGFkdCxQcm9kdWt0LEJlbWVya3VuZywyMDI0DQoxMDAxLEZyYW7Dp29pcyBEdXByw6ksQmVzYW7Dp29uLENyw6htZSBicsO7bMOpZSxMaXZyw6kgw6AgbCdlbnRyZXDDtHQgbnVtw6lybyAzLDIwMjQtMDMtMDENCjEwMDIsSsO8cmdlbiBNw7xsbGVyLE3DvG5jaGVuLEvDpHNlc3DDpHR6bGUsIkdyw7bDn2UgcGFzc3QsIExpZWZlcnVuZyBww7xua3RsaWNoIiwyMDI0LTAzLTAyDQoxMDAzLEpvc8OpIE11w7FveixMb2dyb8OxbyxQacOxYSBjb2xhZGEsUGFnw7MgY29uIHRhcmpldGE7IGVudsOtbyBtYcOxYW5hLDIwMjQtMDMtMDMNCjEwMDQsU8O4cmVuIMOGcsO4LMOFcmh1cyxTbcO4cnJlYnLDuGQsTGV2ZXJldCBmw7hyIHRpZGVuLDIwMjQtMDMtMDQNCjEwMDUsWm/DqyBCcm9udMOrLFJleWtqYXbDrWssQ2Fmw6kgYXUgbGFpdCxSw6lzZXJ2w6kgcG91ciBsJ8OpdMOpLDIwMjQtMDMtMDUNCg==",
+   "header": true,
+   "note": "UTF-8 with a byte order mark",
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": "\t",
+    "escape": "",
+    "line_ending": "lf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "UTF-16LE",
+    "source": "bom"
+   },
+   "fields": 6,
+   "file": "//5JAEQACQBOAGEAbQBlAAkAUwB0AGEAZAB0AAkAUAByAG8AZAB1AGsAdAAJAEIAZQBtAGUAcgBrAHUAbgBnAAkAMgAwADIANAAKADEAMAAwADEACQBGAHIAYQBuAOcAbwBpAHMAIABEAHUAcAByAOkACQBCAGUAcwBhAG4A5wBvAG4ACQBDAHIA6ABtAGUAIABiAHIA+wBsAOkAZQAJAEwAaQB2AHIA6QAgAOAAIABsACcAZQBuAHQAcgBlAHAA9AB0ACAAbgB1AG0A6QByAG8AIAAzAAkAMgAwADIANAAtADAAMwAtADAAMQAKADEAMAAwADIACQBKAPwAcgBnAGUAbgAgAE0A/ABsAGwAZQByAAkATQD8AG4AYwBoAGUAbgAJAEsA5ABzAGUAcwBwAOQAdAB6AGwAZQAJAEcAcgD2AN8AZQAgAHAAYQBzAHMAdAAsACAATABpAGUAZgBlAHIAdQBuAGcAIABwAPwAbgBrAHQAbABpAGMAaAAJADIAMAAyADQALQAwADMALQAwADIACgAxADAAMAAzAAkASgBvAHMA6QAgAE0AdQDxAG8AegAJAEwAbwBnAHIAbwDxAG8ACQBQAGkA8QBhACAAYwBvAGwAYQBkAGEACQBQAGEAZwDzACAAYwBvAG4AIAB0AGEAcgBqAGUAdABhADsAIABlAG4AdgDtAG8AIABtAGEA8QBhAG4AYQAJADIAMAAyADQALQAwADMALQAwADMACgAxADAAMAA0AAkAUwD4AHIAZQBuACAAxgByAPgACQDFAHIAaAB1AHMACQBTAG0A+AByAHIAZQBiAHIA+ABkAAkATABlAHYAZQByAGUAdAAgAGYA+AByACAAdABpAGQAZQBuAAkAMgAwADIANAAtADAAMwAtADAANAAKADEAMAAwADUACQBaAG8A6wAgAEIAcgBvAG4AdADrAAkAUgBlAHkAawBqAGEAdgDtAGsACQBDAGEAZgDpACAAYQB1ACAAbABhAGkAdAAJAFIA6QBzAGUAcgB2AOkAIABwAG8AdQByACAAbAAnAOkAdADpAAkAMgAwADIANAAtADAAMwAtADAANQAKAA==",
+   "header": true,
+   "note": "UTF-16LE with a byte order mark",
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ",",
+    "escape": "",
+    "line_ending": "crlf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "UTF-16LE",
+    "source": "detected"
+   },
+   "fields": 4,
+   "file": "SQBEACwAbgBhAG0AZQAsAGMAaQB0AHkALAAyADAAMgA0AA0ACgAxADAAMAAxACwAQQBuAGEALABMAGkAbQBhACwAMgAwADIANAAtADAAMwAtADAAMQANAAoAMQAwADAAMgAsAEIAbwAsAE8AcwBsAG8ALAAyADAAMgA0AC0AMAAzAC0AMAAyAA0ACgAxADAAMAAzACwAQwB5ACwAUgBvAG0AZQAsADIAMAAyADQALQAwADMALQAwADMADQAKAA==",
+   "header": true,
+   "note": "UTF-16LE without a byte order mark",
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ";",
+    "escape": "",
+    "line_ending": "lf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "gb18030",
+    "source": "bom"
+   },
+   "fields": 5,
+   "file": "hDGVM0lEO9DVw/s7s8fK0DuxuNeiOzIwMjQKMTAwMTvVxc6wO7Gxvqk71tzO5c/CzufLzbv1o6zH68zhx7DBqs+1OzIwMjQtMDMtMDEKMTAwMjvN9be8O8nPuqM7u/W1vbi2v+6jrNDo0qq/qr7ft6LGsTsyMDI0LTAzLTAyCjEwMDM7wO7EyDuzyba8O8n6xqfX1pUygjbS0b6twrzI68+1zbM7MjAyNC0wMy0wMwo=",
+   "header": true,
+   "note": "gb18030 with its byte order mark 84 31 95 33",
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ";",
+    "escape": "",
+    "line_ending": "lf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "UTF-8",
+    "source": "mislabeled"
+   },
+   "fields": 6,
+   "file": "SUQ7TmFtZTtTdGFkdDtQcm9kdWt0O0JlbWVya3VuZzsyMDI0CjEwMDE7RnJhbsOnb2lzIER1cHLDqTtCZXNhbsOnb247Q3LDqG1lIGJyw7tsw6llO0xpdnLDqSDDoCBsJ2VudHJlcMO0dCBudW3DqXJvIDM7MjAyNC0wMy0wMQoxMDAyO0rDvHJnZW4gTcO8bGxlcjtNw7xuY2hlbjtLw6RzZXNww6R0emxlO0dyw7bDn2UgcGFzc3QsIExpZWZlcnVuZyBww7xua3RsaWNoOzIwMjQtMDMtMDIKMTAwMztKb3PDqSBNdcOxb3o7TG9ncm/DsW87UGnDsWEgY29sYWRhOyJQYWfDsyBjb24gdGFyamV0YTsgZW52w61vIG1hw7FhbmEiOzIwMjQtMDMtMDMKMTAwNDtTw7hyZW4gw4Zyw7g7w4VyaHVzO1Ntw7hycmVicsO4ZDtMZXZlcmV0IGbDuHIgdGlkZW47MjAyNC0wMy0wNAoxMDA1O1pvw6sgQnJvbnTDqztSZXlramF2w61rO0NhZsOpIGF1IGxhaXQ7UsOpc2VydsOpIHBvdXIgbCfDqXTDqTsyMDI0LTAzLTA1Cg==",
+   "header": true,
+   "note": "UTF-8 declared as windows-1252",
+   "params": {
+    "encoding": "windows-1252"
+   },
+   "problems": [
+    {
+     "code": "encoding_mislabeled"
+    }
+   ],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ",",
+    "escape": "",
+    "line_ending": "crlf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "Shift_JIS",
+    "source": "declared"
+   },
+   "fields": 6,
+   "file": "SUQsjoGWvCyTc45zLI+klWkslPWNbCwyMDI0DQoxMDAxLI2yk6GRvphZLJOMi54sl86SgyyL4Jdqk/qCzIzfjOOCyZR6kZeCtYLEgq2CvoKzgqIsMjAyNC0wMy0wMQ0KMTAwMiyX6ZbYidSOcSyR5Y3jLIuNk/sskeOL4Ij4ireCxY54laWCooLcgrcsMjAyNC0wMy0wMg0KMTAwMyyNgou0jJKI6iyWvIzDia4sg1yBW4NYLJKNlbaCzZJTk5aO0oKqim2URoK1gtyCtYK9LDIwMjQtMDMtMDMNCjEwMDQsk2OShpT8jecslZ+JqiyVXI6mg4mDeIOLLJa+k/qCzIzfkU+ShoLJk82Cr4LEgtmCtYKiLDIwMjQtMDMtMDQNCg==",
+   "header": true,
+   "note": "declared and right",
+   "params": {
+    "encoding": "Shift_JIS"
+   },
+   "problems": [],
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ",",
+    "escape": "",
+    "line_ending": "crlf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "UTF-8",
+    "source": "default"
+   },
+   "fields": 3,
+   "file": "ImFhYSIsImINCmJiIiwiY2NjIg0Kenp6LHl5eSx4eHgNCiJhIiJiIiwyLDMNCg==",
+   "header": false,
+   "note": "RFC 4180 section 2 rules 6 and 7",
+   "problems": [],
+   "source": "https://www.rfc-editor.org/rfc/rfc4180#section-2",
+   "valid": true
+  }
+ ],
+ "echo": [
+  "problems.detail",
+  "encoding.confidence",
+  "encoding.alternatives",
+  "confidence"
+ ],
+ "operation": "detectCsv"
+}

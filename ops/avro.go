@@ -2,23 +2,19 @@ package ops
 
 import (
 	"bytes"
-	"encoding/base64"
 	"encoding/json"
 	"fmt"
-	"math/big"
-	"sort"
 	"strconv"
 	"strings"
-	"time"
 
 	"github.com/twmb/avro"
-	"github.com/twmb/avro/ocf"
 
 	"github.com/ZhijieGears/tablefile/gen"
 )
 
-// Avro object container files (Apache Avro 1.12 specification, https://avro.apache.org/docs/1.12.0/specification/)
-// through twmb/avro v1.11.0.
+// Avro object container files (Apache Avro 1.12 specification, https://avro.apache.org/docs/1.12.0/specification/):
+// schemas are parsed with twmb/avro v1.11.0 (names, namespaces, validation); the container and the binary encoding
+// are read and written in avrocodec.go.
 
 const avroMagic = "Obj\x01"
 
@@ -177,138 +173,6 @@ func branchName(b *avro.SchemaNode) string {
 	return b.Type
 }
 
-// value converts what twmb/avro decodes into an any (with TaggedUnions) into the cell value of the node.
-func (a *anode) value(v any) (any, error) {
-	if v == nil {
-		return nil, nil
-	}
-	if a.inner != nil {
-		// TaggedUnions tags the value of a ["null", T] union too.
-		if m, ok := v.(map[string]any); ok && len(m) == 1 {
-			if x, ok := m[branchName(&a.node.Branches[1-a.nullable])]; ok {
-				v = x
-			}
-		}
-		return a.inner.value(v)
-	}
-	f := &a.field
-	switch f.Type {
-	case TypeUnion:
-		m, ok := v.(map[string]any)
-		if !ok || len(m) != 1 {
-			return nil, errShape
-		}
-		for k, x := range m {
-			for i, n := range a.names {
-				if n == k {
-					c, err := a.children[i].value(x)
-					return unionVal{variant: i, v: c}, err
-				}
-			}
-		}
-		return nil, errShape
-	case TypeStruct:
-		m, ok := v.(map[string]any)
-		if !ok {
-			return nil, errShape
-		}
-		out := make(structVal, len(a.children))
-		for i, c := range a.children {
-			x, err := c.value(m[f.Fields[i].Name])
-			if err != nil {
-				return nil, err
-			}
-			out[i] = x
-		}
-		return out, nil
-	case TypeList:
-		items, ok := v.([]any)
-		if !ok {
-			return nil, errShape
-		}
-		out := make([]any, len(items))
-		for i, it := range items {
-			x, err := a.children[0].value(it)
-			if err != nil {
-				return nil, err
-			}
-			out[i] = x
-		}
-		return out, nil
-	case TypeMap:
-		m, ok := v.(map[string]any)
-		if !ok {
-			return nil, errShape
-		}
-		keys := make([]string, 0, len(m))
-		for k := range m {
-			keys = append(keys, k)
-		}
-		sort.Strings(keys)
-		out := make([]any, len(keys))
-		for i, k := range keys {
-			x, err := a.children[0].value(m[k])
-			if err != nil {
-				return nil, err
-			}
-			out[i] = [2]any{k, x}
-		}
-		return out, nil
-	}
-	return avroScalar(f, v)
-}
-
-func avroScalar(f *gen.Field, v any) (any, error) {
-	switch x := v.(type) {
-	case bool:
-		return strconv.FormatBool(x), nil
-	case int:
-		return strconv.Itoa(x), nil
-	case int32:
-		return strconv.FormatInt(int64(x), 10), nil
-	case int64:
-		return strconv.FormatInt(x, 10), nil
-	case float32:
-		return formatFloat(float64(x), 32), nil
-	case float64:
-		return formatFloat(x, 64), nil
-	case string:
-		return x, nil
-	case []byte:
-		if f.Type == TypeUUID {
-			return formatUUID(x), nil
-		}
-		return base64.StdEncoding.EncodeToString(x), nil
-	case *big.Rat:
-		scale := f.Scale.Or(0)
-		r := new(big.Rat).Mul(x, new(big.Rat).SetInt(new(big.Int).Exp(big.NewInt(10), big.NewInt(int64(scale)), nil)))
-		if !r.IsInt() {
-			return nil, errShape
-		}
-		return formatDecimal(r.Num(), scale), nil
-	case time.Time:
-		if f.Type == TypeDate {
-			d, _ := floorDiv(x.Unix(), 86400)
-			return formatDate(d), nil
-		}
-		var n int64
-		switch fieldUnit(f) {
-		case "ms":
-			n = x.UnixMilli()
-		case "ns":
-			n = x.UnixNano()
-		default:
-			n = x.UnixMicro()
-		}
-		return formatTimestamp(n, fieldUnit(f), f.Timezone.Set), nil
-	case time.Duration:
-		return formatTime(int64(x)/(1e9/unitPerSecond(fieldUnit(f))), fieldUnit(f)), nil
-	case avro.Duration:
-		return formatInterval(int64(x.Months), int64(x.Days), int64(x.Milliseconds), "ms"), nil
-	}
-	return nil, fmt.Errorf("an Avro value of %T", v)
-}
-
 // avroSchema writes the Avro schema of the fields, as a record named row; nested records, enums and fixed types get
 // names from their path so that they are unique.
 type avroNamer struct{ used map[string]bool }
@@ -427,127 +291,6 @@ func (n *avroNamer) plain(f *gen.Field, path string) (any, error) {
 		return bs, nil
 	}
 	return nil, badRequest("schema: %q: Avro has no %s of unit %s", f.Name, f.Type, fieldUnit(f))
-}
-
-// avroGo gives the Go value twmb/avro encodes for a cell value of the field.
-func avroGo(f *gen.Field, v any, a *anode) (any, error) {
-	if v == nil {
-		return nil, nil
-	}
-	if a != nil && a.inner != nil {
-		a = a.inner
-	}
-	switch f.Type {
-	case TypeStruct:
-		fs, _ := v.(structVal)
-		out := make(avro.ArrayRecord, len(fs))
-		for i := range fs {
-			x, err := avroGo(&f.Fields[i], fs[i], a.children[i])
-			if err != nil {
-				return nil, err
-			}
-			out[i] = x
-		}
-		return out, nil
-	case TypeList:
-		items, _ := v.([]any)
-		out := make([]any, len(items))
-		for i, it := range items {
-			x, err := avroGo(f.Item, it, a.children[0])
-			if err != nil {
-				return nil, err
-			}
-			out[i] = x
-		}
-		return out, nil
-	case TypeMap:
-		items, _ := v.([]any)
-		out := make(map[string]any, len(items))
-		for _, it := range items {
-			kv, _ := it.([2]any)
-			k, _ := kv[0].(string)
-			x, err := avroGo(f.Value, kv[1], a.children[0])
-			if err != nil {
-				return nil, err
-			}
-			out[k] = x
-		}
-		return out, nil
-	case TypeUnion:
-		u, _ := v.(unionVal)
-		x, err := avroGo(&f.Fields[u.variant], u.v, a.children[u.variant])
-		return map[string]any{a.names[u.variant]: x}, err
-	}
-	s, _ := v.(string)
-	switch f.Type {
-	case TypeBoolean:
-		return parseBool(s)
-	case TypeInt8, TypeInt16, TypeInt32:
-		n, err := parseIntText(s, intBits(f.Type))
-		return int32(n), err //nolint:gosec // parsed within the type's bits
-	case TypeUint8, TypeUint16:
-		n, err := parseUintText(s, intBits(f.Type))
-		return int32(n), err //nolint:gosec // parsed within 16 bits
-	case TypeInt64:
-		return parseIntText(s, 64)
-	case TypeUint32:
-		n, err := parseUintText(s, 32)
-		return int64(n), err //nolint:gosec // parsed within 32 bits
-	case TypeFloat32:
-		x, err := parseFloatText(s, 32)
-		return float32(x), err
-	case TypeFloat64:
-		return parseFloatText(s, 64)
-	case TypeDecimal:
-		u, err := parseDecimalText(f, s)
-		if err != nil {
-			return nil, err
-		}
-		return new(big.Rat).SetFrac(u, new(big.Int).Exp(big.NewInt(10), big.NewInt(int64(f.Scale.Or(0))), nil)), nil
-	case TypeString, TypeEnum, TypeUUID:
-		return s, nil
-	case TypeBinary:
-		return parseBinaryText(s)
-	case TypeFixedBinary:
-		return parseFixedText(f, s)
-	case TypeDate:
-		d, err := parseDateText(s)
-		return time.Unix(int64(d)*86400, 0).UTC(), err
-	case TypeTime:
-		t, err := parseTimeText(f, s)
-		return time.Duration(t * (1e9 / unitPerSecond(fieldUnit(f)))), err
-	case TypeTimestamp:
-		t, err := parseTimestampText(f, s)
-		per := unitPerSecond(fieldUnit(f))
-		sec, frac := floorDiv(t, per)
-		return time.Unix(sec, frac*(1e9/per)).UTC(), err
-	case TypeInterval:
-		m, d, t, ok := parseInterval(s, fieldUnit(f))
-		if !ok || m < 0 || d < 0 || t < 0 || m > 1<<32-1 || d > 1<<32-1 {
-			return nil, errText
-		}
-		ms := t * 1000 / unitPerSecond(fieldUnit(f))
-		if ms > 1<<32-1 {
-			return nil, errText
-		}
-		return avro.Duration{Months: uint32(m), Days: uint32(d), Milliseconds: uint32(ms)}, nil //nolint:gosec // checked against 2^32 above
-	}
-	return nil, errText
-}
-
-// avroCodec gives the OCF codec of a request.
-func avroCodec(c gen.WriteTableRequestCodec) (ocf.Codec, error) {
-	switch c {
-	case gen.WriteTableRequestCodecNone:
-		return nil, nil
-	case gen.WriteTableRequestCodecDeflate:
-		return ocf.DeflateCodec(6), nil
-	case gen.WriteTableRequestCodecSnappy:
-		return ocf.SnappyCodec(), nil
-	case gen.WriteTableRequestCodecZstd:
-		return ocf.ZstdCodec(nil, nil)
-	}
-	return nil, badRequest("codec: Avro writes none, deflate, snappy or zstd")
 }
 
 func avroSchemaJSON(fs []gen.Field) (string, error) {

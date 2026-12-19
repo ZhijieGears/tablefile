@@ -1,0 +1,191 @@
+{
+ "cases": [
+  {
+   "bytes": 92,
+   "file": "aWQsbm90ZSxmb3JtdWxhDQoxLHBsYWluLD0xKzENCjIsIndpdGgsIGNvbW1hIixAU1VNKEExKQ0KMywic2F5ICIiaGkiIiIsDQo0LCJ0d28KbGluZXMiLC0yDQo=",
+   "note": "RFC 4180: quotes only where needed, CRLF, doubled quotes",
+   "problems": [],
+   "request": {
+    "table": {
+     "columns": [
+      "id",
+      "note",
+      "formula"
+     ],
+     "rows": [
+      [
+       "1",
+       "plain",
+       "=1+1"
+      ],
+      [
+       "2",
+       "with, comma",
+       "@SUM(A1)"
+      ],
+      [
+       "3",
+       "say \"hi\"",
+       null
+      ],
+      [
+       "4",
+       "two\nlines",
+       "-2"
+      ]
+     ]
+    }
+   },
+   "source": "https://www.rfc-editor.org/rfc/rfc4180#section-2",
+   "valid": true
+  },
+  {
+   "bytes": 118,
+   "file": "ImlkIjsibm90ZSI7ImZvcm11bGEiCiIxIjsicGxhaW4iOyInPTErMSIKIjIiOyJ3aXRoLCBjb21tYSI7IidAU1VNKEExKSIKIjMiOyJzYXkgIiJoaSIiIjsiTlVMTCIKIjQiOyJ0d28KbGluZXMiOyInLTIiCg==",
+   "note": "formula guard (OWASP CSV injection), semicolons, LF, every field quoted, NULL text",
+   "problems": [],
+   "request": {
+    "dialect": {
+     "delimiter": ";",
+     "line_ending": "lf",
+     "quote": "\""
+    },
+    "formula_guard": true,
+    "null_text": "NULL",
+    "quoting": "all",
+    "table": {
+     "columns": [
+      "id",
+      "note",
+      "formula"
+     ],
+     "rows": [
+      [
+       "1",
+       "plain",
+       "=1+1"
+      ],
+      [
+       "2",
+       "with, comma",
+       "@SUM(A1)"
+      ],
+      [
+       "3",
+       "say \"hi\"",
+       null
+      ],
+      [
+       "4",
+       "two\nlines",
+       "-2"
+      ]
+     ]
+    }
+   },
+   "source": "https://owasp.org/www-community/attacks/CSV_Injection",
+   "valid": true
+  },
+  {
+   "bytes": 22,
+   "file": "0NXD+yyzx8rQDQrVxc6wLLGxvqkNCg==",
+   "note": "GBK, whose byte order mark is none",
+   "problems": [],
+   "request": {
+    "bom": true,
+    "encoding": "gbk",
+    "table": {
+     "columns": [
+      "姓名",
+      "城市"
+     ],
+     "rows": [
+      [
+       "张伟",
+       "北京"
+      ]
+     ]
+    }
+   },
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "bytes": 10,
+   "file": "77u/YQ0Kw6QNCg==",
+   "note": "UTF-8 with its byte order mark for spreadsheet programs",
+   "problems": [],
+   "request": {
+    "bom": true,
+    "table": {
+     "columns": [
+      "a"
+     ],
+     "rows": [
+      [
+       "ä"
+      ]
+     ]
+    }
+   },
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "note": "a character the charset cannot write",
+   "problems": [
+    {
+     "code": "unencodable",
+     "row": 2
+    }
+   ],
+   "request": {
+    "encoding": "windows-1252",
+    "table": {
+     "columns": [
+      "a"
+     ],
+     "rows": [
+      [
+       "ok"
+      ],
+      [
+       "日本"
+      ]
+     ]
+    }
+   },
+   "source": "reference",
+   "valid": false
+  },
+  {
+   "note": "quoting none and a field that needs quotes",
+   "problems": [
+    {
+     "code": "quoting",
+     "column": 1,
+     "row": 1
+    }
+   ],
+   "request": {
+    "quoting": "none",
+    "table": {
+     "columns": [
+      "a"
+     ],
+     "rows": [
+      [
+       "x,y"
+      ]
+     ]
+    }
+   },
+   "source": "reference",
+   "valid": false
+  }
+ ],
+ "echo": [
+  "problems.detail"
+ ],
+ "operation": "writeCsv"
+}

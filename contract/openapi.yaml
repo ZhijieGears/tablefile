@@ -383,7 +383,7 @@ components:
         null: every value is null; integers are int8 to int64 and uint8 to uint64; float16 to float64; decimal has
         precision and scale; fixed_binary has width; time, timestamp and duration have unit, timestamp has timezone;
         list has item; struct and union have fields; map has key and value; enum has symbols.
-      x-extensible-enum: [null, boolean, int8, int16, int32, int64, uint8, uint16, uint32, uint64, float16, float32, float64, decimal, string, binary, fixed_binary, date, time, timestamp, duration, interval, uuid, enum, list, struct, map, union]
+      x-extensible-enum: ['null', boolean, int8, int16, int32, int64, uint8, uint16, uint32, uint64, float16, float32, float64, decimal, string, binary, fixed_binary, date, time, timestamp, duration, interval, uuid, enum, list, struct, map, union]
     Field:
       type: object
       required: [name, type, nullable]

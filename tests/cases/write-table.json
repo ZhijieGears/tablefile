@@ -1,0 +1,2503 @@
+{
+ "cases": [
+  {
+   "note": "parquet none",
+   "problems": [],
+   "request": {
+    "codec": "none",
+    "format": "parquet",
+    "row_group_rows": 2,
+    "schema": [
+     {
+      "name": "id",
+      "nullable": false,
+      "type": "int64"
+     },
+     {
+      "name": "small",
+      "nullable": true,
+      "type": "int16"
+     },
+     {
+      "name": "flag",
+      "nullable": true,
+      "type": "boolean"
+     },
+     {
+      "name": "ratio",
+      "nullable": true,
+      "type": "float64"
+     },
+     {
+      "name": "amount",
+      "nullable": true,
+      "precision": 20,
+      "scale": 4,
+      "type": "decimal"
+     },
+     {
+      "name": "name",
+      "nullable": true,
+      "type": "string"
+     },
+     {
+      "name": "raw",
+      "nullable": true,
+      "type": "binary"
+     },
+     {
+      "name": "day",
+      "nullable": true,
+      "type": "date"
+     },
+     {
+      "name": "at",
+      "nullable": true,
+      "timezone": "UTC",
+      "type": "timestamp",
+      "unit": "us"
+     },
+     {
+      "name": "local",
+      "nullable": true,
+      "type": "timestamp",
+      "unit": "ms"
+     },
+     {
+      "item": {
+       "name": "element",
+       "nullable": true,
+       "type": "string"
+      },
+      "name": "tags",
+      "nullable": true,
+      "type": "list"
+     },
+     {
+      "key": {
+       "name": "key",
+       "nullable": false,
+       "type": "string"
+      },
+      "name": "attrs",
+      "nullable": true,
+      "type": "map",
+      "value": {
+       "name": "value",
+       "nullable": true,
+       "type": "int32"
+      }
+     },
+     {
+      "fields": [
+       {
+        "name": "x",
+        "nullable": false,
+        "type": "float32"
+       },
+       {
+        "name": "label",
+        "nullable": true,
+        "type": "string"
+       }
+      ],
+      "name": "point",
+      "nullable": true,
+      "type": "struct"
+     }
+    ],
+    "table": {
+     "columns": [
+      "id",
+      "small",
+      "flag",
+      "ratio",
+      "amount",
+      "name",
+      "raw",
+      "day",
+      "at",
+      "local",
+      "tags",
+      "attrs",
+      "point"
+     ],
+     "rows": [
+      [
+       "1",
+       "-32768",
+       "true",
+       "0.1",
+       "12345678901234.5678",
+       "Grüße 日本",
+       "AAEC/w==",
+       "2024-02-29",
+       "2024-02-29T12:34:56.789012Z",
+       "1999-12-31T23:59:59.999",
+       "[\"a\",null,\"c\"]",
+       "[[\"k\",\"1\"],[\"z\",null]]",
+       "{\"x\":\"1.5\",\"label\":\"p\"}"
+      ],
+      [
+       "2",
+       null,
+       "false",
+       "NaN",
+       "-0.0001",
+       "",
+       "",
+       "1970-01-01",
+       "1969-12-31T23:59:59.999999Z",
+       "1970-01-01T00:00:00.000",
+       "[]",
+       "[]",
+       "{\"x\":\"-0\",\"label\":null}"
+      ],
+      [
+       "3",
+       "32767",
+       null,
+       "-Infinity",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    }
+   },
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "note": "parquet snappy",
+   "problems": [],
+   "request": {
+    "codec": "snappy",
+    "format": "parquet",
+    "row_group_rows": 2,
+    "schema": [
+     {
+      "name": "id",
+      "nullable": false,
+      "type": "int64"
+     },
+     {
+      "name": "small",
+      "nullable": true,
+      "type": "int16"
+     },
+     {
+      "name": "flag",
+      "nullable": true,
+      "type": "boolean"
+     },
+     {
+      "name": "ratio",
+      "nullable": true,
+      "type": "float64"
+     },
+     {
+      "name": "amount",
+      "nullable": true,
+      "precision": 20,
+      "scale": 4,
+      "type": "decimal"
+     },
+     {
+      "name": "name",
+      "nullable": true,
+      "type": "string"
+     },
+     {
+      "name": "raw",
+      "nullable": true,
+      "type": "binary"
+     },
+     {
+      "name": "day",
+      "nullable": true,
+      "type": "date"
+     },
+     {
+      "name": "at",
+      "nullable": true,
+      "timezone": "UTC",
+      "type": "timestamp",
+      "unit": "us"
+     },
+     {
+      "name": "local",
+      "nullable": true,
+      "type": "timestamp",
+      "unit": "ms"
+     },
+     {
+      "item": {
+       "name": "element",
+       "nullable": true,
+       "type": "string"
+      },
+      "name": "tags",
+      "nullable": true,
+      "type": "list"
+     },
+     {
+      "key": {
+       "name": "key",
+       "nullable": false,
+       "type": "string"
+      },
+      "name": "attrs",
+      "nullable": true,
+      "type": "map",
+      "value": {
+       "name": "value",
+       "nullable": true,
+       "type": "int32"
+      }
+     },
+     {
+      "fields": [
+       {
+        "name": "x",
+        "nullable": false,
+        "type": "float32"
+       },
+       {
+        "name": "label",
+        "nullable": true,
+        "type": "string"
+       }
+      ],
+      "name": "point",
+      "nullable": true,
+      "type": "struct"
+     }
+    ],
+    "table": {
+     "columns": [
+      "id",
+      "small",
+      "flag",
+      "ratio",
+      "amount",
+      "name",
+      "raw",
+      "day",
+      "at",
+      "local",
+      "tags",
+      "attrs",
+      "point"
+     ],
+     "rows": [
+      [
+       "1",
+       "-32768",
+       "true",
+       "0.1",
+       "12345678901234.5678",
+       "Grüße 日本",
+       "AAEC/w==",
+       "2024-02-29",
+       "2024-02-29T12:34:56.789012Z",
+       "1999-12-31T23:59:59.999",
+       "[\"a\",null,\"c\"]",
+       "[[\"k\",\"1\"],[\"z\",null]]",
+       "{\"x\":\"1.5\",\"label\":\"p\"}"
+      ],
+      [
+       "2",
+       null,
+       "false",
+       "NaN",
+       "-0.0001",
+       "",
+       "",
+       "1970-01-01",
+       "1969-12-31T23:59:59.999999Z",
+       "1970-01-01T00:00:00.000",
+       "[]",
+       "[]",
+       "{\"x\":\"-0\",\"label\":null}"
+      ],
+      [
+       "3",
+       "32767",
+       null,
+       "-Infinity",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    }
+   },
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "note": "parquet gzip",
+   "problems": [],
+   "request": {
+    "codec": "gzip",
+    "format": "parquet",
+    "row_group_rows": 2,
+    "schema": [
+     {
+      "name": "id",
+      "nullable": false,
+      "type": "int64"
+     },
+     {
+      "name": "small",
+      "nullable": true,
+      "type": "int16"
+     },
+     {
+      "name": "flag",
+      "nullable": true,
+      "type": "boolean"
+     },
+     {
+      "name": "ratio",
+      "nullable": true,
+      "type": "float64"
+     },
+     {
+      "name": "amount",
+      "nullable": true,
+      "precision": 20,
+      "scale": 4,
+      "type": "decimal"
+     },
+     {
+      "name": "name",
+      "nullable": true,
+      "type": "string"
+     },
+     {
+      "name": "raw",
+      "nullable": true,
+      "type": "binary"
+     },
+     {
+      "name": "day",
+      "nullable": true,
+      "type": "date"
+     },
+     {
+      "name": "at",
+      "nullable": true,
+      "timezone": "UTC",
+      "type": "timestamp",
+      "unit": "us"
+     },
+     {
+      "name": "local",
+      "nullable": true,
+      "type": "timestamp",
+      "unit": "ms"
+     },
+     {
+      "item": {
+       "name": "element",
+       "nullable": true,
+       "type": "string"
+      },
+      "name": "tags",
+      "nullable": true,
+      "type": "list"
+     },
+     {
+      "key": {
+       "name": "key",
+       "nullable": false,
+       "type": "string"
+      },
+      "name": "attrs",
+      "nullable": true,
+      "type": "map",
+      "value": {
+       "name": "value",
+       "nullable": true,
+       "type": "int32"
+      }
+     },
+     {
+      "fields": [
+       {
+        "name": "x",
+        "nullable": false,
+        "type": "float32"
+       },
+       {
+        "name": "label",
+        "nullable": true,
+        "type": "string"
+       }
+      ],
+      "name": "point",
+      "nullable": true,
+      "type": "struct"
+     }
+    ],
+    "table": {
+     "columns": [
+      "id",
+      "small",
+      "flag",
+      "ratio",
+      "amount",
+      "name",
+      "raw",
+      "day",
+      "at",
+      "local",
+      "tags",
+      "attrs",
+      "point"
+     ],
+     "rows": [
+      [
+       "1",
+       "-32768",
+       "true",
+       "0.1",
+       "12345678901234.5678",
+       "Grüße 日本",
+       "AAEC/w==",
+       "2024-02-29",
+       "2024-02-29T12:34:56.789012Z",
+       "1999-12-31T23:59:59.999",
+       "[\"a\",null,\"c\"]",
+       "[[\"k\",\"1\"],[\"z\",null]]",
+       "{\"x\":\"1.5\",\"label\":\"p\"}"
+      ],
+      [
+       "2",
+       null,
+       "false",
+       "NaN",
+       "-0.0001",
+       "",
+       "",
+       "1970-01-01",
+       "1969-12-31T23:59:59.999999Z",
+       "1970-01-01T00:00:00.000",
+       "[]",
+       "[]",
+       "{\"x\":\"-0\",\"label\":null}"
+      ],
+      [
+       "3",
+       "32767",
+       null,
+       "-Infinity",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    }
+   },
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "note": "parquet zstd",
+   "problems": [],
+   "request": {
+    "codec": "zstd",
+    "format": "parquet",
+    "row_group_rows": 2,
+    "schema": [
+     {
+      "name": "id",
+      "nullable": false,
+      "type": "int64"
+     },
+     {
+      "name": "small",
+      "nullable": true,
+      "type": "int16"
+     },
+     {
+      "name": "flag",
+      "nullable": true,
+      "type": "boolean"
+     },
+     {
+      "name": "ratio",
+      "nullable": true,
+      "type": "float64"
+     },
+     {
+      "name": "amount",
+      "nullable": true,
+      "precision": 20,
+      "scale": 4,
+      "type": "decimal"
+     },
+     {
+      "name": "name",
+      "nullable": true,
+      "type": "string"
+     },
+     {
+      "name": "raw",
+      "nullable": true,
+      "type": "binary"
+     },
+     {
+      "name": "day",
+      "nullable": true,
+      "type": "date"
+     },
+     {
+      "name": "at",
+      "nullable": true,
+      "timezone": "UTC",
+      "type": "timestamp",
+      "unit": "us"
+     },
+     {
+      "name": "local",
+      "nullable": true,
+      "type": "timestamp",
+      "unit": "ms"
+     },
+     {
+      "item": {
+       "name": "element",
+       "nullable": true,
+       "type": "string"
+      },
+      "name": "tags",
+      "nullable": true,
+      "type": "list"
+     },
+     {
+      "key": {
+       "name": "key",
+       "nullable": false,
+       "type": "string"
+      },
+      "name": "attrs",
+      "nullable": true,
+      "type": "map",
+      "value": {
+       "name": "value",
+       "nullable": true,
+       "type": "int32"
+      }
+     },
+     {
+      "fields": [
+       {
+        "name": "x",
+        "nullable": false,
+        "type": "float32"
+       },
+       {
+        "name": "label",
+        "nullable": true,
+        "type": "string"
+       }
+      ],
+      "name": "point",
+      "nullable": true,
+      "type": "struct"
+     }
+    ],
+    "table": {
+     "columns": [
+      "id",
+      "small",
+      "flag",
+      "ratio",
+      "amount",
+      "name",
+      "raw",
+      "day",
+      "at",
+      "local",
+      "tags",
+      "attrs",
+      "point"
+     ],
+     "rows": [
+      [
+       "1",
+       "-32768",
+       "true",
+       "0.1",
+       "12345678901234.5678",
+       "Grüße 日本",
+       "AAEC/w==",
+       "2024-02-29",
+       "2024-02-29T12:34:56.789012Z",
+       "1999-12-31T23:59:59.999",
+       "[\"a\",null,\"c\"]",
+       "[[\"k\",\"1\"],[\"z\",null]]",
+       "{\"x\":\"1.5\",\"label\":\"p\"}"
+      ],
+      [
+       "2",
+       null,
+       "false",
+       "NaN",
+       "-0.0001",
+       "",
+       "",
+       "1970-01-01",
+       "1969-12-31T23:59:59.999999Z",
+       "1970-01-01T00:00:00.000",
+       "[]",
+       "[]",
+       "{\"x\":\"-0\",\"label\":null}"
+      ],
+      [
+       "3",
+       "32767",
+       null,
+       "-Infinity",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    }
+   },
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "note": "parquet lz4_raw",
+   "problems": [],
+   "request": {
+    "codec": "lz4_raw",
+    "format": "parquet",
+    "row_group_rows": 2,
+    "schema": [
+     {
+      "name": "id",
+      "nullable": false,
+      "type": "int64"
+     },
+     {
+      "name": "small",
+      "nullable": true,
+      "type": "int16"
+     },
+     {
+      "name": "flag",
+      "nullable": true,
+      "type": "boolean"
+     },
+     {
+      "name": "ratio",
+      "nullable": true,
+      "type": "float64"
+     },
+     {
+      "name": "amount",
+      "nullable": true,
+      "precision": 20,
+      "scale": 4,
+      "type": "decimal"
+     },
+     {
+      "name": "name",
+      "nullable": true,
+      "type": "string"
+     },
+     {
+      "name": "raw",
+      "nullable": true,
+      "type": "binary"
+     },
+     {
+      "name": "day",
+      "nullable": true,
+      "type": "date"
+     },
+     {
+      "name": "at",
+      "nullable": true,
+      "timezone": "UTC",
+      "type": "timestamp",
+      "unit": "us"
+     },
+     {
+      "name": "local",
+      "nullable": true,
+      "type": "timestamp",
+      "unit": "ms"
+     },
+     {
+      "item": {
+       "name": "element",
+       "nullable": true,
+       "type": "string"
+      },
+      "name": "tags",
+      "nullable": true,
+      "type": "list"
+     },
+     {
+      "key": {
+       "name": "key",
+       "nullable": false,
+       "type": "string"
+      },
+      "name": "attrs",
+      "nullable": true,
+      "type": "map",
+      "value": {
+       "name": "value",
+       "nullable": true,
+       "type": "int32"
+      }
+     },
+     {
+      "fields": [
+       {
+        "name": "x",
+        "nullable": false,
+        "type": "float32"
+       },
+       {
+        "name": "label",
+        "nullable": true,
+        "type": "string"
+       }
+      ],
+      "name": "point",
+      "nullable": true,
+      "type": "struct"
+     }
+    ],
+    "table": {
+     "columns": [
+      "id",
+      "small",
+      "flag",
+      "ratio",
+      "amount",
+      "name",
+      "raw",
+      "day",
+      "at",
+      "local",
+      "tags",
+      "attrs",
+      "point"
+     ],
+     "rows": [
+      [
+       "1",
+       "-32768",
+       "true",
+       "0.1",
+       "12345678901234.5678",
+       "Grüße 日本",
+       "AAEC/w==",
+       "2024-02-29",
+       "2024-02-29T12:34:56.789012Z",
+       "1999-12-31T23:59:59.999",
+       "[\"a\",null,\"c\"]",
+       "[[\"k\",\"1\"],[\"z\",null]]",
+       "{\"x\":\"1.5\",\"label\":\"p\"}"
+      ],
+      [
+       "2",
+       null,
+       "false",
+       "NaN",
+       "-0.0001",
+       "",
+       "",
+       "1970-01-01",
+       "1969-12-31T23:59:59.999999Z",
+       "1970-01-01T00:00:00.000",
+       "[]",
+       "[]",
+       "{\"x\":\"-0\",\"label\":null}"
+      ],
+      [
+       "3",
+       "32767",
+       null,
+       "-Infinity",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    }
+   },
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "note": "parquet brotli",
+   "problems": [],
+   "request": {
+    "codec": "brotli",
+    "format": "parquet",
+    "row_group_rows": 2,
+    "schema": [
+     {
+      "name": "id",
+      "nullable": false,
+      "type": "int64"
+     },
+     {
+      "name": "small",
+      "nullable": true,
+      "type": "int16"
+     },
+     {
+      "name": "flag",
+      "nullable": true,
+      "type": "boolean"
+     },
+     {
+      "name": "ratio",
+      "nullable": true,
+      "type": "float64"
+     },
+     {
+      "name": "amount",
+      "nullable": true,
+      "precision": 20,
+      "scale": 4,
+      "type": "decimal"
+     },
+     {
+      "name": "name",
+      "nullable": true,
+      "type": "string"
+     },
+     {
+      "name": "raw",
+      "nullable": true,
+      "type": "binary"
+     },
+     {
+      "name": "day",
+      "nullable": true,
+      "type": "date"
+     },
+     {
+      "name": "at",
+      "nullable": true,
+      "timezone": "UTC",
+      "type": "timestamp",
+      "unit": "us"
+     },
+     {
+      "name": "local",
+      "nullable": true,
+      "type": "timestamp",
+      "unit": "ms"
+     },
+     {
+      "item": {
+       "name": "element",
+       "nullable": true,
+       "type": "string"
+      },
+      "name": "tags",
+      "nullable": true,
+      "type": "list"
+     },
+     {
+      "key": {
+       "name": "key",
+       "nullable": false,
+       "type": "string"
+      },
+      "name": "attrs",
+      "nullable": true,
+      "type": "map",
+      "value": {
+       "name": "value",
+       "nullable": true,
+       "type": "int32"
+      }
+     },
+     {
+      "fields": [
+       {
+        "name": "x",
+        "nullable": false,
+        "type": "float32"
+       },
+       {
+        "name": "label",
+        "nullable": true,
+        "type": "string"
+       }
+      ],
+      "name": "point",
+      "nullable": true,
+      "type": "struct"
+     }
+    ],
+    "table": {
+     "columns": [
+      "id",
+      "small",
+      "flag",
+      "ratio",
+      "amount",
+      "name",
+      "raw",
+      "day",
+      "at",
+      "local",
+      "tags",
+      "attrs",
+      "point"
+     ],
+     "rows": [
+      [
+       "1",
+       "-32768",
+       "true",
+       "0.1",
+       "12345678901234.5678",
+       "Grüße 日本",
+       "AAEC/w==",
+       "2024-02-29",
+       "2024-02-29T12:34:56.789012Z",
+       "1999-12-31T23:59:59.999",
+       "[\"a\",null,\"c\"]",
+       "[[\"k\",\"1\"],[\"z\",null]]",
+       "{\"x\":\"1.5\",\"label\":\"p\"}"
+      ],
+      [
+       "2",
+       null,
+       "false",
+       "NaN",
+       "-0.0001",
+       "",
+       "",
+       "1970-01-01",
+       "1969-12-31T23:59:59.999999Z",
+       "1970-01-01T00:00:00.000",
+       "[]",
+       "[]",
+       "{\"x\":\"-0\",\"label\":null}"
+      ],
+      [
+       "3",
+       "32767",
+       null,
+       "-Infinity",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    }
+   },
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "note": "arrow none",
+   "problems": [],
+   "request": {
+    "codec": "none",
+    "format": "arrow",
+    "row_group_rows": 2,
+    "schema": [
+     {
+      "name": "id",
+      "nullable": false,
+      "type": "int64"
+     },
+     {
+      "name": "small",
+      "nullable": true,
+      "type": "int16"
+     },
+     {
+      "name": "flag",
+      "nullable": true,
+      "type": "boolean"
+     },
+     {
+      "name": "ratio",
+      "nullable": true,
+      "type": "float64"
+     },
+     {
+      "name": "amount",
+      "nullable": true,
+      "precision": 20,
+      "scale": 4,
+      "type": "decimal"
+     },
+     {
+      "name": "name",
+      "nullable": true,
+      "type": "string"
+     },
+     {
+      "name": "raw",
+      "nullable": true,
+      "type": "binary"
+     },
+     {
+      "name": "day",
+      "nullable": true,
+      "type": "date"
+     },
+     {
+      "name": "at",
+      "nullable": true,
+      "timezone": "UTC",
+      "type": "timestamp",
+      "unit": "us"
+     },
+     {
+      "name": "local",
+      "nullable": true,
+      "type": "timestamp",
+      "unit": "ms"
+     },
+     {
+      "item": {
+       "name": "element",
+       "nullable": true,
+       "type": "string"
+      },
+      "name": "tags",
+      "nullable": true,
+      "type": "list"
+     },
+     {
+      "key": {
+       "name": "key",
+       "nullable": false,
+       "type": "string"
+      },
+      "name": "attrs",
+      "nullable": true,
+      "type": "map",
+      "value": {
+       "name": "value",
+       "nullable": true,
+       "type": "int32"
+      }
+     },
+     {
+      "fields": [
+       {
+        "name": "x",
+        "nullable": false,
+        "type": "float32"
+       },
+       {
+        "name": "label",
+        "nullable": true,
+        "type": "string"
+       }
+      ],
+      "name": "point",
+      "nullable": true,
+      "type": "struct"
+     }
+    ],
+    "table": {
+     "columns": [
+      "id",
+      "small",
+      "flag",
+      "ratio",
+      "amount",
+      "name",
+      "raw",
+      "day",
+      "at",
+      "local",
+      "tags",
+      "attrs",
+      "point"
+     ],
+     "rows": [
+      [
+       "1",
+       "-32768",
+       "true",
+       "0.1",
+       "12345678901234.5678",
+       "Grüße 日本",
+       "AAEC/w==",
+       "2024-02-29",
+       "2024-02-29T12:34:56.789012Z",
+       "1999-12-31T23:59:59.999",
+       "[\"a\",null,\"c\"]",
+       "[[\"k\",\"1\"],[\"z\",null]]",
+       "{\"x\":\"1.5\",\"label\":\"p\"}"
+      ],
+      [
+       "2",
+       null,
+       "false",
+       "NaN",
+       "-0.0001",
+       "",
+       "",
+       "1970-01-01",
+       "1969-12-31T23:59:59.999999Z",
+       "1970-01-01T00:00:00.000",
+       "[]",
+       "[]",
+       "{\"x\":\"-0\",\"label\":null}"
+      ],
+      [
+       "3",
+       "32767",
+       null,
+       "-Infinity",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    }
+   },
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "note": "arrow lz4",
+   "problems": [],
+   "request": {
+    "codec": "lz4",
+    "format": "arrow",
+    "row_group_rows": 2,
+    "schema": [
+     {
+      "name": "id",
+      "nullable": false,
+      "type": "int64"
+     },
+     {
+      "name": "small",
+      "nullable": true,
+      "type": "int16"
+     },
+     {
+      "name": "flag",
+      "nullable": true,
+      "type": "boolean"
+     },
+     {
+      "name": "ratio",
+      "nullable": true,
+      "type": "float64"
+     },
+     {
+      "name": "amount",
+      "nullable": true,
+      "precision": 20,
+      "scale": 4,
+      "type": "decimal"
+     },
+     {
+      "name": "name",
+      "nullable": true,
+      "type": "string"
+     },
+     {
+      "name": "raw",
+      "nullable": true,
+      "type": "binary"
+     },
+     {
+      "name": "day",
+      "nullable": true,
+      "type": "date"
+     },
+     {
+      "name": "at",
+      "nullable": true,
+      "timezone": "UTC",
+      "type": "timestamp",
+      "unit": "us"
+     },
+     {
+      "name": "local",
+      "nullable": true,
+      "type": "timestamp",
+      "unit": "ms"
+     },
+     {
+      "item": {
+       "name": "element",
+       "nullable": true,
+       "type": "string"
+      },
+      "name": "tags",
+      "nullable": true,
+      "type": "list"
+     },
+     {
+      "key": {
+       "name": "key",
+       "nullable": false,
+       "type": "string"
+      },
+      "name": "attrs",
+      "nullable": true,
+      "type": "map",
+      "value": {
+       "name": "value",
+       "nullable": true,
+       "type": "int32"
+      }
+     },
+     {
+      "fields": [
+       {
+        "name": "x",
+        "nullable": false,
+        "type": "float32"
+       },
+       {
+        "name": "label",
+        "nullable": true,
+        "type": "string"
+       }
+      ],
+      "name": "point",
+      "nullable": true,
+      "type": "struct"
+     }
+    ],
+    "table": {
+     "columns": [
+      "id",
+      "small",
+      "flag",
+      "ratio",
+      "amount",
+      "name",
+      "raw",
+      "day",
+      "at",
+      "local",
+      "tags",
+      "attrs",
+      "point"
+     ],
+     "rows": [
+      [
+       "1",
+       "-32768",
+       "true",
+       "0.1",
+       "12345678901234.5678",
+       "Grüße 日本",
+       "AAEC/w==",
+       "2024-02-29",
+       "2024-02-29T12:34:56.789012Z",
+       "1999-12-31T23:59:59.999",
+       "[\"a\",null,\"c\"]",
+       "[[\"k\",\"1\"],[\"z\",null]]",
+       "{\"x\":\"1.5\",\"label\":\"p\"}"
+      ],
+      [
+       "2",
+       null,
+       "false",
+       "NaN",
+       "-0.0001",
+       "",
+       "",
+       "1970-01-01",
+       "1969-12-31T23:59:59.999999Z",
+       "1970-01-01T00:00:00.000",
+       "[]",
+       "[]",
+       "{\"x\":\"-0\",\"label\":null}"
+      ],
+      [
+       "3",
+       "32767",
+       null,
+       "-Infinity",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    }
+   },
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "note": "arrow zstd",
+   "problems": [],
+   "request": {
+    "codec": "zstd",
+    "format": "arrow",
+    "row_group_rows": 2,
+    "schema": [
+     {
+      "name": "id",
+      "nullable": false,
+      "type": "int64"
+     },
+     {
+      "name": "small",
+      "nullable": true,
+      "type": "int16"
+     },
+     {
+      "name": "flag",
+      "nullable": true,
+      "type": "boolean"
+     },
+     {
+      "name": "ratio",
+      "nullable": true,
+      "type": "float64"
+     },
+     {
+      "name": "amount",
+      "nullable": true,
+      "precision": 20,
+      "scale": 4,
+      "type": "decimal"
+     },
+     {
+      "name": "name",
+      "nullable": true,
+      "type": "string"
+     },
+     {
+      "name": "raw",
+      "nullable": true,
+      "type": "binary"
+     },
+     {
+      "name": "day",
+      "nullable": true,
+      "type": "date"
+     },
+     {
+      "name": "at",
+      "nullable": true,
+      "timezone": "UTC",
+      "type": "timestamp",
+      "unit": "us"
+     },
+     {
+      "name": "local",
+      "nullable": true,
+      "type": "timestamp",
+      "unit": "ms"
+     },
+     {
+      "item": {
+       "name": "element",
+       "nullable": true,
+       "type": "string"
+      },
+      "name": "tags",
+      "nullable": true,
+      "type": "list"
+     },
+     {
+      "key": {
+       "name": "key",
+       "nullable": false,
+       "type": "string"
+      },
+      "name": "attrs",
+      "nullable": true,
+      "type": "map",
+      "value": {
+       "name": "value",
+       "nullable": true,
+       "type": "int32"
+      }
+     },
+     {
+      "fields": [
+       {
+        "name": "x",
+        "nullable": false,
+        "type": "float32"
+       },
+       {
+        "name": "label",
+        "nullable": true,
+        "type": "string"
+       }
+      ],
+      "name": "point",
+      "nullable": true,
+      "type": "struct"
+     }
+    ],
+    "table": {
+     "columns": [
+      "id",
+      "small",
+      "flag",
+      "ratio",
+      "amount",
+      "name",
+      "raw",
+      "day",
+      "at",
+      "local",
+      "tags",
+      "attrs",
+      "point"
+     ],
+     "rows": [
+      [
+       "1",
+       "-32768",
+       "true",
+       "0.1",
+       "12345678901234.5678",
+       "Grüße 日本",
+       "AAEC/w==",
+       "2024-02-29",
+       "2024-02-29T12:34:56.789012Z",
+       "1999-12-31T23:59:59.999",
+       "[\"a\",null,\"c\"]",
+       "[[\"k\",\"1\"],[\"z\",null]]",
+       "{\"x\":\"1.5\",\"label\":\"p\"}"
+      ],
+      [
+       "2",
+       null,
+       "false",
+       "NaN",
+       "-0.0001",
+       "",
+       "",
+       "1970-01-01",
+       "1969-12-31T23:59:59.999999Z",
+       "1970-01-01T00:00:00.000",
+       "[]",
+       "[]",
+       "{\"x\":\"-0\",\"label\":null}"
+      ],
+      [
+       "3",
+       "32767",
+       null,
+       "-Infinity",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    }
+   },
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "note": "arrow_stream none",
+   "problems": [],
+   "request": {
+    "codec": "none",
+    "format": "arrow_stream",
+    "row_group_rows": 2,
+    "schema": [
+     {
+      "name": "id",
+      "nullable": false,
+      "type": "int64"
+     },
+     {
+      "name": "small",
+      "nullable": true,
+      "type": "int16"
+     },
+     {
+      "name": "flag",
+      "nullable": true,
+      "type": "boolean"
+     },
+     {
+      "name": "ratio",
+      "nullable": true,
+      "type": "float64"
+     },
+     {
+      "name": "amount",
+      "nullable": true,
+      "precision": 20,
+      "scale": 4,
+      "type": "decimal"
+     },
+     {
+      "name": "name",
+      "nullable": true,
+      "type": "string"
+     },
+     {
+      "name": "raw",
+      "nullable": true,
+      "type": "binary"
+     },
+     {
+      "name": "day",
+      "nullable": true,
+      "type": "date"
+     },
+     {
+      "name": "at",
+      "nullable": true,
+      "timezone": "UTC",
+      "type": "timestamp",
+      "unit": "us"
+     },
+     {
+      "name": "local",
+      "nullable": true,
+      "type": "timestamp",
+      "unit": "ms"
+     },
+     {
+      "item": {
+       "name": "element",
+       "nullable": true,
+       "type": "string"
+      },
+      "name": "tags",
+      "nullable": true,
+      "type": "list"
+     },
+     {
+      "key": {
+       "name": "key",
+       "nullable": false,
+       "type": "string"
+      },
+      "name": "attrs",
+      "nullable": true,
+      "type": "map",
+      "value": {
+       "name": "value",
+       "nullable": true,
+       "type": "int32"
+      }
+     },
+     {
+      "fields": [
+       {
+        "name": "x",
+        "nullable": false,
+        "type": "float32"
+       },
+       {
+        "name": "label",
+        "nullable": true,
+        "type": "string"
+       }
+      ],
+      "name": "point",
+      "nullable": true,
+      "type": "struct"
+     }
+    ],
+    "table": {
+     "columns": [
+      "id",
+      "small",
+      "flag",
+      "ratio",
+      "amount",
+      "name",
+      "raw",
+      "day",
+      "at",
+      "local",
+      "tags",
+      "attrs",
+      "point"
+     ],
+     "rows": [
+      [
+       "1",
+       "-32768",
+       "true",
+       "0.1",
+       "12345678901234.5678",
+       "Grüße 日本",
+       "AAEC/w==",
+       "2024-02-29",
+       "2024-02-29T12:34:56.789012Z",
+       "1999-12-31T23:59:59.999",
+       "[\"a\",null,\"c\"]",
+       "[[\"k\",\"1\"],[\"z\",null]]",
+       "{\"x\":\"1.5\",\"label\":\"p\"}"
+      ],
+      [
+       "2",
+       null,
+       "false",
+       "NaN",
+       "-0.0001",
+       "",
+       "",
+       "1970-01-01",
+       "1969-12-31T23:59:59.999999Z",
+       "1970-01-01T00:00:00.000",
+       "[]",
+       "[]",
+       "{\"x\":\"-0\",\"label\":null}"
+      ],
+      [
+       "3",
+       "32767",
+       null,
+       "-Infinity",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    }
+   },
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "note": "avro none",
+   "problems": [],
+   "request": {
+    "codec": "none",
+    "format": "avro",
+    "row_group_rows": 2,
+    "schema": [
+     {
+      "name": "id",
+      "nullable": false,
+      "type": "int64"
+     },
+     {
+      "name": "small",
+      "nullable": true,
+      "type": "int16"
+     },
+     {
+      "name": "flag",
+      "nullable": true,
+      "type": "boolean"
+     },
+     {
+      "name": "ratio",
+      "nullable": true,
+      "type": "float64"
+     },
+     {
+      "name": "amount",
+      "nullable": true,
+      "precision": 20,
+      "scale": 4,
+      "type": "decimal"
+     },
+     {
+      "name": "name",
+      "nullable": true,
+      "type": "string"
+     },
+     {
+      "name": "raw",
+      "nullable": true,
+      "type": "binary"
+     },
+     {
+      "name": "day",
+      "nullable": true,
+      "type": "date"
+     },
+     {
+      "name": "at",
+      "nullable": true,
+      "timezone": "UTC",
+      "type": "timestamp",
+      "unit": "us"
+     },
+     {
+      "name": "local",
+      "nullable": true,
+      "type": "timestamp",
+      "unit": "ms"
+     },
+     {
+      "item": {
+       "name": "element",
+       "nullable": true,
+       "type": "string"
+      },
+      "name": "tags",
+      "nullable": true,
+      "type": "list"
+     },
+     {
+      "key": {
+       "name": "key",
+       "nullable": false,
+       "type": "string"
+      },
+      "name": "attrs",
+      "nullable": true,
+      "type": "map",
+      "value": {
+       "name": "value",
+       "nullable": true,
+       "type": "int32"
+      }
+     },
+     {
+      "fields": [
+       {
+        "name": "x",
+        "nullable": false,
+        "type": "float32"
+       },
+       {
+        "name": "label",
+        "nullable": true,
+        "type": "string"
+       }
+      ],
+      "name": "point",
+      "nullable": true,
+      "type": "struct"
+     }
+    ],
+    "table": {
+     "columns": [
+      "id",
+      "small",
+      "flag",
+      "ratio",
+      "amount",
+      "name",
+      "raw",
+      "day",
+      "at",
+      "local",
+      "tags",
+      "attrs",
+      "point"
+     ],
+     "rows": [
+      [
+       "1",
+       "-32768",
+       "true",
+       "0.1",
+       "12345678901234.5678",
+       "Grüße 日本",
+       "AAEC/w==",
+       "2024-02-29",
+       "2024-02-29T12:34:56.789012Z",
+       "1999-12-31T23:59:59.999",
+       "[\"a\",null,\"c\"]",
+       "[[\"k\",\"1\"],[\"z\",null]]",
+       "{\"x\":\"1.5\",\"label\":\"p\"}"
+      ],
+      [
+       "2",
+       null,
+       "false",
+       "NaN",
+       "-0.0001",
+       "",
+       "",
+       "1970-01-01",
+       "1969-12-31T23:59:59.999999Z",
+       "1970-01-01T00:00:00.000",
+       "[]",
+       "[]",
+       "{\"x\":\"-0\",\"label\":null}"
+      ],
+      [
+       "3",
+       "32767",
+       null,
+       "-Infinity",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    }
+   },
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "note": "avro deflate",
+   "problems": [],
+   "request": {
+    "codec": "deflate",
+    "format": "avro",
+    "row_group_rows": 2,
+    "schema": [
+     {
+      "name": "id",
+      "nullable": false,
+      "type": "int64"
+     },
+     {
+      "name": "small",
+      "nullable": true,
+      "type": "int16"
+     },
+     {
+      "name": "flag",
+      "nullable": true,
+      "type": "boolean"
+     },
+     {
+      "name": "ratio",
+      "nullable": true,
+      "type": "float64"
+     },
+     {
+      "name": "amount",
+      "nullable": true,
+      "precision": 20,
+      "scale": 4,
+      "type": "decimal"
+     },
+     {
+      "name": "name",
+      "nullable": true,
+      "type": "string"
+     },
+     {
+      "name": "raw",
+      "nullable": true,
+      "type": "binary"
+     },
+     {
+      "name": "day",
+      "nullable": true,
+      "type": "date"
+     },
+     {
+      "name": "at",
+      "nullable": true,
+      "timezone": "UTC",
+      "type": "timestamp",
+      "unit": "us"
+     },
+     {
+      "name": "local",
+      "nullable": true,
+      "type": "timestamp",
+      "unit": "ms"
+     },
+     {
+      "item": {
+       "name": "element",
+       "nullable": true,
+       "type": "string"
+      },
+      "name": "tags",
+      "nullable": true,
+      "type": "list"
+     },
+     {
+      "key": {
+       "name": "key",
+       "nullable": false,
+       "type": "string"
+      },
+      "name": "attrs",
+      "nullable": true,
+      "type": "map",
+      "value": {
+       "name": "value",
+       "nullable": true,
+       "type": "int32"
+      }
+     },
+     {
+      "fields": [
+       {
+        "name": "x",
+        "nullable": false,
+        "type": "float32"
+       },
+       {
+        "name": "label",
+        "nullable": true,
+        "type": "string"
+       }
+      ],
+      "name": "point",
+      "nullable": true,
+      "type": "struct"
+     }
+    ],
+    "table": {
+     "columns": [
+      "id",
+      "small",
+      "flag",
+      "ratio",
+      "amount",
+      "name",
+      "raw",
+      "day",
+      "at",
+      "local",
+      "tags",
+      "attrs",
+      "point"
+     ],
+     "rows": [
+      [
+       "1",
+       "-32768",
+       "true",
+       "0.1",
+       "12345678901234.5678",
+       "Grüße 日本",
+       "AAEC/w==",
+       "2024-02-29",
+       "2024-02-29T12:34:56.789012Z",
+       "1999-12-31T23:59:59.999",
+       "[\"a\",null,\"c\"]",
+       "[[\"k\",\"1\"],[\"z\",null]]",
+       "{\"x\":\"1.5\",\"label\":\"p\"}"
+      ],
+      [
+       "2",
+       null,
+       "false",
+       "NaN",
+       "-0.0001",
+       "",
+       "",
+       "1970-01-01",
+       "1969-12-31T23:59:59.999999Z",
+       "1970-01-01T00:00:00.000",
+       "[]",
+       "[]",
+       "{\"x\":\"-0\",\"label\":null}"
+      ],
+      [
+       "3",
+       "32767",
+       null,
+       "-Infinity",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    }
+   },
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "note": "avro snappy",
+   "problems": [],
+   "request": {
+    "codec": "snappy",
+    "format": "avro",
+    "row_group_rows": 2,
+    "schema": [
+     {
+      "name": "id",
+      "nullable": false,
+      "type": "int64"
+     },
+     {
+      "name": "small",
+      "nullable": true,
+      "type": "int16"
+     },
+     {
+      "name": "flag",
+      "nullable": true,
+      "type": "boolean"
+     },
+     {
+      "name": "ratio",
+      "nullable": true,
+      "type": "float64"
+     },
+     {
+      "name": "amount",
+      "nullable": true,
+      "precision": 20,
+      "scale": 4,
+      "type": "decimal"
+     },
+     {
+      "name": "name",
+      "nullable": true,
+      "type": "string"
+     },
+     {
+      "name": "raw",
+      "nullable": true,
+      "type": "binary"
+     },
+     {
+      "name": "day",
+      "nullable": true,
+      "type": "date"
+     },
+     {
+      "name": "at",
+      "nullable": true,
+      "timezone": "UTC",
+      "type": "timestamp",
+      "unit": "us"
+     },
+     {
+      "name": "local",
+      "nullable": true,
+      "type": "timestamp",
+      "unit": "ms"
+     },
+     {
+      "item": {
+       "name": "element",
+       "nullable": true,
+       "type": "string"
+      },
+      "name": "tags",
+      "nullable": true,
+      "type": "list"
+     },
+     {
+      "key": {
+       "name": "key",
+       "nullable": false,
+       "type": "string"
+      },
+      "name": "attrs",
+      "nullable": true,
+      "type": "map",
+      "value": {
+       "name": "value",
+       "nullable": true,
+       "type": "int32"
+      }
+     },
+     {
+      "fields": [
+       {
+        "name": "x",
+        "nullable": false,
+        "type": "float32"
+       },
+       {
+        "name": "label",
+        "nullable": true,
+        "type": "string"
+       }
+      ],
+      "name": "point",
+      "nullable": true,
+      "type": "struct"
+     }
+    ],
+    "table": {
+     "columns": [
+      "id",
+      "small",
+      "flag",
+      "ratio",
+      "amount",
+      "name",
+      "raw",
+      "day",
+      "at",
+      "local",
+      "tags",
+      "attrs",
+      "point"
+     ],
+     "rows": [
+      [
+       "1",
+       "-32768",
+       "true",
+       "0.1",
+       "12345678901234.5678",
+       "Grüße 日本",
+       "AAEC/w==",
+       "2024-02-29",
+       "2024-02-29T12:34:56.789012Z",
+       "1999-12-31T23:59:59.999",
+       "[\"a\",null,\"c\"]",
+       "[[\"k\",\"1\"],[\"z\",null]]",
+       "{\"x\":\"1.5\",\"label\":\"p\"}"
+      ],
+      [
+       "2",
+       null,
+       "false",
+       "NaN",
+       "-0.0001",
+       "",
+       "",
+       "1970-01-01",
+       "1969-12-31T23:59:59.999999Z",
+       "1970-01-01T00:00:00.000",
+       "[]",
+       "[]",
+       "{\"x\":\"-0\",\"label\":null}"
+      ],
+      [
+       "3",
+       "32767",
+       null,
+       "-Infinity",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    }
+   },
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "note": "avro zstd",
+   "problems": [],
+   "request": {
+    "codec": "zstd",
+    "format": "avro",
+    "row_group_rows": 2,
+    "schema": [
+     {
+      "name": "id",
+      "nullable": false,
+      "type": "int64"
+     },
+     {
+      "name": "small",
+      "nullable": true,
+      "type": "int16"
+     },
+     {
+      "name": "flag",
+      "nullable": true,
+      "type": "boolean"
+     },
+     {
+      "name": "ratio",
+      "nullable": true,
+      "type": "float64"
+     },
+     {
+      "name": "amount",
+      "nullable": true,
+      "precision": 20,
+      "scale": 4,
+      "type": "decimal"
+     },
+     {
+      "name": "name",
+      "nullable": true,
+      "type": "string"
+     },
+     {
+      "name": "raw",
+      "nullable": true,
+      "type": "binary"
+     },
+     {
+      "name": "day",
+      "nullable": true,
+      "type": "date"
+     },
+     {
+      "name": "at",
+      "nullable": true,
+      "timezone": "UTC",
+      "type": "timestamp",
+      "unit": "us"
+     },
+     {
+      "name": "local",
+      "nullable": true,
+      "type": "timestamp",
+      "unit": "ms"
+     },
+     {
+      "item": {
+       "name": "element",
+       "nullable": true,
+       "type": "string"
+      },
+      "name": "tags",
+      "nullable": true,
+      "type": "list"
+     },
+     {
+      "key": {
+       "name": "key",
+       "nullable": false,
+       "type": "string"
+      },
+      "name": "attrs",
+      "nullable": true,
+      "type": "map",
+      "value": {
+       "name": "value",
+       "nullable": true,
+       "type": "int32"
+      }
+     },
+     {
+      "fields": [
+       {
+        "name": "x",
+        "nullable": false,
+        "type": "float32"
+       },
+       {
+        "name": "label",
+        "nullable": true,
+        "type": "string"
+       }
+      ],
+      "name": "point",
+      "nullable": true,
+      "type": "struct"
+     }
+    ],
+    "table": {
+     "columns": [
+      "id",
+      "small",
+      "flag",
+      "ratio",
+      "amount",
+      "name",
+      "raw",
+      "day",
+      "at",
+      "local",
+      "tags",
+      "attrs",
+      "point"
+     ],
+     "rows": [
+      [
+       "1",
+       "-32768",
+       "true",
+       "0.1",
+       "12345678901234.5678",
+       "Grüße 日本",
+       "AAEC/w==",
+       "2024-02-29",
+       "2024-02-29T12:34:56.789012Z",
+       "1999-12-31T23:59:59.999",
+       "[\"a\",null,\"c\"]",
+       "[[\"k\",\"1\"],[\"z\",null]]",
+       "{\"x\":\"1.5\",\"label\":\"p\"}"
+      ],
+      [
+       "2",
+       null,
+       "false",
+       "NaN",
+       "-0.0001",
+       "",
+       "",
+       "1970-01-01",
+       "1969-12-31T23:59:59.999999Z",
+       "1970-01-01T00:00:00.000",
+       "[]",
+       "[]",
+       "{\"x\":\"-0\",\"label\":null}"
+      ],
+      [
+       "3",
+       "32767",
+       null,
+       "-Infinity",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     ]
+    }
+   },
+   "source": "reference",
+   "valid": true
+  },
+  {
+   "note": "cells that do not read as their types and a null that may not be",
+   "problems": [
+    {
+     "code": "type",
+     "column": 2,
+     "row": 1
+    },
+    {
+     "code": "not_nullable",
+     "column": 1,
+     "row": 2
+    },
+    {
+     "code": "type",
+     "column": 1,
+     "row": 3
+    }
+   ],
+   "request": {
+    "format": "parquet",
+    "schema": [
+     {
+      "name": "n",
+      "nullable": false,
+      "type": "int32"
+     },
+     {
+      "name": "d",
+      "nullable": true,
+      "type": "date"
+     }
+    ],
+    "table": {
+     "columns": [
+      "n",
+      "d"
+     ],
+     "rows": [
+      [
+       "1",
+       "2024-02-30"
+      ],
+      [
+       null,
+       "2024-01-01"
+      ],
+      [
+       "x",
+       "2024-01-02"
+      ]
+     ]
+    }
+   },
+   "source": "reference",
+   "valid": false
+  }
+ ],
+ "echo": [
+  "problems.detail",
+  "file",
+  "bytes"
+ ],
+ "operation": "writeTable"
+}

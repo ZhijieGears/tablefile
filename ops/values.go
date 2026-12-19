@@ -150,7 +150,9 @@ func formatDate(days int64) string { return string(appendDate(nil, days)) }
 
 func formatTime(v int64, unit string) string { return string(appendTime(nil, v, unit)) }
 
-// formatFloat is the shortest text that reads back to f (strconv 'g', -1), with NaN, Infinity and -Infinity.
+// formatFloat writes f as ECMAScript's Number::toString does (ECMA-262 section 6.1.6.1.20) from the shortest digits
+// that read back to the same float of bits (strconv): plain notation for exponents from -7 to 20, else d.ddde±x;
+// -0, NaN, Infinity and -Infinity as such.
 func formatFloat(f float64, bits int) string {
 	switch {
 	case math.IsNaN(f):
@@ -159,8 +161,37 @@ func formatFloat(f float64, bits int) string {
 		return "Infinity"
 	case math.IsInf(f, -1):
 		return "-Infinity"
+	case f == 0:
+		if math.Signbit(f) {
+			return "-0"
+		}
+		return "0"
 	}
-	return strconv.FormatFloat(f, 'g', -1, bits)
+	e := strconv.FormatFloat(f, 'e', -1, bits)
+	sign := ""
+	if e[0] == '-' {
+		sign, e = "-", e[1:]
+	}
+	mant, exp, _ := strings.Cut(e, "e")
+	digits := strings.Replace(mant, ".", "", 1)
+	x, _ := strconv.Atoi(exp)
+	k, n := len(digits), x+1
+	switch {
+	case k <= n && n <= 21:
+		return sign + digits + strings.Repeat("0", n-k)
+	case 0 < n && n <= 21:
+		return sign + digits[:n] + "." + digits[n:]
+	case -6 < n && n <= 0:
+		return sign + "0." + strings.Repeat("0", -n) + digits
+	}
+	out := sign + digits[:1]
+	if k > 1 {
+		out += "." + digits[1:]
+	}
+	if n-1 >= 0 {
+		return out + "e+" + strconv.Itoa(n-1)
+	}
+	return out + "e-" + strconv.Itoa(1-n)
 }
 
 // formatDecimal writes an unscaled integer with scale fraction digits; a negative scale multiplies.
@@ -409,14 +440,23 @@ func zoneOffset(zone string, local int64) (int64, bool) {
 	if err != nil {
 		return 0, false
 	}
-	y, mo, d := civil(local / 86400)
-	sec := local % 86400
-	if sec < 0 {
-		sec += 86400
+	at := func(instant int64) int64 {
+		_, off := time.Unix(instant, 0).In(loc).Zone()
+		return int64(off)
 	}
-	t := time.Date(int(y), time.Month(mo), d, int(sec/3600), int(sec/60%60), int(sec%60), 0, loc)
-	_, off := t.Zone()
-	return int64(off), true
+	// The offsets a day before and after: a change of offset in between makes a local time skipped (a gap) or
+	// repeated (an overlap). Either way the offset in effect before the change is taken, as RFC 9557 section 3's
+	// "compatible" disambiguation does for repeated times; for skipped ones it is the offset before as well.
+	before, after := at(local-86400), at(local+86400)
+	if local-before >= local-after && at(local-before) == before {
+		return before, true
+	}
+	for _, o := range []int64{before, after} {
+		if at(local-o) == o {
+			return o, true
+		}
+	}
+	return before, true
 }
 
 // loadZone reads an IANA zone from the system's database or Go's embedded copy.

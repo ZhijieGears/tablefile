@@ -1,0 +1,1727 @@
+{
+ "cases": [
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ",",
+    "escape": "",
+    "line_ending": "crlf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "windows-1252",
+    "source": "detected"
+   },
+   "file": "SUQsTmFtZSxTdGFkdCxQcm9kdWt0LEJlbWVya3VuZywyMDI0DQoxMDAxLEZyYW7nb2lzIER1cHLpLEJlc2Fu529uLENy6G1lIGJy+2zpZSxMaXZy6SDgIGwnZW50cmVw9HQgbnVt6XJvIDMsMjAyNC0wMy0wMQ0KMTAwMixK/HJnZW4gTfxsbGVyLE38bmNoZW4sS+RzZXNw5HR6bGUsIkdy9t9lIHBhc3N0LCBMaWVmZXJ1bmcgcPxua3RsaWNoIiwyMDI0LTAzLTAyDQoxMDAzLEpvc+kgTXXxb3osTG9ncm/xbyxQafFhIGNvbGFkYSxQYWfzIGNvbiB0YXJqZXRhOyBlbnbtbyBtYfFhbmEsMjAyNC0wMy0wMw0KMTAwNCxT+HJlbiDGcvgsxXJodXMsU234cnJlYnL4ZCxMZXZlcmV0IGb4ciB0aWRlbiwyMDI0LTAzLTA0DQoxMDA1LFpv6yBCcm9udOssUmV5a2phdu1rLENhZukgYXUgbGFpdCxS6XNlcnbpIHBvdXIgbCfpdOksMjAyNC0wMy0wNQ0K",
+   "header": true,
+   "more": false,
+   "note": "en/fr/de/es in windows-1252, detected",
+   "problems": [],
+   "problems_count": 0,
+   "records": 5,
+   "schema": [
+    {
+     "name": "ID",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "Name",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "Stadt",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "Produkt",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "Bemerkung",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "2024",
+     "nullable": true,
+     "type": "string"
+    }
+   ],
+   "source": "reference",
+   "table": {
+    "columns": [
+     "ID",
+     "Name",
+     "Stadt",
+     "Produkt",
+     "Bemerkung",
+     "2024"
+    ],
+    "rows": [
+     [
+      "1001",
+      "François Dupré",
+      "Besançon",
+      "Crème brûlée",
+      "Livré à l'entrepôt numéro 3",
+      "2024-03-01"
+     ],
+     [
+      "1002",
+      "Jürgen Müller",
+      "München",
+      "Käsespätzle",
+      "Größe passt, Lieferung pünktlich",
+      "2024-03-02"
+     ],
+     [
+      "1003",
+      "José Muñoz",
+      "Logroño",
+      "Piña colada",
+      "Pagó con tarjeta; envío mañana",
+      "2024-03-03"
+     ],
+     [
+      "1004",
+      "Søren Ærø",
+      "Århus",
+      "Smørrebrød",
+      "Leveret før tiden",
+      "2024-03-04"
+     ],
+     [
+      "1005",
+      "Zoë Brontë",
+      "Reykjavík",
+      "Café au lait",
+      "Réservé pour l'été",
+      "2024-03-05"
+     ]
+    ]
+   },
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": "|",
+    "escape": "",
+    "line_ending": "crlf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "windows-1251",
+    "source": "detected"
+   },
+   "file": "SUR81ODs6Ovo/3zD7vDu5HzS7uLg8HzP8Ojs5ffg7ejlfDIwMjQNCjEwMDF8yOLg7e7iINHl8OPl6XzM7vHq4uB81+DpIPe48O376XzE7vHy4OLq4CDiIO//8u3o9vMg7+7x6+Ug7uHl5OB8MjAyNC0wMy0wMQ0KMTAwMnzP5fLw7uLgIMDt7eB80eDt6vItz+Xy5fDh8/DjfMzu6+7q7nzO7+vg8uAg7eDr6Pft++zoIO/w6CDv7uvz9+Xt6Oh8MjAyNC0wMy0wMg0KMTAwM3zR6OTu8O7iIM3o6u7r4Ol8ze7i7vHo4ejw8ep81evl4SDw5uDt7ul8x+Dq4Ocg7+7k8uLl8ObkuO0g7OXt5eTm5fDu7HwyMDI0LTAzLTAzDQoxMDA0fMrz5+3l9u7i4CDO6/zj4HzF6uDy5fDo7eHz8ON80fvwIPLiuPDk++l80fe48iDi+/Hy4OLr5e0sIObkuOwg7u/r4PLzfDIwMjQtMDMtMDQNCg==",
+   "header": true,
+   "more": false,
+   "note": "ru in windows-1251, detected",
+   "problems": [],
+   "problems_count": 0,
+   "records": 4,
+   "schema": [
+    {
+     "name": "ID",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "Фамилия",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "Город",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "Товар",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "Примечание",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "2024",
+     "nullable": true,
+     "type": "string"
+    }
+   ],
+   "source": "reference",
+   "table": {
+    "columns": [
+     "ID",
+     "Фамилия",
+     "Город",
+     "Товар",
+     "Примечание",
+     "2024"
+    ],
+    "rows": [
+     [
+      "1001",
+      "Иванов Сергей",
+      "Москва",
+      "Чай чёрный",
+      "Доставка в пятницу после обеда",
+      "2024-03-01"
+     ],
+     [
+      "1002",
+      "Петрова Анна",
+      "Санкт-Петербург",
+      "Молоко",
+      "Оплата наличными при получении",
+      "2024-03-02"
+     ],
+     [
+      "1003",
+      "Сидоров Николай",
+      "Новосибирск",
+      "Хлеб ржаной",
+      "Заказ подтверждён менеджером",
+      "2024-03-03"
+     ],
+     [
+      "1004",
+      "Кузнецова Ольга",
+      "Екатеринбург",
+      "Сыр твёрдый",
+      "Счёт выставлен, ждём оплату",
+      "2024-03-04"
+     ]
+    ]
+   },
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ";",
+    "escape": "",
+    "line_ending": "lf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "IBM866",
+    "source": "detected"
+   },
+   "file": "SUQ7lKCsqKuo7zuDruCupDuP4KispeegrailOzIwMjQKMTAwMTuIoqCtrqIgkaXgo6WpO4yu4aqioDuEruHioKKqoCCiIK/v4q2o5uMgr67hq6UgrqGlpKA7MjAyNC0wMy0wMQoxMDAyO4+l4uCuoqAggK2toDuRoK2q4i2PpeKl4KHj4KM7jq+roOKgIK2gq6jnreusqCCv4Kggr66r4+elraioOzIwMjQtMDMtMDIKMTAwMzuRqKSu4K6iII2oqq6roKk7ja6iruGooajg4ao7h6CqoKcgr66k4qKl4Kak8a0grKWtpaSmpeCurDsyMDI0LTAzLTAzCg==",
+   "header": true,
+   "more": false,
+   "note": "ru in ibm866, detected",
+   "problems": [],
+   "problems_count": 0,
+   "records": 3,
+   "schema": [
+    {
+     "name": "ID",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "Фамилия",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "Город",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "Примечание",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "2024",
+     "nullable": true,
+     "type": "string"
+    }
+   ],
+   "source": "reference",
+   "table": {
+    "columns": [
+     "ID",
+     "Фамилия",
+     "Город",
+     "Примечание",
+     "2024"
+    ],
+    "rows": [
+     [
+      "1001",
+      "Иванов Сергей",
+      "Москва",
+      "Доставка в пятницу после обеда",
+      "2024-03-01"
+     ],
+     [
+      "1002",
+      "Петрова Анна",
+      "Санкт-Петербург",
+      "Оплата наличными при получении",
+      "2024-03-02"
+     ],
+     [
+      "1003",
+      "Сидоров Николай",
+      "Новосибирск",
+      "Заказ подтверждён менеджером",
+      "2024-03-03"
+     ]
+    ]
+   },
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ",",
+    "escape": "",
+    "line_ending": "lf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "windows-1255",
+    "source": "detected"
+   },
+   "file": "SUQs+e0g7vn05+Qs8un4LOTy+OQsMjAyNAoxMDAxLOvk7yDj5eMs6fjl+ezp7Szu+ezl5yDh6eXtIPnp+ekg4Of46SDk9uT46entLDIwMjQtMDMtMDEKMTAwMizs5ekg+fjkLPrsIODh6eEs+vns5e0g4e7m5e7vIOHy+iD34ez6IOTu+ezl5ywyMDI0LTAzLTAyCjEwMDMs7ub45+kg6eXx8yzn6fTkLOTk5u7w5CDg5fn45CDy7CDp4+kg5O7w5OwsMjAyNC0wMy0wMwo=",
+   "header": true,
+   "more": false,
+   "note": "he in windows-1255, detected",
+   "problems": [],
+   "problems_count": 0,
+   "records": 3,
+   "schema": [
+    {
+     "name": "ID",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "שם משפחה",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "עיר",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "הערה",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "2024",
+     "nullable": true,
+     "type": "string"
+    }
+   ],
+   "source": "reference",
+   "table": {
+    "columns": [
+     "ID",
+     "שם משפחה",
+     "עיר",
+     "הערה",
+     "2024"
+    ],
+    "rows": [
+     [
+      "1001",
+      "כהן דוד",
+      "ירושלים",
+      "משלוח ביום שישי אחרי הצהריים",
+      "2024-03-01"
+     ],
+     [
+      "1002",
+      "לוי שרה",
+      "תל אביב",
+      "תשלום במזומן בעת קבלת המשלוח",
+      "2024-03-02"
+     ],
+     [
+      "1003",
+      "מזרחי יוסף",
+      "חיפה",
+      "ההזמנה אושרה על ידי המנהל",
+      "2024-03-03"
+     ]
+    ]
+   },
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": "\t",
+    "escape": "",
+    "line_ending": "lf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "windows-1258",
+    "source": "detected"
+   },
+   "file": "SUQJSG/yIHTqbglUaOBuaCBwaPTsCUdoaSBjaPoJMjAyNAoxMDAxCU5ndXnq3m4gVuNuIEFuCUjgIE708mkJR2lhbyBo4G5nIHbgbyBjaGnqzHUgdGj97CBz4XUJMjAyNC0wMy0wMQoxMDAyCVRy4sxuIFRoafIgQmnMbmgJ0OAgTuPebmcJVGhhbmggdG/hbiBi48xuZyB0aerMbiBt4/J0IGtoaSBuaOLybiBo4G5nCTIwMjQtMDMtMDIKMTAwMwlM6iBIb+BuZyBD/fXMbmcJSGHSaSBQaG/MbmcJ0PVuIGjgbmcg8GHeIPD99fJjIHF1YdJuIGx57CB44WMgbmji8m4JMjAyNC0wMy0wMwo=",
+   "header": true,
+   "more": false,
+   "note": "vi in windows-1258, detected",
+   "problems": [],
+   "problems_count": 0,
+   "records": 3,
+   "schema": [
+    {
+     "name": "ID",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "Họ tên",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "Thành phố",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "Ghi chú",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "2024",
+     "nullable": true,
+     "type": "string"
+    }
+   ],
+   "source": "reference",
+   "table": {
+    "columns": [
+     "ID",
+     "Họ tên",
+     "Thành phố",
+     "Ghi chú",
+     "2024"
+    ],
+    "rows": [
+     [
+      "1001",
+      "Nguyễn Văn An",
+      "Hà Nội",
+      "Giao hàng vào chiều thứ sáu",
+      "2024-03-01"
+     ],
+     [
+      "1002",
+      "Trần Thị Bình",
+      "Đà Nẵng",
+      "Thanh toán bằng tiền mặt khi nhận hàng",
+      "2024-03-02"
+     ],
+     [
+      "1003",
+      "Lê Hoàng Cường",
+      "Hải Phòng",
+      "Đơn hàng đã được quản lý xác nhận",
+      "2024-03-03"
+     ]
+    ]
+   },
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ",",
+    "escape": "",
+    "line_ending": "crlf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "gb18030",
+    "source": "detected"
+   },
+   "file": "SUQs0NXD+yyzx8rQLLG416IsMjAyNA0KMTAwMSzVxc6wLLGxvqks1tzO5c/CzufLzbv1o6zH68zhx7DBqs+1LDIwMjQtMDMtMDENCjEwMDIszfW3vCzJz7qjLLv1tb24tr/uo6zQ6NKqv6q+37eixrEsMjAyNC0wMy0wMg0KMTAwMyzA7sTILLPJtrwsyfrGp9fWlTKCNtLRvq3CvMjrz7XNsywyMDI0LTAzLTAzDQo=",
+   "header": true,
+   "more": false,
+   "note": "zh-Hans in gb18030, detected",
+   "problems": [],
+   "problems_count": 0,
+   "records": 3,
+   "schema": [
+    {
+     "name": "ID",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "姓名",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "城市",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "备注",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "2024",
+     "nullable": true,
+     "type": "string"
+    }
+   ],
+   "source": "reference",
+   "table": {
+    "columns": [
+     "ID",
+     "姓名",
+     "城市",
+     "备注",
+     "2024"
+    ],
+    "rows": [
+     [
+      "1001",
+      "张伟",
+      "北京",
+      "周五下午送货，请提前联系",
+      "2024-03-01"
+     ],
+     [
+      "1002",
+      "王芳",
+      "上海",
+      "货到付款，需要开具发票",
+      "2024-03-02"
+     ],
+     [
+      "1003",
+      "李娜",
+      "成都",
+      "生僻字𠀀已经录入系统",
+      "2024-03-03"
+     ]
+    ]
+   },
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": "|",
+    "escape": "",
+    "line_ending": "crlf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "EUC-JP",
+    "source": "detected"
+   },
+   "file": "SUR8u+HMvnzF1LvUfMj3uc18MjAyNA0KMTAwMXy6tMajwsDPunzF7LX+fLbizcvG/KTOuOG45aTLx9vB96S3pMakr6TApLWkpHwyMDI0LTAzLTAxDQoxMDAyfM7rzNqy1rvSfMLnuuV8wuW24rD6tLmkx7vZyqekpKTepLl8MjAyNC0wMy0wMg0KMTAwM3y54ra2t/Kw7HzMvrjFsrB8w+3KuKTPw7TF9rzUpKyzzsenpLek3qS3pL98MjAyNC0wMy0wMw0K",
+   "header": true,
+   "more": false,
+   "note": "ja in euc-jp, detected",
+   "problems": [],
+   "problems_count": 0,
+   "records": 3,
+   "schema": [
+    {
+     "name": "ID",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "氏名",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "都市",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "備考",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "2024",
+     "nullable": true,
+     "type": "string"
+    }
+   ],
+   "source": "reference",
+   "table": {
+    "columns": [
+     "ID",
+     "氏名",
+     "都市",
+     "備考",
+     "2024"
+    ],
+    "rows": [
+     [
+      "1001",
+      "佐藤太郎",
+      "東京",
+      "金曜日の午後に配送してください",
+      "2024-03-01"
+     ],
+     [
+      "1002",
+      "鈴木花子",
+      "大阪",
+      "代金引換で支払います",
+      "2024-03-02"
+     ],
+     [
+      "1003",
+      "高橋健一",
+      "名古屋",
+      "注文は担当者が確認しました",
+      "2024-03-03"
+     ]
+    ]
+   },
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": "|",
+    "escape": "\\",
+    "line_ending": "lf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "Shift_JIS",
+    "source": "declared"
+   },
+   "file": "lWmWvHyQ4Ja+CoNcgVuDWHwilVyOpnyXkyIKlFyXzXyXXJLolVwK",
+   "header": true,
+   "more": false,
+   "note": "Shift_JIS whose trail bytes are | and \\, delimiter | and escape \\ given",
+   "params": {
+    "dialect": {
+     "delimiter": "|",
+     "escape": "\\",
+     "quote": "\""
+    },
+    "encoding": "shift_jis",
+    "header": true
+   },
+   "problems": [],
+   "problems_count": 0,
+   "records": 2,
+   "schema": [
+    {
+     "name": "品名",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "説明",
+     "nullable": true,
+     "type": "string"
+    }
+   ],
+   "source": "reference",
+   "table": {
+    "columns": [
+     "品名",
+     "説明"
+    ],
+    "rows": [
+     [
+      "ソース",
+      "表示|欄"
+     ],
+     [
+      "能力",
+      "予定表"
+     ]
+    ]
+   },
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ",",
+    "escape": "",
+    "line_ending": "crlf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "UTF-8",
+    "source": "default"
+   },
+   "file": "YWFhLGJiYixjY2MNCnp6eix5eXkseHh4DQo=",
+   "header": false,
+   "more": false,
+   "note": "RFC 4180 section 2 rule 1: CRLF ends a record",
+   "params": {
+    "dialect": {
+     "delimiter": ",",
+     "quote": "\""
+    },
+    "header": false
+   },
+   "problems": [],
+   "problems_count": 0,
+   "records": 2,
+   "schema": [
+    {
+     "name": "column_1",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "column_2",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "column_3",
+     "nullable": true,
+     "type": "string"
+    }
+   ],
+   "source": "https://www.rfc-editor.org/rfc/rfc4180#section-2",
+   "table": {
+    "columns": [
+     "column_1",
+     "column_2",
+     "column_3"
+    ],
+    "rows": [
+     [
+      "aaa",
+      "bbb",
+      "ccc"
+     ],
+     [
+      "zzz",
+      "yyy",
+      "xxx"
+     ]
+    ]
+   },
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ",",
+    "escape": "",
+    "line_ending": "crlf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "UTF-8",
+    "source": "default"
+   },
+   "file": "YWFhLGJiYixjY2MNCnp6eix5eXkseHh4",
+   "header": false,
+   "more": false,
+   "note": "RFC 4180 section 2 rule 2: the last record may lack its CRLF",
+   "params": {
+    "dialect": {
+     "delimiter": ",",
+     "quote": "\""
+    },
+    "header": false
+   },
+   "problems": [],
+   "problems_count": 0,
+   "records": 2,
+   "schema": [
+    {
+     "name": "column_1",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "column_2",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "column_3",
+     "nullable": true,
+     "type": "string"
+    }
+   ],
+   "source": "https://www.rfc-editor.org/rfc/rfc4180#section-2",
+   "table": {
+    "columns": [
+     "column_1",
+     "column_2",
+     "column_3"
+    ],
+    "rows": [
+     [
+      "aaa",
+      "bbb",
+      "ccc"
+     ],
+     [
+      "zzz",
+      "yyy",
+      "xxx"
+     ]
+    ]
+   },
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ",",
+    "escape": "",
+    "line_ending": "crlf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "UTF-8",
+    "source": "default"
+   },
+   "file": "ImFhYSIsImJiYiIsImNjYyINCnp6eix5eXkseHh4DQo=",
+   "header": false,
+   "more": false,
+   "note": "RFC 4180 section 2 rule 5: quoted fields",
+   "params": {
+    "dialect": {
+     "delimiter": ",",
+     "quote": "\""
+    },
+    "header": false
+   },
+   "problems": [],
+   "problems_count": 0,
+   "records": 2,
+   "schema": [
+    {
+     "name": "column_1",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "column_2",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "column_3",
+     "nullable": true,
+     "type": "string"
+    }
+   ],
+   "source": "https://www.rfc-editor.org/rfc/rfc4180#section-2",
+   "table": {
+    "columns": [
+     "column_1",
+     "column_2",
+     "column_3"
+    ],
+    "rows": [
+     [
+      "aaa",
+      "bbb",
+      "ccc"
+     ],
+     [
+      "zzz",
+      "yyy",
+      "xxx"
+     ]
+    ]
+   },
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ",",
+    "escape": "",
+    "line_ending": "crlf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "UTF-8",
+    "source": "default"
+   },
+   "file": "ImFhYSIsImINCmJiIiwiY2NjIg0Kenp6LHl5eSx4eHgNCg==",
+   "header": false,
+   "more": false,
+   "note": "RFC 4180 section 2 rule 6: line breaks and commas inside quotes",
+   "params": {
+    "dialect": {
+     "delimiter": ",",
+     "quote": "\""
+    },
+    "header": false
+   },
+   "problems": [],
+   "problems_count": 0,
+   "records": 2,
+   "schema": [
+    {
+     "name": "column_1",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "column_2",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "column_3",
+     "nullable": true,
+     "type": "string"
+    }
+   ],
+   "source": "https://www.rfc-editor.org/rfc/rfc4180#section-2",
+   "table": {
+    "columns": [
+     "column_1",
+     "column_2",
+     "column_3"
+    ],
+    "rows": [
+     [
+      "aaa",
+      "b\r\nbb",
+      "ccc"
+     ],
+     [
+      "zzz",
+      "yyy",
+      "xxx"
+     ]
+    ]
+   },
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ",",
+    "escape": "",
+    "line_ending": "crlf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "UTF-8",
+    "source": "default"
+   },
+   "file": "ImFhYSIsImIiImJiIiwiY2NjIg0K",
+   "header": false,
+   "more": false,
+   "note": "RFC 4180 section 2 rule 7: a doubled quote is a quote",
+   "params": {
+    "dialect": {
+     "delimiter": ",",
+     "quote": "\""
+    },
+    "header": false
+   },
+   "problems": [],
+   "problems_count": 0,
+   "records": 1,
+   "schema": [
+    {
+     "name": "column_1",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "column_2",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "column_3",
+     "nullable": true,
+     "type": "string"
+    }
+   ],
+   "source": "https://www.rfc-editor.org/rfc/rfc4180#section-2",
+   "table": {
+    "columns": [
+     "column_1",
+     "column_2",
+     "column_3"
+    ],
+    "rows": [
+     [
+      "aaa",
+      "b\"bb",
+      "ccc"
+     ]
+    ]
+   },
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ",",
+    "escape": "",
+    "line_ending": "lf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "UTF-8",
+    "source": "default"
+   },
+   "file": "YSxiCjEseCJ5Cg==",
+   "header": true,
+   "more": false,
+   "note": "a stray quote inside an unquoted field is text",
+   "params": {
+    "dialect": {
+     "delimiter": ",",
+     "quote": "\""
+    },
+    "header": true
+   },
+   "problems": [
+    {
+     "code": "stray_quote",
+     "column": 2,
+     "line": 2,
+     "offset": 7,
+     "record": 2,
+     "row": 1
+    }
+   ],
+   "problems_count": 1,
+   "records": 1,
+   "schema": [
+    {
+     "name": "a",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "b",
+     "nullable": true,
+     "type": "string"
+    }
+   ],
+   "source": "reference",
+   "table": {
+    "columns": [
+     "a",
+     "b"
+    ],
+    "rows": [
+     [
+      "1",
+      "x\"y"
+     ]
+    ]
+   },
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ",",
+    "escape": "",
+    "line_ending": "lf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "UTF-8",
+    "source": "default"
+   },
+   "file": "YSxiCjEsIngieQo=",
+   "header": true,
+   "more": false,
+   "note": "text after a closing quote is kept",
+   "params": {
+    "dialect": {
+     "delimiter": ",",
+     "quote": "\""
+    },
+    "header": true
+   },
+   "problems": [
+    {
+     "code": "stray_quote",
+     "column": 2,
+     "line": 2,
+     "offset": 9,
+     "record": 2,
+     "row": 1
+    }
+   ],
+   "problems_count": 1,
+   "records": 1,
+   "schema": [
+    {
+     "name": "a",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "b",
+     "nullable": true,
+     "type": "string"
+    }
+   ],
+   "source": "reference",
+   "table": {
+    "columns": [
+     "a",
+     "b"
+    ],
+    "rows": [
+     [
+      "1",
+      "xy"
+     ]
+    ]
+   },
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ",",
+    "escape": "",
+    "line_ending": "lf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "UTF-8",
+    "source": "default"
+   },
+   "file": "YSxiCjEKMiwzLDQK",
+   "header": true,
+   "more": false,
+   "note": "too few and too many fields",
+   "params": {
+    "dialect": {
+     "delimiter": ",",
+     "quote": "\""
+    },
+    "header": true
+   },
+   "problems": [
+    {
+     "code": "field_count",
+     "line": 2,
+     "offset": 4,
+     "record": 2,
+     "row": 1
+    },
+    {
+     "code": "field_count",
+     "line": 3,
+     "offset": 6,
+     "record": 3,
+     "row": 2
+    }
+   ],
+   "problems_count": 2,
+   "records": 2,
+   "schema": [
+    {
+     "name": "a",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "b",
+     "nullable": true,
+     "type": "string"
+    }
+   ],
+   "source": "reference",
+   "table": {
+    "columns": [
+     "a",
+     "b"
+    ],
+    "rows": [
+     [
+      "1",
+      null
+     ],
+     [
+      "2",
+      "3"
+     ]
+    ]
+   },
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ",",
+    "escape": "",
+    "line_ending": "lf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "UTF-8",
+    "source": "default"
+   },
+   "file": "YSxiCjEsIm9wZW4KMiwzCg==",
+   "header": true,
+   "more": false,
+   "note": "an unterminated quote runs to the end of the file",
+   "params": {
+    "dialect": {
+     "delimiter": ",",
+     "quote": "\""
+    },
+    "header": true
+   },
+   "problems": [
+    {
+     "code": "unterminated_quote",
+     "column": 2,
+     "line": 2,
+     "offset": 6,
+     "record": 2,
+     "row": 1
+    }
+   ],
+   "problems_count": 1,
+   "records": 1,
+   "schema": [
+    {
+     "name": "a",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "b",
+     "nullable": true,
+     "type": "string"
+    }
+   ],
+   "source": "reference",
+   "table": {
+    "columns": [
+     "a",
+     "b"
+    ],
+    "rows": [
+     [
+      "1",
+      "open\n2,3\n"
+     ]
+    ]
+   },
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ",",
+    "escape": "",
+    "line_ending": "lf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "UTF-8",
+    "source": "default"
+   },
+   "file": "YSwsYQoxLDIsMwo=",
+   "header": true,
+   "more": false,
+   "note": "an empty or repeated header name is renamed",
+   "params": {
+    "dialect": {
+     "delimiter": ",",
+     "quote": "\""
+    },
+    "header": true
+   },
+   "problems": [
+    {
+     "code": "column_renamed",
+     "column": 2,
+     "record": 1
+    },
+    {
+     "code": "column_renamed",
+     "column": 3,
+     "record": 1
+    }
+   ],
+   "problems_count": 2,
+   "records": 1,
+   "schema": [
+    {
+     "name": "a",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "column_2",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "a_2",
+     "nullable": true,
+     "type": "string"
+    }
+   ],
+   "source": "reference",
+   "table": {
+    "columns": [
+     "a",
+     "column_2",
+     "a_2"
+    ],
+    "rows": [
+     [
+      "1",
+      "2",
+      "3"
+     ]
+    ]
+   },
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ",",
+    "escape": "",
+    "line_ending": "cr",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "UTF-8",
+    "source": "default"
+   },
+   "file": "YSxiDTEsMg0NCjMsNAoK",
+   "header": true,
+   "more": false,
+   "note": "CR alone and empty lines",
+   "params": {
+    "dialect": {
+     "delimiter": ",",
+     "quote": "\""
+    },
+    "header": true
+   },
+   "problems": [],
+   "problems_count": 0,
+   "records": 2,
+   "schema": [
+    {
+     "name": "a",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "b",
+     "nullable": true,
+     "type": "string"
+    }
+   ],
+   "source": "reference",
+   "table": {
+    "columns": [
+     "a",
+     "b"
+    ],
+    "rows": [
+     [
+      "1",
+      "2"
+     ],
+     [
+      "3",
+      "4"
+     ]
+    ]
+   },
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ",",
+    "escape": "",
+    "line_ending": "lf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "UTF-8",
+    "source": "declared"
+   },
+   "file": "YSxiCjEsY2Fm6Qo=",
+   "header": true,
+   "more": false,
+   "note": "bytes not valid in the declared UTF-8 become U+FFFD",
+   "params": {
+    "dialect": {
+     "delimiter": ",",
+     "quote": "\""
+    },
+    "encoding": "utf-8",
+    "header": true
+   },
+   "problems": [
+    {
+     "code": "encoding_invalid"
+    }
+   ],
+   "problems_count": 1,
+   "records": 1,
+   "schema": [
+    {
+     "name": "a",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "b",
+     "nullable": true,
+     "type": "string"
+    }
+   ],
+   "source": "reference",
+   "table": {
+    "columns": [
+     "a",
+     "b"
+    ],
+    "rows": [
+     [
+      "1",
+      "caf�"
+     ]
+    ]
+   },
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ";",
+    "escape": "",
+    "line_ending": "lf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "UTF-8",
+    "source": "default"
+   },
+   "file": "bjthbW91bnQ7ZGF5O2F0O29rCjE7MS4yMzQsNTsyMDI0LTAyLTI5OzIwMjQtMDMtMzEgMDI6MzA6MDA7amEKMjstMCwwNTsyMDIzLTAyLTI5OzIwMjQtMTAtMjdUMDI6MzA6MDArMDI6MDA7bm8KOzEyOzIwMjQtMDEtMDE7MjAyNC0wMS0wMVQwMDowMDowMC41WjtZZXMK",
+   "header": true,
+   "more": false,
+   "note": "typed columns: grouping and a decimal comma, ISO 8601 dates and timestamps read in Europe/Madrid",
+   "params": {
+    "columns": [
+     {
+      "name": "n",
+      "type": "int32"
+     },
+     {
+      "name": "amount",
+      "precision": 12,
+      "scale": 2,
+      "type": "decimal"
+     },
+     {
+      "name": "day",
+      "type": "date"
+     },
+     {
+      "name": "at",
+      "timezone": "Europe/Madrid",
+      "type": "timestamp",
+      "unit": "ms"
+     },
+     {
+      "name": "ok",
+      "type": "boolean"
+     }
+    ],
+    "decimal_separator": ",",
+    "dialect": {
+     "delimiter": ";",
+     "quote": "\""
+    },
+    "grouping_separator": ".",
+    "header": true
+   },
+   "problems": [
+    {
+     "code": "type",
+     "column": 5,
+     "line": 2,
+     "offset": 19,
+     "record": 2,
+     "row": 1
+    },
+    {
+     "code": "type",
+     "column": 3,
+     "line": 3,
+     "offset": 63,
+     "record": 3,
+     "row": 2
+    }
+   ],
+   "problems_count": 2,
+   "records": 3,
+   "schema": [
+    {
+     "name": "n",
+     "nullable": true,
+     "type": "int32"
+    },
+    {
+     "name": "amount",
+     "nullable": true,
+     "precision": 12,
+     "scale": 2,
+     "type": "decimal"
+    },
+    {
+     "name": "day",
+     "nullable": true,
+     "type": "date"
+    },
+    {
+     "name": "at",
+     "nullable": true,
+     "timezone": "UTC",
+     "type": "timestamp",
+     "unit": "ms"
+    },
+    {
+     "name": "ok",
+     "nullable": true,
+     "type": "boolean"
+    }
+   ],
+   "source": "reference",
+   "table": {
+    "columns": [
+     "n",
+     "amount",
+     "day",
+     "at",
+     "ok"
+    ],
+    "rows": [
+     [
+      "1",
+      "1234.50",
+      "2024-02-29",
+      "2024-03-31T01:30:00.000Z",
+      null
+     ],
+     [
+      "2",
+      "-0.05",
+      null,
+      "2024-10-27T00:30:00.000Z",
+      "false"
+     ],
+     [
+      null,
+      "12.00",
+      "2024-01-01",
+      "2024-01-01T00:00:00.500Z",
+      "true"
+     ]
+    ]
+   },
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ",",
+    "escape": "",
+    "line_ending": "lf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "UTF-8",
+    "source": "default"
+   },
+   "file": "aWQsbmFtZQoxLGl0ZW0gMQoyLGl0ZW0gMgozLGl0ZW0gMwo0LGl0ZW0gNAo1LGl0ZW0gNQo2LGl0ZW0gNgo3LGl0ZW0gNwo4LGl0ZW0gOAo5LGl0ZW0gOQoxMCxpdGVtIDEwCg==",
+   "header": true,
+   "more": true,
+   "next": {
+    "line": 7,
+    "offset": 53,
+    "record": 7
+   },
+   "note": "rows 3 to 5 of 10",
+   "params": {
+    "dialect": {
+     "delimiter": ",",
+     "quote": "\""
+    },
+    "header": true,
+    "rows": {
+     "count": 3,
+     "first": 3
+    }
+   },
+   "problems": [],
+   "problems_count": 0,
+   "records": 5,
+   "schema": [
+    {
+     "name": "id",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "name",
+     "nullable": true,
+     "type": "string"
+    }
+   ],
+   "source": "reference",
+   "table": {
+    "columns": [
+     "id",
+     "name"
+    ],
+    "rows": [
+     [
+      "3",
+      "item 3"
+     ],
+     [
+      "4",
+      "item 4"
+     ],
+     [
+      "5",
+      "item 5"
+     ]
+    ]
+   },
+   "valid": true
+  },
+  {
+   "dialect": {
+    "comment": "",
+    "delimiter": ",",
+    "escape": "",
+    "line_ending": "lf",
+    "quote": "\""
+   },
+   "encoding": {
+    "name": "UTF-8",
+    "source": "default"
+   },
+   "file": "aWQsbmFtZQoxLGl0ZW0gMQoyLGl0ZW0gMgozLGl0ZW0gMwo0LGl0ZW0gNAo1LGl0ZW0gNQo2LGl0ZW0gNgo3LGl0ZW0gNwo4LGl0ZW0gOAo5LGl0ZW0gOQoxMCxpdGVtIDEwCg==",
+   "header": true,
+   "more": false,
+   "note": "rows 6 to 10 from where the last page stopped",
+   "params": {
+    "dialect": {
+     "delimiter": ",",
+     "quote": "\""
+    },
+    "header": true,
+    "rows": {
+     "count": 5,
+     "first": 6
+    },
+    "start": {
+     "line": 7,
+     "offset": 53,
+     "record": 7
+    }
+   },
+   "problems": [],
+   "problems_count": 0,
+   "records": 10,
+   "schema": [
+    {
+     "name": "id",
+     "nullable": true,
+     "type": "string"
+    },
+    {
+     "name": "name",
+     "nullable": true,
+     "type": "string"
+    }
+   ],
+   "source": "reference",
+   "table": {
+    "columns": [
+     "id",
+     "name"
+    ],
+    "rows": [
+     [
+      "6",
+      "item 6"
+     ],
+     [
+      "7",
+      "item 7"
+     ],
+     [
+      "8",
+      "item 8"
+     ],
+     [
+      "9",
+      "item 9"
+     ],
+     [
+      "10",
+      "item 10"
+     ]
+    ]
+   },
+   "valid": true
+  }
+ ],
+ "echo": [
+  "problems.detail",
+  "encoding.confidence",
+  "encoding.alternatives"
+ ],
+ "operation": "readCsv"
+}

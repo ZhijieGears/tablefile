@@ -36,10 +36,10 @@ func appendJSON(b []byte, f *gen.Field, v any) []byte {
 	case nil:
 		return append(b, "null"...)
 	case string:
-		return strconv.AppendQuote(b, x)
+		return appendString(b, x)
 	case unionVal:
 		b = append(b, '{')
-		b = strconv.AppendQuote(b, f.Fields[x.variant].Name)
+		b = appendString(b, f.Fields[x.variant].Name)
 		b = append(b, ':')
 		b = appendJSON(b, &f.Fields[x.variant], x.v)
 		return append(b, '}')
@@ -49,7 +49,7 @@ func appendJSON(b []byte, f *gen.Field, v any) []byte {
 			if i > 0 {
 				b = append(b, ',')
 			}
-			b = strconv.AppendQuote(b, f.Fields[i].Name)
+			b = appendString(b, f.Fields[i].Name)
 			b = append(b, ':')
 			b = appendJSON(b, &f.Fields[i], c)
 		}
@@ -74,6 +74,36 @@ func appendJSON(b []byte, f *gen.Field, v any) []byte {
 		return append(b, ']')
 	}
 	return append(b, "null"...)
+}
+
+// appendString writes a JSON string (RFC 8259 section 7): the quote, the backslash and the control characters
+// escaped (the short escapes where there are, else \u00xx in lower-case hex, as Python's json module writes them),
+// everything else as it is.
+func appendString(b []byte, s string) []byte {
+	const hex = "0123456789abcdef"
+	b = append(b, '"')
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		switch {
+		case c == '"' || c == '\\':
+			b = append(b, '\\', c)
+		case c == '\n':
+			b = append(b, '\\', 'n')
+		case c == '\r':
+			b = append(b, '\\', 'r')
+		case c == '\t':
+			b = append(b, '\\', 't')
+		case c == '\b':
+			b = append(b, '\\', 'b')
+		case c == '\f':
+			b = append(b, '\\', 'f')
+		case c < 0x20:
+			b = append(b, '\\', 'u', '0', '0', hex[c>>4], hex[c&15])
+		default:
+			b = append(b, c)
+		}
+	}
+	return append(b, '"')
 }
 
 // nested says a type's cells are JSON text.

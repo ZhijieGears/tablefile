@@ -227,16 +227,16 @@ func (s *DetectResult) SetConfidence(val OptFloat64) {
 
 // Ref: #/components/schemas/Dialect
 type Dialect struct {
-	// The field delimiter: one character, for example , ; tab or |.
+	// The field delimiter: one ASCII character, for example , ; tab or |.
 	Delimiter OptString `json:"delimiter"`
-	// The quote character, " or ' usually; empty for none.
+	// The quote character, " or ' usually (ASCII); empty for none.
 	Quote OptString `json:"quote"`
-	// The character that escapes a quote inside a quoted field (\ usually); empty when quotes are doubled
-	// (RFC 4180).
+	// The ASCII character that escapes a quote inside a quoted field (\ usually); empty when quotes are
+	// doubled (RFC 4180).
 	Escape OptString `json:"escape"`
 	// The record terminator; reading accepts CRLF, LF and CR whatever it says, writing writes it.
 	LineEnding OptDialectLineEnding `json:"line_ending"`
-	// Lines starting with it are skipped; empty for none.
+	// Lines starting with this ASCII character are skipped; empty for none.
 	Comment OptString `json:"comment"`
 }
 
@@ -558,7 +558,7 @@ type Issue struct {
 	Record OptInt64 `json:"record"`
 	// The CSV line the record or the problem starts on.
 	Line OptInt64 `json:"line"`
-	// The byte offset in the file.
+	// The byte offset in the file; absent for the charsets that are not ASCII-compatible (UTF-16.
 	Offset OptInt64 `json:"offset"`
 	// The data row (1 is the first after any header); for writing.
 	Row OptInt64 `json:"row"`
@@ -1858,7 +1858,9 @@ type ReadCsvResult struct {
 	// The data records read up to where reading stopped.
 	Records OptInt64 `json:"records"`
 	// Records follow after the window.
-	More OptBool     `json:"more"`
+	More OptBool `json:"more"`
+	// Where the record after the window starts, when more; absent for the charsets that are not
+	// ASCII-compatible.
 	Next OptPosition `json:"next"`
 }
 

@@ -14,8 +14,6 @@ import (
 	"github.com/apache/arrow-go/v18/arrow/ipc"
 	"github.com/apache/arrow-go/v18/arrow/memory"
 	"github.com/parquet-go/parquet-go"
-	"github.com/twmb/avro"
-	"github.com/twmb/avro/ocf"
 
 	"github.com/ZhijieGears/tablefile/gen"
 )
@@ -272,7 +270,13 @@ func readParquet(ctx context.Context, b []byte, req *gen.ReadTableRequest, w win
 		start += n
 	}
 	res := t.result(gen.TableFormatParquet)
-	res.Records = gen.NewOptInt64(md.NumRows)
+	// The row groups' counts, which reading relies on; some writers leave the footer's num_rows 0
+	// (repeated_no_annotation.parquet of apache/parquet-testing, parquet-rs 0.3.0).
+	var total int64
+	for _, rg := range md.RowGroups {
+		total += rg.NumRows
+	}
+	res.Records = gen.NewOptInt64(total)
 	res.RowGroups = gen.NewOptInt(len(md.RowGroups))
 	if md.CreatedBy != "" {
 		res.CreatedBy = gen.NewOptString(md.CreatedBy)
@@ -387,32 +391,22 @@ func readArrow(ctx context.Context, b []byte, req *gen.ReadTableRequest, w windo
 }
 
 func readAvro(ctx context.Context, b []byte, req *gen.ReadTableRequest, w window, t *tableOut) (gen.ReadTableResult, error) {
-	block := min(t.l.DecodedBytes, 1<<30)
-	rd, err := ocf.NewReader(bytes.NewReader(b), ocf.WithMaxBlockBytes(block), ocf.WithMaxDecompressedBlockBytes(block),
-		ocf.WithDecodeOpts(avro.TaggedUnions()))
+	f, err := openOCF(b, t.l)
 	if err != nil {
 		return gen.ReadTableResult{}, err
 	}
-	defer func() { _ = rd.Close() }()
-	root, err := avroField(rd.Schema().Root(), "value", 0, t.l)
-	if err != nil {
-		return gen.ReadTableResult{}, unsupported{err}
-	}
+	defer f.close()
+	root := f.root
 	record := root.field.Type == TypeStruct && root.inner == nil
-	var cols []*anode
+	cols := []*anode{root}
 	if record {
 		cols = root.children
-	} else {
-		cols = []*anode{root}
 	}
 	if len(cols) > t.l.Fields {
 		return gen.ReadTableResult{}, fmt.Errorf("more columns than the fields limit (%d)", t.l.Fields)
 	}
 	names := make([]string, len(cols))
 	for i, c := range cols {
-		if record {
-			c.field.Name = root.field.Fields[i].Name
-		}
 		names[i] = c.field.Name
 	}
 	sel := projection(names, req.Columns, t.is)
@@ -420,18 +414,19 @@ func readAvro(ctx context.Context, b []byte, req *gen.ReadTableRequest, w window
 		t.fields = append(t.fields, cols[k].field)
 	}
 	a := alive{ctx: ctx}
+	budget := t.l.DecodedBytes
 	values := make([]any, len(sel))
 	var row int64
 	for {
 		if err := a.err(); err != nil {
 			return gen.ReadTableResult{}, err
 		}
-		var v any
-		if err := rd.Decode(&v); err != nil {
-			if errors.Is(err, io.EOF) {
-				break
-			}
+		v, ok, err := f.next(&budget)
+		if err != nil {
 			return gen.ReadTableResult{}, err
+		}
+		if !ok {
+			break
 		}
 		row++
 		if w.before(row) {
@@ -441,33 +436,22 @@ func readAvro(ctx context.Context, b []byte, req *gen.ReadTableRequest, w window
 			break
 		}
 		for i, k := range sel {
-			x := v
 			if record {
-				m, ok := v.(map[string]any)
-				if !ok {
-					return gen.ReadTableResult{}, errShape
-				}
-				x = m[names[k]]
-			}
-			if values[i], err = cols[k].value(x); err != nil {
-				return gen.ReadTableResult{}, err
+				values[i] = v.(structVal)[k]
+			} else {
+				values[i] = v
 			}
 		}
 		t.add(row, values)
 	}
 	res := t.result(gen.TableFormatAvro)
-	md := rd.Metadata()
-	keys := make([]string, 0, len(md))
-	for k := range md {
+	for _, k := range f.keys {
 		if k != "avro.schema" && k != "avro.codec" {
-			keys = append(keys, k)
+			res.Metadata = append(res.Metadata, gen.KeyValue{Key: k, Value: string(f.meta[k])})
 		}
 	}
-	sort.Strings(keys)
-	for _, k := range keys {
-		res.Metadata = append(res.Metadata, gen.KeyValue{Key: k, Value: string(md[k])})
-	}
-	res.Codec = gen.NewOptString(codecName(string(md["avro.codec"])))
+	res.Codec = gen.NewOptString(codecName(f.codec))
+	res.RowGroups = gen.NewOptInt(f.blocks)
 	return res, nil
 }
 
@@ -721,49 +705,5 @@ func arrowWritable(f *gen.Field) error {
 }
 
 func writeAvro(w io.Writer, req *gen.WriteTableRequest, rows [][]any, codec gen.WriteTableRequestCodec, n int64) error {
-	js, err := avroSchemaJSON(req.Schema)
-	if err != nil {
-		return err
-	}
-	s, err := avro.Parse(js)
-	if err != nil {
-		return fmt.Errorf("the Avro schema: %w", err)
-	}
-	root, err := avroField(s.Root(), "row", 0, Limits{Depth: 1 << 20, Fields: 1 << 30})
-	if err != nil {
-		return err
-	}
-	c, err := avroCodec(codec)
-	if err != nil {
-		return err
-	}
-	opts := []ocf.WriterOpt{ocf.WithBlockCount(int(min(n, 1<<30)))}
-	if c != nil {
-		opts = append(opts, ocf.WithCodec(c))
-	}
-	if len(req.Metadata) > 0 {
-		md := map[string][]byte{}
-		for _, kv := range req.Metadata {
-			md[kv.Key] = []byte(kv.Value)
-		}
-		opts = append(opts, ocf.WithMetadata(md))
-	}
-	ow, err := ocf.NewWriter(w, s, opts...)
-	if err != nil {
-		return err
-	}
-	for _, r := range rows {
-		rec := make(avro.ArrayRecord, len(r))
-		for c, v := range r {
-			x, err := avroGo(&req.Schema[c], v, root.children[c])
-			if err != nil {
-				return err
-			}
-			rec[c] = x
-		}
-		if err := ow.Encode(rec); err != nil {
-			return err
-		}
-	}
-	return ow.Close()
+	return writeOCF(w, req.Schema, rows, codec, n, req.Metadata)
 }

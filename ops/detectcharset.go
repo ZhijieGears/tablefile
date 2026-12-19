@@ -230,15 +230,20 @@ func scoreDecoding(s []byte, c legacy, complete bool) float64 {
 	}
 	score := 0.0
 	var prev rune
-	wordASCII, wordOther, wordInnerUpper := 0, 0, 0
+	wordASCII, wordOther, wordInnerUpper, wordForeign := 0, 0, 0, 0
+	vowels, letters := 0, 0
 	endWord := func() {
 		if wordOther >= 2 && wordOther > 2*wordASCII && c.script == scriptLatin {
 			score -= 1.5 * float64(wordOther)
 		}
+		// A word of Latin letters with letters of another alphabet in it is a wrong decoding.
+		if wordASCII > 0 && wordForeign > 0 {
+			score -= 3 * float64(wordForeign)
+		}
 		// Words of the alphabets are written lower case after their first letter; a decoding in the wrong charset
 		// scatters capitals through them.
 		score -= 2 * float64(wordInnerUpper)
-		wordASCII, wordOther, wordInnerUpper = 0, 0, 0
+		wordASCII, wordOther, wordInnerUpper, wordForeign = 0, 0, 0, 0
 	}
 	cjkRun, cjkRuns, spacedCJK := 0, 0, 0
 	for _, r := range t {
@@ -270,12 +275,26 @@ func scoreDecoding(s []byte, c legacy, complete bool) float64 {
 				wordInnerUpper++
 			}
 			wordOther++
+			if !unicode.Is(unicode.Latin, r) {
+				wordForeign++
+			}
+			if unicode.Is(unicode.Cyrillic, r) {
+				letters++
+				if strings.ContainsRune("аеёиоуыэюяіїєАЕЁИОУЫЭЮЯІЇЄ", r) {
+					vowels++
+				}
+			}
 		} else {
 			endWord()
 		}
 		prev = r
 	}
 	endWord()
+	// About two letters in five of Russian, Ukrainian and Bulgarian text are vowels; a decoding in another
+	// Cyrillic charset mixes them at random, with far fewer.
+	if c.script == scriptCyrillic && letters >= 8 && float64(vowels) < 0.25*float64(letters) {
+		score -= 1.5 * float64(letters)
+	}
 	if cjkRun > 0 {
 		cjkRuns++
 	}
@@ -375,7 +394,8 @@ func scoreRune(r rune, c legacy) float64 {
 		if !inScript(r, c.script) {
 			return -2
 		}
-		if strings.ContainsRune(c.typical, r) {
+		if strings.ContainsRune(c.typical, r) || c.script == scriptHebrew || c.script == scriptArabic || c.script == scriptThai {
+			// The alphabets of only one charset family count as much as the most used letters of the others.
 			return 1.5
 		}
 		return 1

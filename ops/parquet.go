@@ -115,7 +115,8 @@ func (s *schemaReader) element(e *format.SchemaElement, def, rep, depth int) (*p
 		if err != nil {
 			return nil, err
 		}
-		el.field.Name = "element"
+		// The element keeps the field's name, as Apache Arrow's reader names it (parquet/arrow/schema.cc of
+		// Apache Arrow 26).
 		p.children = []*pnode{el}
 		p.field.Item = &el.field
 		p.leaves = el.leaves
@@ -337,13 +338,15 @@ func leafType(e *format.SchemaElement, p *pnode) error {
 		f.Type = TypeInt64
 		p.format = func(v parquet.Value) string { return strconv.FormatInt(v.Int64(), 10) }
 	case format.Int96:
-		// Nanoseconds of the day and the Julian day, the timestamps of Impala and Spark (always UTC instants).
-		f.Type, f.Unit, f.Timezone = TypeTimestamp, gen.NewOptTimeUnit("ns"), gen.NewOptString("UTC")
+		// Nanoseconds of the day and the Julian day, the legacy timestamps of Impala and Spark; whether they are UTC
+		// instants depends on the writer, so they read as local timestamps, as Apache Arrow's reader gives them
+		// (parquet/arrow/schema.cc of Apache Arrow 26, pyarrow 26.0.1).
+		f.Type, f.Unit = TypeTimestamp, gen.NewOptTimeUnit("ns")
 		p.format = func(v parquet.Value) string {
 			i := v.Int96()
 			nanos := int64(i[1])<<32 | int64(i[0])
 			days := int64(int32(i[2])) - 2440588
-			return formatTimestamp(days*86400*1e9+nanos, "ns", true)
+			return formatTimestamp(days*86400*1e9+nanos, "ns", false)
 		}
 	case format.Float:
 		f.Type = TypeFloat32
@@ -556,7 +559,9 @@ func (c boundedCodec) Decode(dst, src []byte) ([]byte, error) {
 		}
 		return readBounded(dst, r, limit)
 	case format.Zstd:
-		r, err := zstd.NewReader(bytes.NewReader(src), zstd.WithDecoderConcurrency(1), zstd.WithDecoderMaxMemory(uint64(limit)+1)) //nolint:gosec // limit is a page size, at most 2^31-1 (format.PageHeader)
+		// The window a frame may ask for: the page, or the 8 MiB writers use for small frames (zstd's default
+		// window log 23, RFC 8878 section 3.1.1.1.2), not the 512 MiB klauspost/compress v1.21.0 allows by default.
+		r, err := zstd.NewReader(bytes.NewReader(src), zstd.WithDecoderConcurrency(1), zstd.WithDecoderMaxWindow(uint64(max(limit, 8<<20)))) //nolint:gosec // limit is a page size, at most 2^31-1 (format.PageHeader)
 		if err != nil {
 			return nil, err
 		}

@@ -1,0 +1,3226 @@
+{
+ "reference": {
+  "name": "pyarrow",
+  "version": "26.0.1",
+  "runtime": "Python 3.14.4",
+  "settings": "pyarrow.parquet.read_table, pyarrow.ipc.open_file and open_stream; to_table"
+ },
+ "files": {
+  "alltypes_plain.parquet": {
+   "source": "https://github.com/apache/parquet-testing/tree/master/data/alltypes_plain.parquet",
+   "sha256": "12a618d20a59ee0967fef45e7ec1ff6d451e724838edc1bbeac780ca15e8fcc4",
+   "schema": [
+    {
+     "name": "id",
+     "type": "int32",
+     "nullable": true
+    },
+    {
+     "name": "bool_col",
+     "type": "boolean",
+     "nullable": true
+    },
+    {
+     "name": "tinyint_col",
+     "type": "int32",
+     "nullable": true
+    },
+    {
+     "name": "smallint_col",
+     "type": "int32",
+     "nullable": true
+    },
+    {
+     "name": "int_col",
+     "type": "int32",
+     "nullable": true
+    },
+    {
+     "name": "bigint_col",
+     "type": "int64",
+     "nullable": true
+    },
+    {
+     "name": "float_col",
+     "type": "float32",
+     "nullable": true
+    },
+    {
+     "name": "double_col",
+     "type": "float64",
+     "nullable": true
+    },
+    {
+     "name": "date_string_col",
+     "type": "binary",
+     "nullable": true
+    },
+    {
+     "name": "string_col",
+     "type": "binary",
+     "nullable": true
+    },
+    {
+     "name": "timestamp_col",
+     "type": "timestamp",
+     "nullable": true,
+     "unit": "ns"
+    }
+   ],
+   "rows": [
+    [
+     "4",
+     "true",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "MDMvMDEvMDk=",
+     "MA==",
+     "2009-03-01T00:00:00.000000000"
+    ],
+    [
+     "5",
+     "false",
+     "1",
+     "1",
+     "1",
+     "10",
+     "1.1",
+     "10.1",
+     "MDMvMDEvMDk=",
+     "MQ==",
+     "2009-03-01T00:01:00.000000000"
+    ],
+    [
+     "6",
+     "true",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "MDQvMDEvMDk=",
+     "MA==",
+     "2009-04-01T00:00:00.000000000"
+    ],
+    [
+     "7",
+     "false",
+     "1",
+     "1",
+     "1",
+     "10",
+     "1.1",
+     "10.1",
+     "MDQvMDEvMDk=",
+     "MQ==",
+     "2009-04-01T00:01:00.000000000"
+    ],
+    [
+     "2",
+     "true",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "MDIvMDEvMDk=",
+     "MA==",
+     "2009-02-01T00:00:00.000000000"
+    ],
+    [
+     "3",
+     "false",
+     "1",
+     "1",
+     "1",
+     "10",
+     "1.1",
+     "10.1",
+     "MDIvMDEvMDk=",
+     "MQ==",
+     "2009-02-01T00:01:00.000000000"
+    ],
+    [
+     "0",
+     "true",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "MDEvMDEvMDk=",
+     "MA==",
+     "2009-01-01T00:00:00.000000000"
+    ],
+    [
+     "1",
+     "false",
+     "1",
+     "1",
+     "1",
+     "10",
+     "1.1",
+     "10.1",
+     "MDEvMDEvMDk=",
+     "MQ==",
+     "2009-01-01T00:01:00.000000000"
+    ]
+   ]
+  },
+  "alltypes_plain.snappy.parquet": {
+   "source": "https://github.com/apache/parquet-testing/tree/master/data/alltypes_plain.snappy.parquet",
+   "sha256": "9f8c5d74012498235eea4431035484dc61a76f8ad2b2b9cb5ac6972db43de591",
+   "schema": [
+    {
+     "name": "id",
+     "type": "int32",
+     "nullable": true
+    },
+    {
+     "name": "bool_col",
+     "type": "boolean",
+     "nullable": true
+    },
+    {
+     "name": "tinyint_col",
+     "type": "int32",
+     "nullable": true
+    },
+    {
+     "name": "smallint_col",
+     "type": "int32",
+     "nullable": true
+    },
+    {
+     "name": "int_col",
+     "type": "int32",
+     "nullable": true
+    },
+    {
+     "name": "bigint_col",
+     "type": "int64",
+     "nullable": true
+    },
+    {
+     "name": "float_col",
+     "type": "float32",
+     "nullable": true
+    },
+    {
+     "name": "double_col",
+     "type": "float64",
+     "nullable": true
+    },
+    {
+     "name": "date_string_col",
+     "type": "binary",
+     "nullable": true
+    },
+    {
+     "name": "string_col",
+     "type": "binary",
+     "nullable": true
+    },
+    {
+     "name": "timestamp_col",
+     "type": "timestamp",
+     "nullable": true,
+     "unit": "ns"
+    }
+   ],
+   "rows": [
+    [
+     "6",
+     "true",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "MDQvMDEvMDk=",
+     "MA==",
+     "2009-04-01T00:00:00.000000000"
+    ],
+    [
+     "7",
+     "false",
+     "1",
+     "1",
+     "1",
+     "10",
+     "1.1",
+     "10.1",
+     "MDQvMDEvMDk=",
+     "MQ==",
+     "2009-04-01T00:01:00.000000000"
+    ]
+   ]
+  },
+  "arrow-datetime.arrow_file": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/integration/1.0.0-littleendian/arrow-datetime.arrow_file",
+   "sha256": "8dd3ed8bed9527db23f567ee35c825f5f116b1875e6f36450d7acfd006a2c058",
+   "schema": [
+    {
+     "name": "f0",
+     "type": "date",
+     "nullable": true
+    },
+    {
+     "name": "f1",
+     "type": "date",
+     "nullable": true
+    },
+    {
+     "name": "f2",
+     "type": "time",
+     "nullable": true,
+     "unit": "s"
+    },
+    {
+     "name": "f3",
+     "type": "time",
+     "nullable": true,
+     "unit": "ms"
+    },
+    {
+     "name": "f4",
+     "type": "time",
+     "nullable": true,
+     "unit": "us"
+    },
+    {
+     "name": "f5",
+     "type": "time",
+     "nullable": true,
+     "unit": "ns"
+    },
+    {
+     "name": "f6",
+     "type": "timestamp",
+     "nullable": true,
+     "unit": "s"
+    },
+    {
+     "name": "f7",
+     "type": "timestamp",
+     "nullable": true,
+     "unit": "ms"
+    },
+    {
+     "name": "f8",
+     "type": "timestamp",
+     "nullable": true,
+     "unit": "us"
+    },
+    {
+     "name": "f9",
+     "type": "timestamp",
+     "nullable": true,
+     "unit": "ns"
+    },
+    {
+     "name": "f10",
+     "type": "timestamp",
+     "nullable": true,
+     "unit": "ms"
+    },
+    {
+     "name": "f11",
+     "type": "timestamp",
+     "nullable": true,
+     "unit": "s",
+     "timezone": "UTC"
+    },
+    {
+     "name": "f12",
+     "type": "timestamp",
+     "nullable": true,
+     "unit": "ms",
+     "timezone": "US/Eastern"
+    },
+    {
+     "name": "f13",
+     "type": "timestamp",
+     "nullable": true,
+     "unit": "us",
+     "timezone": "Europe/Paris"
+    },
+    {
+     "name": "f14",
+     "type": "timestamp",
+     "nullable": true,
+     "unit": "ns",
+     "timezone": "US/Pacific"
+    }
+   ],
+   "rows": [
+    [
+     "0001-01-01",
+     null,
+     null,
+     "00:00:00.000",
+     "00:00:00.000000",
+     "00:00:00.000000000",
+     null,
+     null,
+     null,
+     null,
+     "0001-01-01T00:00:00.000",
+     "0001-01-01T00:00:00Z",
+     "0001-01-01T00:00:00.000Z",
+     "0001-01-01T00:00:00.000000Z",
+     null
+    ],
+    [
+     "9999-12-31",
+     "9999-12-31",
+     null,
+     null,
+     null,
+     null,
+     "9999-12-31T00:00:00",
+     null,
+     "9999-12-31T00:00:00.000000",
+     "2262-04-11T23:47:16.854775807",
+     "9999-12-31T00:00:00.000",
+     null,
+     null,
+     null,
+     "2262-04-11T23:47:16.854775807Z"
+    ],
+    [
+     "1516-07-03",
+     "8739-05-11",
+     "06:20:15",
+     "16:16:02.592",
+     null,
+     null,
+     "0290-05-29T16:44:18",
+     "7479-08-10T12:18:44.796",
+     null,
+     null,
+     "0109-10-27T04:30:31.179",
+     "7604-03-19T00:16:49Z",
+     null,
+     "0330-04-02T05:47:27.554805Z",
+     "2170-12-06T07:03:27.480395476Z"
+    ],
+    [
+     "3717-03-03",
+     "6397-05-24",
+     "11:43:11",
+     null,
+     "07:35:17.666184",
+     "08:32:14.393435189",
+     "8578-02-12T00:43:11",
+     null,
+     "1687-11-21T09:16:25.667082",
+     "1869-10-27T22:47:57.504888157",
+     "8731-03-22T06:40:10.878",
+     "6488-06-02T22:30:27Z",
+     "2157-08-07T05:27:19.705Z",
+     null,
+     null
+    ],
+    [
+     "4846-10-08",
+     "6353-06-28",
+     "12:30:32",
+     null,
+     null,
+     "03:56:44.093036427",
+     null,
+     "8159-01-12T07:00:09.927",
+     "1014-06-14T17:56:27.346530",
+     null,
+     "2506-04-08T03:04:26.187",
+     null,
+     null,
+     null,
+     "1853-01-12T15:08:55.742677038Z"
+    ],
+    [
+     "6845-03-05",
+     "3957-04-11",
+     null,
+     "00:02:56.541",
+     "04:09:33.235212",
+     "03:58:51.687449854",
+     "2996-08-05T07:44:48",
+     "1194-03-20T18:54:09.331",
+     "8135-02-02T08:36:13.042785",
+     "2001-10-14T06:35:56.012937814",
+     null,
+     "8472-07-30T15:11:34Z",
+     null,
+     "6372-04-19T20:48:08.913374Z",
+     "2144-05-27T07:30:57.489677740Z"
+    ],
+    [
+     null,
+     "3094-03-08",
+     "18:03:28",
+     "03:58:15.686",
+     null,
+     "05:58:25.036076237",
+     null,
+     null,
+     "4902-04-05T13:42:20.626230",
+     "1728-02-23T17:14:24.181618991",
+     "2909-02-21T14:11:01.414",
+     null,
+     "6820-12-19T05:24:17.863Z",
+     null,
+     "1776-01-03T23:18:22.859237553Z"
+    ],
+    [
+     "0001-01-01",
+     "0001-01-01",
+     null,
+     "00:00:00.000",
+     null,
+     "00:00:00.000000000",
+     null,
+     "0001-01-01T00:00:00.000",
+     null,
+     null,
+     "0001-01-01T00:00:00.000",
+     "0001-01-01T00:00:00Z",
+     "0001-01-01T00:00:00.000Z",
+     "0001-01-01T00:00:00.000000Z",
+     null
+    ],
+    [
+     "9999-12-31",
+     null,
+     "24:00:00",
+     "24:00:00.000",
+     "24:00:00.000000",
+     null,
+     "9999-12-31T00:00:00",
+     null,
+     null,
+     "2262-04-11T23:47:16.854775807",
+     null,
+     null,
+     "9999-12-31T00:00:00.000Z",
+     null,
+     null
+    ],
+    [
+     null,
+     null,
+     "09:05:33",
+     "10:32:32.982",
+     "08:48:03.564769",
+     "09:17:42.612694540",
+     "8211-02-25T11:00:47",
+     "6062-10-28T10:19:25.583",
+     null,
+     "2177-03-17T17:38:47.457279336",
+     "9058-09-17T23:40:55.791",
+     "2414-05-20T22:04:33Z",
+     "5902-06-11T00:06:06.572Z",
+     null,
+     "1859-02-10T15:38:14.177135338Z"
+    ],
+    [
+     "7354-01-08",
+     null,
+     "13:31:51",
+     "02:00:43.936",
+     "20:33:42.183373",
+     "12:58:02.005487797",
+     null,
+     "2742-11-13T00:00:11.182",
+     "4459-03-08T14:50:42.412343",
+     "1907-07-07T08:17:54.558266160",
+     "0800-12-03T03:20:40.922",
+     null,
+     "6186-04-11T11:23:32.673Z",
+     null,
+     "2015-01-12T05:35:28.245271184Z"
+    ],
+    [
+     "7064-09-29",
+     "1115-10-04",
+     null,
+     null,
+     null,
+     null,
+     null,
+     "4177-10-17T22:13:22.158",
+     "7162-09-23T19:41:36.993486",
+     "1953-07-12T11:34:59.935229583",
+     "0809-05-09T16:06:03.248",
+     null,
+     null,
+     null,
+     "1720-10-03T19:21:48.390663009Z"
+    ],
+    [
+     "0695-09-11",
+     "4050-07-16",
+     "01:25:12",
+     "23:15:40.007",
+     "01:51:24.801406",
+     "14:58:49.067982946",
+     null,
+     null,
+     null,
+     "1970-11-30T10:03:43.427518435",
+     null,
+     "1602-12-17T16:00:58Z",
+     "7335-12-26T06:23:09.791Z",
+     null,
+     "1840-04-21T12:27:59.078436928Z"
+    ],
+    [
+     "5108-02-22",
+     "1509-12-09",
+     "05:12:06",
+     "10:21:20.015",
+     null,
+     "15:19:24.991440682",
+     null,
+     null,
+     "0767-11-01T03:23:36.321420",
+     null,
+     "7659-12-07T02:26:52.045",
+     "4979-12-06T06:30:51Z",
+     null,
+     "3858-11-16T17:58:46.638086Z",
+     "2027-08-24T20:01:45.458453289Z"
+    ],
+    [
+     "2357-10-25",
+     "0792-10-22",
+     "05:28:07",
+     "03:15:13.760",
+     "22:38:06.174065",
+     null,
+     "0408-09-25T02:30:32",
+     "6592-02-14T20:30:39.456",
+     null,
+     null,
+     null,
+     "0417-04-03T16:58:01Z",
+     null,
+     "3293-02-28T04:03:45.554240Z",
+     "1845-08-04T07:57:11.194387253Z"
+    ],
+    [
+     null,
+     null,
+     null,
+     "09:39:58.399",
+     "10:11:45.840695",
+     "04:54:22.444612622",
+     "5019-07-02T09:20:42",
+     "9462-02-15T23:54:14.382",
+     null,
+     "1717-09-18T17:35:47.140799469",
+     "7685-01-06T18:44:23.949",
+     "9390-05-20T21:51:59Z",
+     "8807-05-30T14:41:26.591Z",
+     "5097-06-05T11:15:11.490733Z",
+     "1837-03-31T15:29:11.383084048Z"
+    ],
+    [
+     null,
+     "3057-08-14",
+     "02:27:58",
+     null,
+     null,
+     null,
+     "8817-09-05T06:47:18",
+     "8895-09-18T10:58:32.130",
+     "9392-06-19T11:24:52.177420",
+     "1994-11-09T20:01:40.238852507",
+     null,
+     null,
+     "4278-12-11T03:41:30.548Z",
+     null,
+     "2009-09-10T01:52:54.902253864Z"
+    ]
+   ]
+  },
+  "arrow-int.stream": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/integration/1.0.0-littleendian/arrow-int.stream",
+   "sha256": "ea7546616d90c9de86d9c8045d53a6ec647070121f695971d0da830a2ebac19e",
+   "schema": [
+    {
+     "name": "bool_nullable",
+     "type": "boolean",
+     "nullable": true
+    },
+    {
+     "name": "bool_nonnullable",
+     "type": "boolean",
+     "nullable": false
+    },
+    {
+     "name": "int8_nullable",
+     "type": "int8",
+     "nullable": true
+    },
+    {
+     "name": "int8_nonnullable",
+     "type": "int8",
+     "nullable": false
+    },
+    {
+     "name": "int16_nullable",
+     "type": "int16",
+     "nullable": true
+    },
+    {
+     "name": "int16_nonnullable",
+     "type": "int16",
+     "nullable": false
+    },
+    {
+     "name": "int32_nullable",
+     "type": "int32",
+     "nullable": true
+    },
+    {
+     "name": "int32_nonnullable",
+     "type": "int32",
+     "nullable": false
+    },
+    {
+     "name": "int64_nullable",
+     "type": "int64",
+     "nullable": true
+    },
+    {
+     "name": "int64_nonnullable",
+     "type": "int64",
+     "nullable": false
+    },
+    {
+     "name": "uint8_nullable",
+     "type": "uint8",
+     "nullable": true
+    },
+    {
+     "name": "uint8_nonnullable",
+     "type": "uint8",
+     "nullable": false
+    },
+    {
+     "name": "uint16_nullable",
+     "type": "uint16",
+     "nullable": true
+    },
+    {
+     "name": "uint16_nonnullable",
+     "type": "uint16",
+     "nullable": false
+    },
+    {
+     "name": "uint32_nullable",
+     "type": "uint32",
+     "nullable": true
+    },
+    {
+     "name": "uint32_nonnullable",
+     "type": "uint32",
+     "nullable": false
+    },
+    {
+     "name": "uint64_nullable",
+     "type": "uint64",
+     "nullable": true
+    },
+    {
+     "name": "uint64_nonnullable",
+     "type": "uint64",
+     "nullable": false
+    },
+    {
+     "name": "float32_nullable",
+     "type": "float32",
+     "nullable": true
+    },
+    {
+     "name": "float32_nonnullable",
+     "type": "float32",
+     "nullable": false
+    },
+    {
+     "name": "float64_nullable",
+     "type": "float64",
+     "nullable": true
+    },
+    {
+     "name": "float64_nonnullable",
+     "type": "float64",
+     "nullable": false
+    },
+    {
+     "name": "binary_nullable",
+     "type": "binary",
+     "nullable": true
+    },
+    {
+     "name": "binary_nonnullable",
+     "type": "binary",
+     "nullable": false
+    },
+    {
+     "name": "utf8_nullable",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "utf8_nonnullable",
+     "type": "string",
+     "nullable": false
+    },
+    {
+     "name": "fixedsizebinary_19_nullable",
+     "type": "fixed_binary",
+     "nullable": true,
+     "width": 19
+    },
+    {
+     "name": "fixedsizebinary_19_nonnullable",
+     "type": "fixed_binary",
+     "nullable": false,
+     "width": 19
+    },
+    {
+     "name": "fixedsizebinary_120_nullable",
+     "type": "fixed_binary",
+     "nullable": true,
+     "width": 120
+    },
+    {
+     "name": "fixedsizebinary_120_nonnullable",
+     "type": "fixed_binary",
+     "nullable": false,
+     "width": 120
+    }
+   ],
+   "rows": [
+    [
+     null,
+     "false",
+     "-128",
+     "-128",
+     "-32768",
+     "-32768",
+     "-2147483648",
+     "-2147483648",
+     null,
+     "-2147483648",
+     "0",
+     "0",
+     "0",
+     "0",
+     null,
+     "0",
+     null,
+     "0",
+     "641.818",
+     "-977.936",
+     "-955.504",
+     "471.617",
+     null,
+     "EMhv",
+     null,
+     "co矢2p矢m",
+     null,
+     "VL8PfPr1Tx9YIHijiG4+zwymbA==",
+     "Mpn1/4T1W5sZqBJoKTN+TBABBJxh+SJEHNlHF7ZSY7nVd6vmZbYGRjHz2laMAG0i6j93N7n+D7wyFajbEvb0FrLkVl1xU1jhlshyVjz/DnYwzZ8jBxTZ9IoLmzxfsTxAyTH5Cy1fJS57ZaLsH9nm/XU1GG34jDYC",
+     "lf+MGi02sLWbEWsS/szLbIPBlBwmN2VX3yGrM0OYzrjX/XMwWSncmgCg/LbkatjgicdIXQmul7XhS31k5hb2NLjU+spuquJxPbNi/OsnaAGjlf1Zqk0aFtuSSpSqZAG7ZiSqIsmp34vUIp7jMK5HKNwo2Qj1T9C9"
+    ],
+    [
+     null,
+     "true",
+     "127",
+     "127",
+     "32767",
+     "32767",
+     null,
+     "2147483647",
+     "2147483647",
+     "2147483647",
+     "255",
+     "255",
+     null,
+     "65535",
+     null,
+     "2147483647",
+     "2147483647",
+     "2147483647",
+     null,
+     "-699.338",
+     "-1746.99",
+     "-1174.894",
+     "aA==",
+     "",
+     "r€j5mµc",
+     "wÂ€acrd",
+     "oZ1j8X6a746qYR/u6wdSIbBCsw==",
+     "gfhXXMOFaWO/3rckUHD9rQpoQw==",
+     "myFieIZVQomGBtmBg775BXeyYJfiwyKXxwuh9/mUWE219jmkxELx++V7H93Ti/+qXomqb24lEKSUPKon/Thre5h1TSrZcoLD5Y10rUaPGjv+YmcdivcELJkqdyZo3IGmoMlQf4y9JrE6LxQCKea2tF0SVfSsueE/",
+     "wsYFYq5cU8T47c+zDScrzNyCEveVzsffvj+acxniLD0iztOOT4y0gZtUIWRL7N30dwZfvCw46w5I5ubwAc6QnRnVOjWoEFfvV/yLtBZOW3BEy/+xAXEBo+zuikiqRhrAJ+ddcxV4QglEGp74Lv1+2wmoGDtkDSa4"
+    ],
+    [
+     "true",
+     "true",
+     "27",
+     "-123",
+     "-7364",
+     "9635",
+     "-1777158217",
+     "-523457287",
+     null,
+     "1188575893",
+     null,
+     "80",
+     null,
+     "52470",
+     "1686037458",
+     "550752900",
+     null,
+     "1445584989",
+     "1394.072",
+     "-258.872",
+     "599.727",
+     "2613.999",
+     null,
+     "PnfC",
+     "r矢iô°de",
+     "kjd1dlô",
+     "VBostvTQe7dsaY6eoZy/tsn1bQ==",
+     "rvirsRDHCKHnLYlLl7kI67LA7A==",
+     "4Kl5G4Mnd2irFe/htXeDhodaw7LCXXf1NczeqaMWIoT+F1ibpHDoH7Qx4wOQC1sf7ZxVybW3zzmhDwIfFwv5In5UMBRl/cavSWD1C1wCtvoUe/9hUBSn5tV9L8OQzvXsoxaEEhYZk91EP4gIomxeKIRxd5/P/Hwy",
+     "AMM31Nd7gD2zo2FOv+CdmmZjW0yrw2Vu1tORiEu7kesJGFe5/vg1Ld92KC4qiTlDZW8bG2ut4a8rfStacK08DJpCSZacmUBoHTrPjfM9z+SwREOLtkSqFpuwfgQiH4dDuXcYaO9CPlQ9fj0EqbNvJ1xvQBl16+cF"
+    ],
+    [
+     null,
+     "true",
+     "-90",
+     "123",
+     "-5514",
+     "-13307",
+     "-984917788",
+     "-60798598",
+     null,
+     "-368972915",
+     "126",
+     "80",
+     "27508",
+     "28297",
+     "1779556671",
+     "2026354294",
+     null,
+     "802620966",
+     null,
+     "-1495.792",
+     "150.078",
+     "-689.307",
+     "",
+     "",
+     "n6r23mµ",
+     "pib矢d5w",
+     null,
+     "sfRY4i3H68ykG1wuqxFD/zn26A==",
+     null,
+     "PrTdJuQAdry6aj0UBD57uzlskF7BIGzdrJIeqmciyisU/3OUlRSyUnWYDEsLmcQ5fAQZUu4B6qm9wHLkf6H+OY2yJ4HzW+4VfVTR9b8IQyW30Uwi23UrDXISkkHzqicyYSJ/efeBJAQP/yRcdubhaKGqpLjQwg1d"
+    ],
+    [
+     null,
+     "true",
+     "-40",
+     "104",
+     "6949",
+     "-21197",
+     "-1533539476",
+     "525675187",
+     "1242872153",
+     "1019391185",
+     "210",
+     "67",
+     null,
+     "5955",
+     "1201422687",
+     "111638112",
+     "1491513814",
+     "173509935",
+     null,
+     "106.906",
+     "-334.634",
+     "-751.653",
+     "",
+     "ZDus",
+     null,
+     "6nnpwôg",
+     "xttyTZJpI9jpPqivSMgX93rimA==",
+     "fcZsWIr6chkOso0qVTh+NR6deQ==",
+     "qNFXFq8A6NaqJr87HKUWimFxNyD/Jtx4vMaWIehbv/9vmfZYoYVEFBZiV7/ig2NsBQUv9sf778vTmc0SqZbP0TI1WfTTYJujT8I3cQM/XynBC7wdZdpTGiblwCcQuq4VryWNGkzCyhXkR1SPFMrORnZMPamLSalC",
+     "4QoTlAIxZWh0pBhIVHnRIyt3NcT8Kedz3PSVpJRpkP0nI4/5lh0FDB2Q/Y0nogkf8Gf/CTwhP7Zi3s8BUILvidnB0uza2qMUsi1sWwqyrIwZpaM53TAAnmRTzJWlcBdby72246wT8VYUTikHDhpnZ99umN+dyf3A"
+    ],
+    [
+     null,
+     "false",
+     "96",
+     "-14",
+     null,
+     "13848",
+     "1237422041",
+     "-151771844",
+     "-1819670354",
+     "446278165",
+     "239",
+     "224",
+     "61421",
+     "50436",
+     "1280221622",
+     "950902201",
+     "1849836861",
+     "1271688334",
+     "-871.188",
+     "289.778",
+     "-368.507",
+     "636.281",
+     "TzRbn68o",
+     "CtI=",
+     "brr3w2b",
+     "ndj£h£4",
+     null,
+     "e62OH9/P6sJN/NkH7PADyiH3Cg==",
+     null,
+     "/M6Ujaq09xcuQl6U0A0JDQ9DF3wZJh50NG1zz7s/ZGeEOGma/Ri7gZvO+hCbAUpHoMFJovJcJiB/RdSoMHXCIJGFwr4IWP2dbrzXvhMehJ8sSQBh2Xic0z4LapzyuVT+JCbtyN4x+M0ro9vJptfyjMhCYlpNeCAu"
+    ],
+    [
+     "false",
+     "true",
+     "107",
+     "-7",
+     null,
+     "-6547",
+     null,
+     "1027238927",
+     "-1437958612",
+     "1540614285",
+     "151",
+     "224",
+     "57273",
+     "56009",
+     "951125977",
+     "996928788",
+     null,
+     "556638175",
+     "420.852",
+     "1989.196",
+     "479.071",
+     "-1157.644",
+     "Khk=",
+     "DA==",
+     null,
+     "ôôf4aµg",
+     null,
+     "Hu3QQG1nEJZIt8IrYKD6XE29/w==",
+     null,
+     "ZRTr7cnE5riukjV5yN6xCMz+B3lEVg7vAKdqRkdWUVIw5wvZ7m8io3Pa/4hqKeCB+fiK128LTcx90DdLQxSyteRCueZMKz2+n3bH9KqectYQceIMJhPNu9oeqKO27Eg4khe2owizuSegsOH0We1Uy3ezOAjZ2eQp"
+    ],
+    [
+     "false",
+     "true",
+     "-123",
+     "62",
+     "-7043",
+     "10985",
+     "-200472039",
+     "-2019668363",
+     "-1492203830",
+     "737655138",
+     null,
+     "16",
+     "46699",
+     "26902",
+     "592610354",
+     "812662322",
+     null,
+     "1282112437",
+     "-1211.411",
+     "1934.547",
+     "-777.866",
+     "614.68",
+     "Ew==",
+     "oFh0j/BEpQjSgw==",
+     "lje1oo5",
+     "kwÂh£fr",
+     "Bo5vZLXcP1Wrma7WWQUTdlb3mA==",
+     "wg2egGdXR8wtFnxjoBL7ie6dMg==",
+     null,
+     "+DL0zIpCsYpXCRtkNSQvUOttSzTCcv8vxKr6eWhOmkIV1lazAFvLlfhfeWkF9GYDgrcH5iRTVj/9gAvd8Wzz6UUUqTkcDwTX/cA1YYc4pp5yCeRRQFCZK1NdRXrg9C160dKvbWRvN+80AlspOqbrbTuyE2ecWYq8"
+    ],
+    [
+     "true",
+     "false",
+     null,
+     "84",
+     null,
+     "4174",
+     "813214816",
+     "1775466082",
+     null,
+     "2029421138",
+     "44",
+     "230",
+     "21287",
+     "53820",
+     null,
+     "1130408257",
+     "1151433082",
+     "93403756",
+     null,
+     "-719.393",
+     null,
+     "1021.391",
+     "Jg==",
+     "gw==",
+     null,
+     "°g5dk€e",
+     "o65+ZEFEeKkXC3+Yqpsm6CeO+A==",
+     "X1m59VFNrMX1BYkmQweQOqtKbA==",
+     null,
+     "I94Wb21M6DZzecA7TxujLUaOkndBNo4e578gx8IOuW5JgiG+AjRlO2LMSz2TKlzyR7VqkugLM/inaPj68KHhdkBm8ZaXH0pFG6Lc0wnxablxJ5ddytQfh9I+mQ19pmjlQXUgmS0cPmtoj3TY6lt4Ey9ky1nHA+oc"
+    ],
+    [
+     "false",
+     "true",
+     "-52",
+     "71",
+     null,
+     "27731",
+     "-1789988639",
+     "834415339",
+     "-1805999512",
+     "1455417103",
+     null,
+     "145",
+     null,
+     "23823",
+     "1121528870",
+     "1866574357",
+     "2089610667",
+     "1266063125",
+     "-581.647",
+     "333.436",
+     null,
+     "668.272",
+     null,
+     "XA==",
+     "ôeÂ矢r6a",
+     "r€cbmdn",
+     "+GY/pRXNYP2z+qIV/IaQR0vY+w==",
+     "ijkv9Ze9rqxziw8t7kQ3abu7Ww==",
+     null,
+     "yej552luH+x2A9UD9LrVn331T4f7ElqpRCN7sLGVPnUEDXm4cmQGfcSw2M29/7BjD7aJbtthiWGT9zGNtjnsKruB4OAPKu31iynlnnH54/YLIZNMczdTlt5ynG9qrh3g0Dw+EWfiDRmDsTa+gqcVIuln4cP01SxD"
+    ],
+    [
+     "true",
+     "false",
+     null,
+     "-7",
+     null,
+     "-15811",
+     "1531696220",
+     "137883921",
+     null,
+     "-386721267",
+     null,
+     "132",
+     null,
+     "9463",
+     null,
+     "908297852",
+     null,
+     "1038384760",
+     null,
+     "-423.054",
+     "-1941.829",
+     "-809.535",
+     null,
+     "zYg=",
+     null,
+     "p11côb6",
+     "OrWARt51SexdSqb98Aq8B7ocNw==",
+     "4EbCf5Umt7yG7yXPq1KnMLMRiw==",
+     "NdJsVDA66ZcyS6H064DGwiQsSsGYOqhZSbawBF3p57TanfESWAIqswxmDcQnObyN4J/XuFwMVYoYFQefnYNVIgB7EKIc0gdK1bbHVmo9sDwPzZbFu8oYpPR92Z5siPbsITX7FzQLMasCoTsApQJ+HEbK6h/Vr9ok",
+     "LRWbbSN6FuNGePaQL8LE8/ZnRBoAvrfkewOJDKPjY1epqkGvKtoXjK4GNYwXIyD5feDBwyS894wAgA2prRFIR78AMKiFcPfJSi51Q2ua38yY1Fl5G1Gb2MptVeySrZYgFgxeSl0yAIBxECBLsIrbG8GVB9M9qrVb"
+    ],
+    [
+     null,
+     "false",
+     null,
+     "-59",
+     "409",
+     "-7171",
+     "-1845217730",
+     "931780748",
+     null,
+     "1200555928",
+     null,
+     "142",
+     null,
+     "55528",
+     "974086014",
+     "1389284936",
+     "1719682491",
+     "846630800",
+     null,
+     "351.272",
+     "493.925",
+     "-908.125",
+     null,
+     "U+M0Hg==",
+     "k€3bµ矢f",
+     "3jbd43d",
+     "tsNzbmAuBgaGgtywxZPknuI6Vw==",
+     "LMXidhePGGOGvEbScWUHN+7sHQ==",
+     "94dbw9lfW6lM2LpTL/ctQXXJ4X9TgK5QcCJDlowbHM/k1fB23N0mBtYjlGMYvQq3XhUePO8135FyuY9a/C2P89pp5tTMDzoVTB06r/tumcs4gWEWiUUQ428eIiiw8zv0fTeNmyM+ou8ENt6KKdF+JiJUF9n/Ar9c",
+     "ycc1LPYsFXRl4z/XIhiwx8BZaVKlAtNzrTJjoav9D+0f5FVcRnXzN+U1bt/jnl9P4/csd2KrASGV7YRqO8o3QduZDWq1jVN1VJVfE88dvW+7njlrzuJSjYBLDEwJe0m/PeiWeb9pHfoeB9bjcd903E5TAoUhnL8j"
+    ],
+    [
+     "false",
+     "true",
+     null,
+     "-83",
+     null,
+     "-12374",
+     null,
+     "76542094",
+     "-582009778",
+     "416671823",
+     "145",
+     "161",
+     "43096",
+     "27231",
+     "842164850",
+     "762076297",
+     "1686055163",
+     "1704956016",
+     null,
+     "-956.704",
+     null,
+     "1512.289",
+     null,
+     "m04L8LcSfpEiiYv8Tb8=",
+     "d£dcrlr",
+     "5wr6fl6",
+     "/wnDsN/n/0cwHW1Z9MpECHSUcQ==",
+     "gAkDS0ZtkIM9hd1UP86ufYepKg==",
+     "gjZmKQhVuJPW7ioLabW6M9ncE0jpwFFTO4fuU/NqkGM/5nUVruMQE1dGAKaSWtztjqxNI9aJTKYWLBT5Q/o2ujyL8sITOeFUTkxAkllswtNqMRjHlMqZfGUXb7jO6n7aw2y54YKWNVgMb7xJvmqIA/fdKSxnYO0B",
+     "6d5HJfiLRSpnmyx/I1jTywjxHzwOixSpT57xh04Izq1Yvyy4E4BVf4XKMT7MvofHmTpZh2K2lOtvXJfI8imQHJpA222SFcdNPMkoJ3WSNEX/6e/KrTS18m2d8SpIGKN5P/G4r7qccrXaGTYbGQMMc7QQJejK3ija"
+    ],
+    [
+     "true",
+     "true",
+     "-66",
+     "18",
+     null,
+     "7918",
+     "-731221386",
+     "987032557",
+     "-1453958762",
+     "-426485775",
+     "8",
+     "182",
+     null,
+     "53833",
+     null,
+     "1401330264",
+     "374398316",
+     "1172350954",
+     null,
+     "1465.151",
+     null,
+     "95.117",
+     "A+Dt",
+     "",
+     "la16rrw",
+     "ôd矢oô°r",
+     "gqqJ4GlFm81usXOKaIN9Roz3dg==",
+     "RHKKdW9FQ+y43osOGCU8FOxYFw==",
+     "liVxtUuks1SeYXaUxob7PYUOU2sQkYVbVK0Dc3J8saA4CAeHBhdJ35UaaBP5yhcI+Dg1Se5U1qaZoPdFTHEV4lb98qxWPcs/PK2Js920weCu0e/fFuUzdJXR4OnbAY3uUq/KkhkmJfwTmS2KCt0quhfwjLg/1Oip",
+     "fAjft/zlivCd+THkhN0ls3iU7wQKk66D7YsE/6NWUzspTAZQxirMOn4qvFNS4JfS8MprUwGGXE6nBXXIGhnOgNLq09O0d+3kTLnrfKSIH4gKKs3hBCh7aOYvg8RqZLq2L1tAz3xhDz7O1DIokOadNXssQj59KHRL"
+    ],
+    [
+     null,
+     "true",
+     "-87",
+     "-12",
+     null,
+     "-20712",
+     null,
+     "-1706875648",
+     "-1477303031",
+     "1024100580",
+     "45",
+     "112",
+     null,
+     "16828",
+     null,
+     "1377153743",
+     null,
+     "84102477",
+     null,
+     "1308.192",
+     "1419.211",
+     "1184.669",
+     "5sq6xMs=",
+     "0tw=",
+     "f4f34rn",
+     "£i35e°p",
+     "QfNnEqJqrR4gSbPbxFStCc9wVQ==",
+     "acM5FGf776U5i5WZNPFplopu4A==",
+     "6TACbYBwyHcEozOnBBs+PnI02mN1K2CYUirMTLHf8lNinCnUFtXaYUnZATdQMPFLBq3rzPw+7jDJ0Cpfy/y4p5iIbCMgGFZjf4DJKX2/pqkCZXwRDIoFu00jSEc6JCjabFnk2UkRyzdfcfsvQPYby/J15zSL+R0w",
+     "wS8Y50hYLD+QB9k13nZpSnHefkuiH74zjAl6lvf7zROiv80fPLEeal0g3p/8U+PFr5youzcwTzmD7kU2WS8GjsDFI+69dnu+sX2KkDySr09aUOQ4hZKuszTHxYPTL+ei1nRZEcGiQVvZ5GTAKmQPeweqnSMUZJ5H"
+    ],
+    [
+     "false",
+     "false",
+     null,
+     "72",
+     "26957",
+     "-4002",
+     "-1322398478",
+     "-367859557",
+     "1816559004",
+     "1264993422",
+     "45",
+     "213",
+     null,
+     "25469",
+     "836296967",
+     "814005730",
+     "1907648012",
+     "1771796204",
+     null,
+     "922.467",
+     null,
+     "637.033",
+     null,
+     "irTk",
+     "m£w°°hw",
+     "ôp6wraj",
+     null,
+     "oMs6VYoqjl1+rBKaYWgO2fk4Xw==",
+     "u+n/1gq8zdn5gXbd+I1/tbeMtBwNDSjpGR+HDfQBtu/KPC4nftKAYJZEXpu6FbOEx+Wog4xJGtYaQ92wRTwDLx7QVkB0fGktmX0t+ID/wcQzakJSX/nA08QWbpeilJGKB7I/ndA66IIX93oYkMBVd7AZZVsGGU0S",
+     "9F6Cm4LcRWx2MUfy+UI9pguYyi31zaSw3e79dEZWsnYncRxOQHfMCHj2SucnMVVY2Nn8GC76c2A82WiuFlxMRXetWERu1zqqxjzRvCak1AGGkcxUifJH8j838rUdsH3Ssq+Tu+EMnB3o++QlBf5KaWzX2Ri+nA3S"
+    ],
+    [
+     null,
+     "false",
+     "50",
+     "75",
+     null,
+     "27404",
+     "906736096",
+     "-1624915929",
+     null,
+     "-1001974859",
+     "14",
+     "235",
+     "26195",
+     "32603",
+     null,
+     "1249859890",
+     "1279061521",
+     "1993731194",
+     null,
+     "359.512",
+     "-625.427",
+     "-539.275",
+     "fhgX",
+     "CLoig3A=",
+     "hÂrcro2",
+     "Âwewfgp",
+     null,
+     "u+Wb/4TTcsWgK2JKi29nJg0OGg==",
+     "TRA/dAsdVyG2K+pLApfnOYWt8jycrzWDYPXlg8StWGwuMiX3CCGr9H/35mZ57ag38GLN4dYxZLQXo/d0+Euj/Rl/EViUsjDjJIcPRCbOxoTXGe6ibSg0VrosrXrNn/y8Ybn1Lm3QMOfnZ2U6JJWiy7NhcQvx7vI5",
+     "ruchbwogrSl7lBkMmsMR3DysCngTZUdSboF+/QH81pI3cFIuRvvtuU7f1a+TifA4bzZlUn1RXlDdEed3bK47dKWa5EUkVhSQ+JBEEKBgSZVAZJkwgwVOnCNvJt//eSZcht0JhZnSLRlaGfJ/4yXlYDRkdnNswAoV"
+    ],
+    [
+     null,
+     "true",
+     "-128",
+     "-128",
+     "-32768",
+     "-32768",
+     "-2147483648",
+     "-2147483648",
+     null,
+     "-2147483648",
+     null,
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     "0",
+     null,
+     "160.793",
+     null,
+     "1692.882",
+     "LA==",
+     "awpB",
+     null,
+     "dp4lc°h",
+     "ihB2NbN/k+P0elDWkmhRAVoKWA==",
+     "+sT5y7XMGv313ZW3JDDCIMlNcg==",
+     "Gw74qQ7l8oBfb34IqGkEQwOtkF1SDBCAyjOtdHFiBWkVHKIfBSbqK2ies3/xZY/+EHl+VCSkPzTK/znX5WwA5WyGT57ZwOSxT/Vp0k+l9HzSuAwVVp2VOIKZvaCs1lrjr6lhsVorSfWalUnd1EP6cNKG9n2nxyMJ",
+     "39i8DqivSbdDCbu/wv7l2BCpO9nWxLhGLfmwFqjxRD3dOETYri51vc7az0zJE8bj4lXrQJty+51/i03ovZdemJ9mrJ3R2TlrikWs95R2fSUIaaEAFIF4v9HFsWbjDUUAcVrFM3CvfB2w0ATPEeiOF+FjAesc7yD5"
+    ],
+    [
+     null,
+     "true",
+     null,
+     "127",
+     "32767",
+     "32767",
+     null,
+     "2147483647",
+     "2147483647",
+     "2147483647",
+     "255",
+     "255",
+     null,
+     "65535",
+     "2147483647",
+     "2147483647",
+     null,
+     "2147483647",
+     null,
+     "-571.681",
+     null,
+     "-299.339",
+     "",
+     "tIP7Swzb+/c=",
+     null,
+     "1£dr24o",
+     null,
+     "9PVu8prFswoTz+njSMMwKZl88A==",
+     "Oyz1JKgw7EG7WWKqJh9EUWBln8G3clureacb4AToD0Nn5Yke54l4rZHxw0I2EYNTPORk5qAhszKF3q0k+i5vbdli0EzNwM8KENOXP5QSWg67LBQseN9IVnE3qZLtPzW8U/ac5YuAIQh2S5A9JTAFGylvzh6tVr6X",
+     "0NLxT66FYPfrsIO7unJpkTMTJU1ogNjl2HSuXXLg0/A2hV+vFGnJgqQ9UFx7e139Z5oBy9vFU6MXs4tEQl0lbWOpmIXuexywdeCJw/TU3WK+8bqCQ292uPHCScuCa9527CVCIatUD8+cL1hpfnSWUvu6GpdNLUqG"
+    ],
+    [
+     null,
+     "true",
+     null,
+     "-125",
+     "13259",
+     "8095",
+     null,
+     "-1455131529",
+     null,
+     "1518643109",
+     null,
+     "239",
+     null,
+     "33733",
+     null,
+     "4577102",
+     null,
+     "117358300",
+     "1177.125",
+     "351.66",
+     null,
+     "1571.727",
+     "",
+     "wF6dB/Zq",
+     "rmô455o",
+     "eprµ125",
+     "jm9D/VzHr8rP8khgh79/+0MS3g==",
+     "iLgh/n742sV5DLfWqJsvOqq6GQ==",
+     null,
+     "qyUbT4M8M8yo92vLOj5EJtQHwPjZgtxtD2tyrVROs5hb1CaiGfaE9oC4L1k6JkXWRmNlr4JwCBv1OVVRrJ5scs2HZY4eAXfnBTkW3C3r4iponut9zcC0r+d4/5qTjVNz1k8InCjbe87r5JlVMBtEGwD9TTddTRVJ"
+    ],
+    [
+     null,
+     "true",
+     "-105",
+     "-6",
+     "31454",
+     "-12811",
+     "-1012832327",
+     "1200919211",
+     "2016995852",
+     "-129076614",
+     "41",
+     "129",
+     "17418",
+     "64038",
+     "787784017",
+     "751399469",
+     "1499029793",
+     "1267027983",
+     "-313.704",
+     "1114.98",
+     null,
+     "461.444",
+     null,
+     "ZCzOeBz9oqw=",
+     "didpm£5",
+     "ôawmpmb",
+     null,
+     "eceudA+hTUqBjr/CTgxM2hIuiQ==",
+     null,
+     "2bnXwcyNISzADirQwG+tXT+8Q+U8yacyNkgDps7D/JsVsSZbP0v8WtWrHXJBRoYMwnJPa5hivr3tRt2rq3H4FtIwD60LL5F167WvgyR+omQJUe5u8JMeffQJedidi9Wh5N5qg0LB3OFPPaIqTMidmJvR8mwnX7Vy"
+    ],
+    [
+     "false",
+     "false",
+     null,
+     "-3",
+     null,
+     "14274",
+     "-1903593789",
+     "-1609028096",
+     "349885068",
+     "1438874462",
+     null,
+     "68",
+     "3200",
+     "35369",
+     "335604407",
+     "1211597620",
+     "1015466509",
+     "1729458099",
+     "1579.032",
+     "1183.268",
+     null,
+     "-673.83",
+     "",
+     "+w73Sz1+",
+     "°6riÂ°i",
+     "d2iµbhe",
+     null,
+     "AN5jWQB2d/bKXCo/wd0bw7etFg==",
+     "QnmkN6A2t3C7w0a2OyMD0TsB/3K6noo/HVytmJEUrPnW8BxUfIZqEFV8hyl5TQsVFZvXc7w4QDHfE7Fchm4/7AlyhOYdRLvezLB5bc2L3/kMX2ABBjojTnkGcLzCs1hQ28XwAcDKKs/tECDXExWYOa8HN9d3as3k",
+     "ykyhoWG+lmxIAgDcNomE52NMax8RwV05tvNwha2HvqlaBgdomebtZERoDWtd5aR5aIf6YHBKb0072Huu6iJNQBbj8exxqBJkaz+EiXNXKQMpmtvQjJuQkeUdIsmDgvF546IppEPh6HMpVPy+dkXRaqJDCcd7zjRS"
+    ],
+    [
+     "false",
+     "false",
+     "30",
+     "-96",
+     "22854",
+     "-8371",
+     null,
+     "-2127843321",
+     null,
+     "2054244143",
+     "43",
+     "53",
+     "31805",
+     "57521",
+     "2034939018",
+     "127554334",
+     "1724825843",
+     "468542927",
+     "375.388",
+     "1060.941",
+     "-506.678",
+     "-1141.036",
+     "QQ==",
+     "Cw==",
+     null,
+     "325gl4Â",
+     null,
+     "ige9rMQq8NEO/0c1i38UtfgHpw==",
+     "i7xWAzCKFVZx+9YVbW0o5EDyKpfXk9n6gotoioJLgy/z3rSHpPkzORKOKuzPxrnErdszggGG2WXZqMcEJpUVy4pxZo0rROWehlY6XYirSbFp4lULziXgklRLCarQYQwKcr1reX7mJy3OAMKsoO2M1RJ3H/BiIx55",
+     "nJQDP/vLNHhr9tGenhdlDfXI5IWJFirb3YONfz7TSx5DiNZ65+PueV3n3IFYAVhc3F0eLBM2jM62ymRaoToJ/+HZLawiS0eiAOydDKlPtzdrsdq70fYushhxkAsnVuXB1tsXI0DSMkfiz8B3CueFInEQtaGPyAKj"
+    ],
+    [
+     null,
+     "false",
+     null,
+     "-71",
+     "2567",
+     "368",
+     "-787929193",
+     "1328376323",
+     "-1653336530",
+     "-972171279",
+     null,
+     "77",
+     null,
+     "20025",
+     "948614697",
+     "697357103",
+     "1428743741",
+     "1516612054",
+     "-1568.139",
+     "510.713",
+     "729.653",
+     "-1228.918",
+     null,
+     "D11KpFDj6EMI",
+     null,
+     "d4k1hgm",
+     "0mXss7sMBROI1s9HWxNodGSWqA==",
+     "T1CxMFnj0H7wdAciYr5csJe2FQ==",
+     null,
+     "GzfOsEMP059Era+FkpyUfg8fQhzcyeKWg1k4QYJPl+moNNJBVWx+LUnkcQcjiv57pxNUr6Kv0VIYNvFcBQlQB2snqadmpwc5cX3lYcTV6Q0j9s4vAKJ1VLEWpmK3ikjKCF+ytK4RuL+L3jVghgMVkKT+h4QJZeNd"
+    ],
+    [
+     null,
+     "false",
+     null,
+     "47",
+     null,
+     "-3541",
+     "1470407865",
+     "-1783753297",
+     null,
+     "56065387",
+     "228",
+     "185",
+     "25466",
+     "21965",
+     "462261558",
+     "1957269901",
+     "838366161",
+     "1131228528",
+     "-900.887",
+     "-938.784",
+     "434.273",
+     "-1159.282",
+     "RQ==",
+     "",
+     null,
+     "矢ôô3235",
+     null,
+     "ApFkv+3sGa3OvmfAm2P6Io7ZnA==",
+     null,
+     "NnrAnL5flXBYGNQnyd+9EVDj1uTY0dDbbAAFTmmz3v2m1IBq2ggnxHWC5IBTt8W6deus7+v8Hf/n9uzxG+ZrVJTaYOLfO9ZQR3Z83gw1VQhCMO+w0LINOMk3+8GZV6l8zxV2mn+6z6jkGt++todyh7chHiw+8XMf"
+    ],
+    [
+     "true",
+     "false",
+     "0",
+     "40",
+     null,
+     "15543",
+     "1402133762",
+     "2094768797",
+     "1609868064",
+     "-1448243381",
+     "169",
+     "253",
+     null,
+     "28795",
+     "2040678474",
+     "1927527734",
+     null,
+     "1446644896",
+     "652.346",
+     "-546.496",
+     "-1133.674",
+     "-320.829",
+     null,
+     "h6uccQ==",
+     null,
+     "jpf6r5ô",
+     null,
+     "fPaCOJvfQ6A/ZbW0JiIxYo3/7g==",
+     null,
+     "VvdHv1P9IV3Nxb0VsXpTMbFC0R80tZVFiC9MkiMnCNVvmGTBNY9IJh4FNuAljZ86iP0Sul8nN/gvySSOi9LL8C7KMO9k0jG6akMgAarUBZ/d6M7IpJlirhzyc9R7niLyCzEB2lVqEkIUVk9r+C73j6bjWklwb24/"
+    ],
+    [
+     "false",
+     "false",
+     "18",
+     "97",
+     null,
+     "20411",
+     null,
+     "-251868634",
+     "-855087393",
+     "-128285002",
+     null,
+     "155",
+     "30167",
+     "24866",
+     "1643743874",
+     "29452568",
+     "1263275408",
+     "1310979378",
+     null,
+     "590.03",
+     null,
+     "1088.348",
+     null,
+     "LQ==",
+     "3b5mj21",
+     "155g3ap",
+     null,
+     "05f87iyJLrdaN1EvlaREA2W/xg==",
+     "RDzI+J8ywq3mwPELnb6Xo5rPvIrcBtG1UbI4Cy7RDkC+YU03ACmmhKE+Z5oTWG6JFM1PHfnbIoT4WfvrYVoRbcIR2XWNKftIzvRcq828kLbbaU996OrSIEZDq0CX+yLPSS0+Ji+MLuMUnPkHOsx3abSNZLYgid3L",
+     "bzDeK4njwusraZgMfoAjAJalVW5KcNGZ3pQmE4nutPBCcck4tQ1hq9OiAQiLZaMhaUXsgPbDzbqHEMLz/o40loT7gtyxxKLj2CQXuMql1xDQcoHGQrl3sctXQMXQpcSx4QS55pvrNZ7+ButphJxWpjYsAFx9ObSx"
+    ],
+    [
+     "true",
+     "true",
+     null,
+     "76",
+     "11268",
+     "-28533",
+     null,
+     "-527404295",
+     "-1428803828",
+     "1427898867",
+     null,
+     "215",
+     "36914",
+     "21679",
+     null,
+     "1491630426",
+     null,
+     "927191119",
+     "268.216",
+     "1482.185",
+     null,
+     "-906.203",
+     null,
+     "eGI68xk=",
+     "pôr4µ3i",
+     "6h4bgÂf",
+     null,
+     "9LBLJPqaSlg5pIKXR+R/M5e79Q==",
+     "4vetQUtLGmO/BLBX6SgEUGiBRTcLRwvS4IZN3ZRYejmeIMmn1jFT55uXQ6KaLIv2BVMv76GwWrqcL2SHkgN1O0okBuxZvvEUyDZ9BUGJz88qmVWjN+qId+vPW7VK5glsS4EAPRe+yRtZOsU84b2adIF4rIFO0T7i",
+     "kZY58cZqZ3WKgqWzfhDY0HMcUiYZF81imlH6EUyiUBjT0qKVJzazWe5+wPrU+xc0rjyUxi53nnelXqgcRQuBLO8zY/TvcKY/0Q249DJJE0Nngv+gKdVApP1RDnEB2c0sRZ7IT3EGNSIHU8yjYHa5LOqvO0zPHTrS"
+    ],
+    [
+     "false",
+     "true",
+     "42",
+     "-124",
+     null,
+     "-10997",
+     null,
+     "-1069157715",
+     "538297986",
+     "713570260",
+     null,
+     "212",
+     "65289",
+     "33698",
+     null,
+     "426700455",
+     null,
+     "1190082526",
+     "947.681",
+     "102.118",
+     "-854.264",
+     "-464.152",
+     "y3CYixLxYfzP3A==",
+     "SigXWvA=",
+     null,
+     "aôdpb3Â",
+     null,
+     "w3HNj3uJjZYess4M9RNIm/Cx3A==",
+     "tgK/YjIfrbQSlOBH8NkFHCoicRE6EsBl+I0OBXFLMtHQwD/oGusc4smXf9F5XfMq2P0qowaWyWVbQI2hWR2gxysqpDhf/dWGW133wLycyW/r0zr33iSDLvk3Ri/BCgNNYyh+IDO49CWNW6kGYe0R9TbAeHCy9Qwd",
+     "Kmjj+KCRMoCw7ZN0jV9DuCX9WC8THdM3J+Xn1m+r2AtDtmhj5WGohVPqAeB14SZQu8F6cGde2ueSwUwFJ8ddk+IrFE6xHVt76mhxIooA/Yi20wiLe1vfELwLT9RKR7HzH9RjRwcvpyRK3mYeLhtvydCyBnNJIiyL"
+    ],
+    [
+     null,
+     "true",
+     null,
+     "-15",
+     "-12853",
+     "-7233",
+     "-1052889462",
+     "-325983153",
+     null,
+     "-1994287355",
+     "69",
+     "128",
+     "25844",
+     "2131",
+     null,
+     "102459249",
+     "863795264",
+     "573592108",
+     null,
+     "265.438",
+     "-550.597",
+     "-513.378",
+     "WXXRuiGR8Qs1H/ywZ+yKjg==",
+     "Y9I2o+LRr7Vu1ms=",
+     null,
+     "m1°frio",
+     null,
+     "xYIHHXMRGsdYqUPpSWnk9EOsqw==",
+     "VqGTScEcmO+xkZlt48TDjvvF02SANQFEwzwiIXe3Ejb41b7hqZ/FxolRkKDDoHh2bN+5TIQcUbVXJWTTLMmw0IZviN0amF468L+GfUfF332laFRfBYQR1KDhddaBd6uxi6XZw+QH/n2vAdy+8mJxjbKr01ZJYJJc",
+     "KTxx34jXLGeiGlYTB1ab6c2jTfW4OO0uu8/iCi3anGXFdfEVIio4XBCpTtl4fIliqar6QfQCwpxEaMCjPHcgTV3ciH3gYy6DFAAwJr9mzs6IFlNZYoHqO1dxsNBNJKi1ZGVJe+aJymvtXWOc1iNubXp39xiFVG9j"
+    ],
+    [
+     null,
+     "false",
+     "89",
+     "86",
+     null,
+     "-246",
+     null,
+     "1743209504",
+     "1201921149",
+     "91141232",
+     null,
+     "19",
+     null,
+     "45114",
+     "2135530381",
+     "863314992",
+     null,
+     "272304180",
+     "-1772.455",
+     "3.193",
+     "-619.11",
+     "1617.838",
+     "",
+     "u1o=",
+     null,
+     "µow5jrr",
+     "y+G4oKIFl9a5DlycnhHyXVUWIg==",
+     "8Uw1VuzEOrAFVZgMZ2YcyN9k+w==",
+     "elGYt3kPOmE9dyyW3isTgJNBzFxXWN91qDagQKWG1617wdE/ZqGMGw62Pfx1m9lSX7HL6YOS+tuhE4G4kL6RrEQbvuQSWSPWPlW7unT1S6q18eNyCPPu+b8lvNGmqD8kdzHjVtvBFaOdCUytT+EqjUP2eocI/sN2",
+     "d57cPFE18zy89k2DhXjBqmKp29EG3yRP5K0jDdzKGfBlFtufE1x36qbh3GKPt1DCzg1rvTeudH4qpSKcau2iSN/6suvRph8oiCjKItC/z4OzaU2PrN3AbDRGvfe1dtuQJfdAxwHYPrWFsomTSsg/uoCNFpoR9Kup"
+    ],
+    [
+     "true",
+     "false",
+     "16",
+     "-91",
+     null,
+     "-7368",
+     "737532986",
+     "1171694957",
+     "-1053878682",
+     "-362383724",
+     "85",
+     "144",
+     null,
+     "22341",
+     "1499832417",
+     "188247203",
+     null,
+     "516435538",
+     "592.42",
+     "-2595.012",
+     null,
+     "-816.651",
+     null,
+     "ww==",
+     null,
+     "n°££f4n",
+     "ughRfFRMqnAxN5lKgomr7YMo9Q==",
+     "7WJpooruNTZWkg2I9fKjHuWUFg==",
+     "BBN+OnS7utb/LmEPgE2yephtRqcUUgFkoUh6483CR/qEG/a2Nog6Q5JxDz3uw6p3Dqm4XrEL2BT0zmaFNFZMbBqkhS2eDmNVg4T96hNLPybqKzNSYOquRZdJQts1jSIouyuOeVLNF2Ku/+CLN6KsHA1vXMCZ3NB3",
+     "ues7nHHjSpM2N5e1ooWNv8wgKXteKyTfKrSpN5X7MzYj9rfOCei2agUwt2t+ikmGinbBL9eneI+X55M8WH3yLTjGdLPZCMcM4g//oIgdC7NocRb/ODtpar9NPd3XddywZvxVDiPv/Cx+Wu8M2abHW3CdRcWU0tQf"
+    ],
+    [
+     "false",
+     "true",
+     "-48",
+     "47",
+     null,
+     "5673",
+     "2041654456",
+     "1635878641",
+     null,
+     "-1042521241",
+     null,
+     "103",
+     "40536",
+     "2087",
+     "1098692847",
+     "1236064036",
+     "553206967",
+     "1682971846",
+     null,
+     "-1555.569",
+     "-910.611",
+     "244.72",
+     "bzpBcWowyw==",
+     "Jg==",
+     "f44gbab",
+     "m°d46j€",
+     "A4ggpPad30O4LCElpSgIvWwLmQ==",
+     "OmIy+5QaE75vers+gJvsved8aQ==",
+     null,
+     "4giBg8DhA3AniGgtXozOQKi1J4QEDDLqziBSRZwgzwn2A/+UW7BHckZBfIPH7C82M+DihQ8lmgw+vUcYopbjnGUJQBDKYaMLTVX3AcfFOvmhdChXYBih2PCpXFGstvxojx25oexJdUgybAfn1jRc3oDL+7/3oRcX"
+    ],
+    [
+     "false",
+     "false",
+     "85",
+     "-6",
+     "-18622",
+     "876",
+     "-666620090",
+     "612536111",
+     "-25568550",
+     "-1462260317",
+     null,
+     "173",
+     "28664",
+     "1502",
+     "736434081",
+     "46339170",
+     "820508920",
+     "1608999460",
+     null,
+     "1102.996",
+     "529.953",
+     "-1311.094",
+     "yyNmY319ZJQ=",
+     "",
+     "n5r1jµ6",
+     "i3gômµ4",
+     "hKRM2sHf4ivfYOXOcyOEsxx9uA==",
+     "EO/y3g8w70zjmMRoPGh6UTn9zA==",
+     "Y8cUpuBIxOSteD552ULekBUZl/vQzsvQjDWZHhICZZ3FmdeNcQXUox7x3YkRoyLydNAN+ENwdsSyouiU+69T5ms2uLpXtYXn7PY9KB2oO2YgkqT/EJ1ZqG+Hs/AM0GMxZepTtulp+YOmQRqrIaJMGbvV52HvVuhG",
+     "xTc6TXXIJYKAiH+L2SbPLYg9W+BbIpff5NBJb1UcHPEE3SJQJNudXGSzGI9fJBz0dAGB6U/IvwjKwzJ8VrtK+xYhf2FWEyMxzZYazt6MoU5eHHHBuMgWeQyHy0h972fGGnh9TQKOKb9hMe9z2JTpOn9kk2T95OhA"
+    ],
+    [
+     null,
+     "true",
+     "112",
+     "-17",
+     null,
+     "-29317",
+     null,
+     "929947957",
+     "674222760",
+     "1392290567",
+     "37",
+     "29",
+     null,
+     "22835",
+     "721881098",
+     "1272058252",
+     "1860760875",
+     "1308854665",
+     "-81.195",
+     "554.737",
+     "-8.471",
+     "388.406",
+     "Pg==",
+     "Ig==",
+     null,
+     "°6°€gg矢",
+     null,
+     "9Hf0icpoWyXPJYtN7JObuVu8ig==",
+     null,
+     "Kx8vQC4pIIWkLXKRwWFE8rYGqpC75XaWMDmm4k9q7SsBUafbGLCge+53UVYvPWLO5HTskwDppJl694Q0v7ejhxb2smAq+hPoT1lL69MNJW3bk42x8mL00C1ytK0Ri498HI8YrywJ11p9v7pkbEeDNqll6Bzpyl8h"
+    ],
+    [
+     "false",
+     "true",
+     "82",
+     "-30",
+     null,
+     "-30587",
+     "936578724",
+     "-462985263",
+     null,
+     "1459942336",
+     "27",
+     "20",
+     "54691",
+     "57354",
+     null,
+     "1273698871",
+     null,
+     "343719368",
+     "801.898",
+     "-1289.012",
+     null,
+     "1592.374",
+     null,
+     "",
+     null,
+     "r6jhgnf",
+     "rO4IKhpR2eyNBpRU2sZw7145Mg==",
+     "LfgVVW1v7L1ZiAL+lnGUFBZCJw==",
+     "d4d5ajA8ben176kM5/0BSvR8fZyJRHhqmxip1eOUjUBUnWqD6D0CpTYsR3Z4RnQXR/YQGu6N37kL4OmfGNopAnCFLWOsjA7cIlJZrvISNPDkMPnyKasQE8GcrkwFDWf3ZgBcRLaYpF6XZX4PgJ1b09o6poj8tXSt",
+     "S+phZJ6KHWxJX/RttpexO4Gvog7S1NmfFL3K1xKUlUmK6IZPdaCWp9LYBW0mHyJOsfeCjo8042kB+NufVNJQmg6HWG4/6yhW24727wDPQ0cGyJmBGncUrN5W5bBcddnNoTs2p4Ku9NsO2stTNRNN0c49wlyT1x9X"
+    ],
+    [
+     null,
+     "true",
+     null,
+     "-33",
+     "31160",
+     "28613",
+     null,
+     "-1122376698",
+     null,
+     "-1594355718",
+     "226",
+     "44",
+     null,
+     "4214",
+     "884754337",
+     "2116405696",
+     null,
+     "1196503773",
+     "139.845",
+     "385.242",
+     null,
+     "870.399",
+     "",
+     "Ng==",
+     "g°°4c£b",
+     "5mrng4a",
+     null,
+     "ro0KBC2BWonMRK1g0K0X3p22VA==",
+     "W/WFQrXcmYvwW+DBy2jN8+px9RjmVbKwEKZvkVs8UMiWW+YSA8MedSA13XXNdouX1P8/UGU8JEMz3zFInJPmTT8U/RbC3WO4kBICRTX6TvDfCFDkDMnNn1zSFGxIWcaBRtT+rrDzEpgU9a4GhsFphKe/BkQHPTS/",
+     "PmgbomAPvZZRD/NurzVJJu2AR/mdMinp8EMBhpiLd0Amoo3SeXIIbsK96hyr9P/XCdRFt6tFVDuW0XOMRpqLLOawKnQdXkOEztYJ6yHz7mw88dlxN25n1QRaXbhpqnvxbhU2d9nNtPeuaV2flqLeGrMPMpzfbrWX"
+    ]
+   ]
+  },
+  "arrow-nested.arrow_file": {
+   "source": "https://github.com/apache/arrow-testing/tree/master/data/arrow-ipc-stream/integration/1.0.0-littleendian/arrow-nested.arrow_file",
+   "sha256": "06d494c58537a9909a7a1ea53a48a8e018d713d937a5d70a660bd1419839f829",
+   "schema": [
+    {
+     "name": "list_nullable",
+     "type": "list",
+     "nullable": true,
+     "item": {
+      "name": "item",
+      "type": "int32",
+      "nullable": true
+     }
+    },
+    {
+     "name": "fixedsizelist_nullable",
+     "type": "list",
+     "nullable": true,
+     "item": {
+      "name": "item",
+      "type": "int32",
+      "nullable": true
+     }
+    },
+    {
+     "name": "struct_nullable",
+     "type": "struct",
+     "nullable": true,
+     "fields": [
+      {
+       "name": "f1",
+       "type": "int32",
+       "nullable": true
+      },
+      {
+       "name": "f2",
+       "type": "string",
+       "nullable": true
+      }
+     ]
+    }
+   ],
+   "rows": [
+    [
+     "[null,\"2147483647\"]",
+     "[\"-2147483648\",\"2147483647\",\"1575414304\",null]",
+     "{\"f1\":null,\"f2\":\"Âkµnrde\"}"
+    ],
+    [
+     "[\"-1528438461\",\"439820504\",\"1129500876\",null]",
+     null,
+     "{\"f1\":null,\"f2\":\"i°oÂrme\"}"
+    ],
+    [
+     "[null,\"1674469546\",null]",
+     "[null,null,\"833647749\",null]",
+     null
+    ],
+    [
+     "[\"141432268\",null]",
+     "[null,\"1763633501\",\"316769248\",null]",
+     "{\"f1\":\"-320634108\",\"f2\":\"ln5d矢g2\"}"
+    ],
+    [
+     null,
+     null,
+     null
+    ],
+    [
+     "[\"314209551\",\"-992809342\",\"-146487350\",null]",
+     "[\"-2137323401\",null,\"1893242977\",null]",
+     null
+    ],
+    [
+     null,
+     null,
+     null
+    ],
+    [
+     "[\"-2147483648\"]",
+     null,
+     "{\"f1\":null,\"f2\":\"h°4µk41\"}"
+    ],
+    [
+     "[\"2147483647\"]",
+     "[null,null,\"1064284518\",null]",
+     "{\"f1\":null,\"f2\":\"°cow4µ€\"}"
+    ],
+    [
+     null,
+     null,
+     "{\"f1\":\"1829823061\",\"f2\":\"Âbd61Â4\"}"
+    ],
+    [
+     "[\"-248764147\",\"1585153469\",\"1487949842\",\"516750554\"]",
+     "[null,null,\"-1536330336\",\"-2100259378\"]",
+     "{\"f1\":\"-743911887\",\"f2\":\"1aôµ3rc\"}"
+    ],
+    [
+     "[\"-473443516\",\"-1966001387\"]",
+     "[\"1051473577\",\"560640138\",\"-2017941956\",\"1015608367\"]",
+     "{\"f1\":null,\"f2\":null}"
+    ],
+    [
+     "[null,null,null,null]",
+     null,
+     "{\"f1\":\"-274520102\",\"f2\":\"k矢n5cr€\"}"
+    ],
+    [
+     null,
+     "[null,\"-1341734378\",\"1395212097\",\"520814693\"]",
+     "{\"f1\":null,\"f2\":null}"
+    ],
+    [
+     "[]",
+     "[null,\"1098060119\",\"-571270178\",null]",
+     null
+    ],
+    [
+     null,
+     "[\"408646185\",\"-2136619868\",\"1408505677\",null]",
+     null
+    ],
+    [
+     "[\"-539910337\",\"-663267143\",\"1267174913\"]",
+     "[\"1342550165\",null,null,\"-88122966\"]",
+     null
+    ]
+   ]
+  },
+  "byte_array_decimal.parquet": {
+   "source": "https://github.com/apache/parquet-testing/tree/master/data/byte_array_decimal.parquet",
+   "sha256": "9e3ccb253adc5881521b952f7b621954551df1e48dfda19e9b02126aca9b127d",
+   "schema": [
+    {
+     "name": "value",
+     "type": "decimal",
+     "nullable": true,
+     "precision": 4,
+     "scale": 2
+    }
+   ],
+   "rows": [
+    [
+     "1.00"
+    ],
+    [
+     "2.00"
+    ],
+    [
+     "3.00"
+    ],
+    [
+     "4.00"
+    ],
+    [
+     "5.00"
+    ],
+    [
+     "6.00"
+    ],
+    [
+     "7.00"
+    ],
+    [
+     "8.00"
+    ],
+    [
+     "9.00"
+    ],
+    [
+     "10.00"
+    ],
+    [
+     "11.00"
+    ],
+    [
+     "12.00"
+    ],
+    [
+     "13.00"
+    ],
+    [
+     "14.00"
+    ],
+    [
+     "15.00"
+    ],
+    [
+     "16.00"
+    ],
+    [
+     "17.00"
+    ],
+    [
+     "18.00"
+    ],
+    [
+     "19.00"
+    ],
+    [
+     "20.00"
+    ],
+    [
+     "21.00"
+    ],
+    [
+     "22.00"
+    ],
+    [
+     "23.00"
+    ],
+    [
+     "24.00"
+    ]
+   ]
+  },
+  "datapage_v2.snappy.parquet": {
+   "source": "https://github.com/apache/parquet-testing/tree/master/data/datapage_v2.snappy.parquet",
+   "sha256": "44f29191b5fa8cfe0ab848495bd8ef89344ac0d8f87b3dff12e267631e2b5c03",
+   "schema": [
+    {
+     "name": "a",
+     "type": "string",
+     "nullable": true
+    },
+    {
+     "name": "b",
+     "type": "int32",
+     "nullable": false
+    },
+    {
+     "name": "c",
+     "type": "float64",
+     "nullable": false
+    },
+    {
+     "name": "d",
+     "type": "boolean",
+     "nullable": false
+    },
+    {
+     "name": "e",
+     "type": "list",
+     "nullable": true,
+     "item": {
+      "name": "element",
+      "type": "int32",
+      "nullable": false
+     }
+    }
+   ],
+   "rows": [
+    [
+     "abc",
+     "1",
+     "2",
+     "true",
+     "[\"1\",\"2\",\"3\"]"
+    ],
+    [
+     "abc",
+     "2",
+     "3",
+     "true",
+     null
+    ],
+    [
+     "abc",
+     "3",
+     "4",
+     "true",
+     null
+    ],
+    [
+     null,
+     "4",
+     "5",
+     "false",
+     "[\"1\",\"2\",\"3\"]"
+    ],
+    [
+     "abc",
+     "5",
+     "2",
+     "true",
+     "[\"1\",\"2\"]"
+    ]
+   ]
+  },
+  "fixed_length_decimal.parquet": {
+   "source": "https://github.com/apache/parquet-testing/tree/master/data/fixed_length_decimal.parquet",
+   "sha256": "67e61d18ecca6027731faf397c5981b29d863f9eef68e3644501588663e1bfd2",
+   "schema": [
+    {
+     "name": "value",
+     "type": "decimal",
+     "nullable": true,
+     "precision": 25,
+     "scale": 2
+    }
+   ],
+   "rows": [
+    [
+     "1.00"
+    ],
+    [
+     "2.00"
+    ],
+    [
+     "3.00"
+    ],
+    [
+     "4.00"
+    ],
+    [
+     "5.00"
+    ],
+    [
+     "6.00"
+    ],
+    [
+     "7.00"
+    ],
+    [
+     "8.00"
+    ],
+    [
+     "9.00"
+    ],
+    [
+     "10.00"
+    ],
+    [
+     "11.00"
+    ],
+    [
+     "12.00"
+    ],
+    [
+     "13.00"
+    ],
+    [
+     "14.00"
+    ],
+    [
+     "15.00"
+    ],
+    [
+     "16.00"
+    ],
+    [
+     "17.00"
+    ],
+    [
+     "18.00"
+    ],
+    [
+     "19.00"
+    ],
+    [
+     "20.00"
+    ],
+    [
+     "21.00"
+    ],
+    [
+     "22.00"
+    ],
+    [
+     "23.00"
+    ],
+    [
+     "24.00"
+    ]
+   ]
+  },
+  "float16_nonzeros_and_nans.parquet": {
+   "source": "https://github.com/apache/parquet-testing/tree/master/data/float16_nonzeros_and_nans.parquet",
+   "sha256": "d0117dd9655992b869f8207235526a7d8931e079fd68d68c88c0170faa1f11ee",
+   "schema": [
+    {
+     "name": "x",
+     "type": "float16",
+     "nullable": true
+    }
+   ],
+   "rows": [
+    [
+     null
+    ],
+    [
+     "1"
+    ],
+    [
+     "-2"
+    ],
+    [
+     "NaN"
+    ],
+    [
+     "0"
+    ],
+    [
+     "-1"
+    ],
+    [
+     "-0"
+    ],
+    [
+     "2"
+    ]
+   ]
+  },
+  "int32_decimal.parquet": {
+   "source": "https://github.com/apache/parquet-testing/tree/master/data/int32_decimal.parquet",
+   "sha256": "3441daea2c44032a78a3615b82373f34575ba7d820541e821f86d8cc143653f9",
+   "schema": [
+    {
+     "name": "value",
+     "type": "decimal",
+     "nullable": true,
+     "precision": 4,
+     "scale": 2
+    }
+   ],
+   "rows": [
+    [
+     "1.00"
+    ],
+    [
+     "2.00"
+    ],
+    [
+     "3.00"
+    ],
+    [
+     "4.00"
+    ],
+    [
+     "5.00"
+    ],
+    [
+     "6.00"
+    ],
+    [
+     "7.00"
+    ],
+    [
+     "8.00"
+    ],
+    [
+     "9.00"
+    ],
+    [
+     "10.00"
+    ],
+    [
+     "11.00"
+    ],
+    [
+     "12.00"
+    ],
+    [
+     "13.00"
+    ],
+    [
+     "14.00"
+    ],
+    [
+     "15.00"
+    ],
+    [
+     "16.00"
+    ],
+    [
+     "17.00"
+    ],
+    [
+     "18.00"
+    ],
+    [
+     "19.00"
+    ],
+    [
+     "20.00"
+    ],
+    [
+     "21.00"
+    ],
+    [
+     "22.00"
+    ],
+    [
+     "23.00"
+    ],
+    [
+     "24.00"
+    ]
+   ]
+  },
+  "int64_decimal.parquet": {
+   "source": "https://github.com/apache/parquet-testing/tree/master/data/int64_decimal.parquet",
+   "sha256": "e24dcf95589ee230636e228ad75aa0496eca7e8f97339d9bb6ec5c8f7ab0ef56",
+   "schema": [
+    {
+     "name": "value",
+     "type": "decimal",
+     "nullable": true,
+     "precision": 10,
+     "scale": 2
+    }
+   ],
+   "rows": [
+    [
+     "1.00"
+    ],
+    [
+     "2.00"
+    ],
+    [
+     "3.00"
+    ],
+    [
+     "4.00"
+    ],
+    [
+     "5.00"
+    ],
+    [
+     "6.00"
+    ],
+    [
+     "7.00"
+    ],
+    [
+     "8.00"
+    ],
+    [
+     "9.00"
+    ],
+    [
+     "10.00"
+    ],
+    [
+     "11.00"
+    ],
+    [
+     "12.00"
+    ],
+    [
+     "13.00"
+    ],
+    [
+     "14.00"
+    ],
+    [
+     "15.00"
+    ],
+    [
+     "16.00"
+    ],
+    [
+     "17.00"
+    ],
+    [
+     "18.00"
+    ],
+    [
+     "19.00"
+    ],
+    [
+     "20.00"
+    ],
+    [
+     "21.00"
+    ],
+    [
+     "22.00"
+    ],
+    [
+     "23.00"
+    ],
+    [
+     "24.00"
+    ]
+   ]
+  },
+  "list_columns.parquet": {
+   "source": "https://github.com/apache/parquet-testing/tree/master/data/list_columns.parquet",
+   "sha256": "5988ab91b6cb7efa7bf6a77f789b40929212280519be6c9daad56e01d5ceb218",
+   "schema": [
+    {
+     "name": "int64_list",
+     "type": "list",
+     "nullable": true,
+     "item": {
+      "name": "item",
+      "type": "int64",
+      "nullable": true
+     }
+    },
+    {
+     "name": "utf8_list",
+     "type": "list",
+     "nullable": true,
+     "item": {
+      "name": "item",
+      "type": "string",
+      "nullable": true
+     }
+    }
+   ],
+   "rows": [
+    [
+     "[\"1\",\"2\",\"3\"]",
+     "[\"abc\",\"efg\",\"hij\"]"
+    ],
+    [
+     "[null,\"1\"]",
+     null
+    ],
+    [
+     "[\"4\"]",
+     "[\"efg\",null,\"hij\",\"xyz\"]"
+    ]
+   ]
+  },
+  "nested_lists.snappy.parquet": {
+   "source": "https://github.com/apache/parquet-testing/tree/master/data/nested_lists.snappy.parquet",
+   "sha256": "2cb2cc0564486a28550429a8b6d0907bbb41e138546797bc91a4ebd850edd5a5",
+   "schema": [
+    {
+     "name": "a",
+     "type": "list",
+     "nullable": true,
+     "item": {
+      "name": "element",
+      "type": "list",
+      "nullable": true,
+      "item": {
+       "name": "element",
+       "type": "list",
+       "nullable": true,
+       "item": {
+        "name": "element",
+        "type": "string",
+        "nullable": true
+       }
+      }
+     }
+    },
+    {
+     "name": "b",
+     "type": "int32",
+     "nullable": false
+    }
+   ],
+   "rows": [
+    [
+     "[[[\"a\",\"b\"],[\"c\"]],[null,[\"d\"]]]",
+     "1"
+    ],
+    [
+     "[[[\"a\",\"b\"],[\"c\",\"d\"]],[null,[\"e\"]]]",
+     "1"
+    ],
+    [
+     "[[[\"a\",\"b\"],[\"c\",\"d\"],[\"e\"]],[null,[\"f\"]]]",
+     "1"
+    ]
+   ]
+  },
+  "nested_maps.snappy.parquet": {
+   "source": "https://github.com/apache/parquet-testing/tree/master/data/nested_maps.snappy.parquet",
+   "sha256": "db1a493003a7dcd2011bf89e460fed007903fcdeb58f53df29387b4e908e2a6d",
+   "schema": [
+    {
+     "name": "a",
+     "type": "map",
+     "nullable": true,
+     "key": {
+      "name": "key",
+      "type": "string",
+      "nullable": false
+     },
+     "value": {
+      "name": "value",
+      "type": "map",
+      "nullable": true,
+      "key": {
+       "name": "key",
+       "type": "int32",
+       "nullable": false
+      },
+      "value": {
+       "name": "value",
+       "type": "boolean",
+       "nullable": false
+      }
+     }
+    },
+    {
+     "name": "b",
+     "type": "int32",
+     "nullable": false
+    },
+    {
+     "name": "c",
+     "type": "float64",
+     "nullable": false
+    }
+   ],
+   "rows": [
+    [
+     "[[\"a\",[[\"1\",\"true\"],[\"2\",\"false\"]]]]",
+     "1",
+     "1"
+    ],
+    [
+     "[[\"b\",[[\"1\",\"true\"]]]]",
+     "1",
+     "1"
+    ],
+    [
+     "[[\"c\",null]]",
+     "1",
+     "1"
+    ],
+    [
+     "[[\"d\",[]]]",
+     "1",
+     "1"
+    ],
+    [
+     "[[\"e\",[[\"1\",\"true\"]]]]",
+     "1",
+     "1"
+    ],
+    [
+     "[[\"f\",[[\"3\",\"true\"],[\"4\",\"false\"],[\"5\",\"true\"]]]]",
+     "1",
+     "1"
+    ]
+   ]
+  },
+  "nonnullable.impala.parquet": {
+   "source": "https://github.com/apache/parquet-testing/tree/master/data/nonnullable.impala.parquet",
+   "sha256": "e7927cde24c083e42a3d4b37ac962d34381f71c2d252169b627dd8459a5880e3",
+   "schema": [
+    {
+     "name": "ID",
+     "type": "int64",
+     "nullable": false
+    },
+    {
+     "name": "Int_Array",
+     "type": "list",
+     "nullable": false,
+     "item": {
+      "name": "element",
+      "type": "int32",
+      "nullable": false
+     }
+    },
+    {
+     "name": "int_array_array",
+     "type": "list",
+     "nullable": false,
+     "item": {
+      "name": "element",
+      "type": "list",
+      "nullable": false,
+      "item": {
+       "name": "element",
+       "type": "int32",
+       "nullable": false
+      }
+     }
+    },
+    {
+     "name": "Int_Map",
+     "type": "map",
+     "nullable": false,
+     "key": {
+      "name": "key",
+      "type": "string",
+      "nullable": false
+     },
+     "value": {
+      "name": "value",
+      "type": "int32",
+      "nullable": false
+     }
+    },
+    {
+     "name": "int_map_array",
+     "type": "list",
+     "nullable": false,
+     "item": {
+      "name": "element",
+      "type": "map",
+      "nullable": false,
+      "key": {
+       "name": "key",
+       "type": "string",
+       "nullable": false
+      },
+      "value": {
+       "name": "value",
+       "type": "int32",
+       "nullable": false
+      }
+     }
+    },
+    {
+     "name": "nested_Struct",
+     "type": "struct",
+     "nullable": false,
+     "fields": [
+      {
+       "name": "a",
+       "type": "int32",
+       "nullable": false
+      },
+      {
+       "name": "B",
+       "type": "list",
+       "nullable": false,
+       "item": {
+        "name": "element",
+        "type": "int32",
+        "nullable": false
+       }
+      },
+      {
+       "name": "c",
+       "type": "struct",
+       "nullable": false,
+       "fields": [
+        {
+         "name": "D",
+         "type": "list",
+         "nullable": false,
+         "item": {
+          "name": "element",
+          "type": "list",
+          "nullable": false,
+          "item": {
+           "name": "element",
+           "type": "struct",
+           "nullable": false,
+           "fields": [
+            {
+             "name": "e",
+             "type": "int32",
+             "nullable": false
+            },
+            {
+             "name": "f",
+             "type": "string",
+             "nullable": false
+            }
+           ]
+          }
+         }
+        }
+       ]
+      },
+      {
+       "name": "G",
+       "type": "map",
+       "nullable": false,
+       "key": {
+        "name": "key",
+        "type": "string",
+        "nullable": false
+       },
+       "value": {
+        "name": "value",
+        "type": "struct",
+        "nullable": false,
+        "fields": [
+         {
+          "name": "h",
+          "type": "struct",
+          "nullable": false,
+          "fields": [
+           {
+            "name": "i",
+            "type": "list",
+            "nullable": false,
+            "item": {
+             "name": "element",
+             "type": "float64",
+             "nullable": false
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "rows": [
+    [
+     "8",
+     "[\"-1\"]",
+     "[[\"-1\",\"-2\"],[]]",
+     "[[\"k1\",\"-1\"]]",
+     "[[],[[\"k1\",\"1\"]],[],[]]",
+     "{\"a\":\"-1\",\"B\":[\"-1\"],\"c\":{\"D\":[[{\"e\":\"-1\",\"f\":\"nonnullable\"}]]},\"G\":[]}"
+    ]
+   ]
+  },
+  "null_list.parquet": {
+   "source": "https://github.com/apache/parquet-testing/tree/master/data/null_list.parquet",
+   "sha256": "e64a64ff130c8dff64a6bc41480c51c87918d5e63bc75167b58524aa0fa01496",
+   "schema": [
+    {
+     "name": "emptylist",
+     "type": "list",
+     "nullable": true,
+     "item": {
+      "name": "item",
+      "type": "null",
+      "nullable": true
+     }
+    }
+   ],
+   "rows": [
+    [
+     "[]"
+    ]
+   ]
+  },
+  "nullable.impala.parquet": {
+   "source": "https://github.com/apache/parquet-testing/tree/master/data/nullable.impala.parquet",
+   "sha256": "de9102a599d852be3af1d2af5d3498d8e019c329096a6f2d260f55ae2d6ed0ae",
+   "schema": [
+    {
+     "name": "id",
+     "type": "int64",
+     "nullable": true
+    },
+    {
+     "name": "int_array",
+     "type": "list",
+     "nullable": true,
+     "item": {
+      "name": "element",
+      "type": "int32",
+      "nullable": true
+     }
+    },
+    {
+     "name": "int_array_Array",
+     "type": "list",
+     "nullable": true,
+     "item": {
+      "name": "element",
+      "type": "list",
+      "nullable": true,
+      "item": {
+       "name": "element",
+       "type": "int32",
+       "nullable": true
+      }
+     }
+    },
+    {
+     "name": "int_map",
+     "type": "map",
+     "nullable": true,
+     "key": {
+      "name": "key",
+      "type": "string",
+      "nullable": false
+     },
+     "value": {
+      "name": "value",
+      "type": "int32",
+      "nullable": true
+     }
+    },
+    {
+     "name": "int_Map_Array",
+     "type": "list",
+     "nullable": true,
+     "item": {
+      "name": "element",
+      "type": "map",
+      "nullable": true,
+      "key": {
+       "name": "key",
+       "type": "string",
+       "nullable": false
+      },
+      "value": {
+       "name": "value",
+       "type": "int32",
+       "nullable": true
+      }
+     }
+    },
+    {
+     "name": "nested_struct",
+     "type": "struct",
+     "nullable": true,
+     "fields": [
+      {
+       "name": "A",
+       "type": "int32",
+       "nullable": true
+      },
+      {
+       "name": "b",
+       "type": "list",
+       "nullable": true,
+       "item": {
+        "name": "element",
+        "type": "int32",
+        "nullable": true
+       }
+      },
+      {
+       "name": "C",
+       "type": "struct",
+       "nullable": true,
+       "fields": [
+        {
+         "name": "d",
+         "type": "list",
+         "nullable": true,
+         "item": {
+          "name": "element",
+          "type": "list",
+          "nullable": true,
+          "item": {
+           "name": "element",
+           "type": "struct",
+           "nullable": true,
+           "fields": [
+            {
+             "name": "E",
+             "type": "int32",
+             "nullable": true
+            },
+            {
+             "name": "F",
+             "type": "string",
+             "nullable": true
+            }
+           ]
+          }
+         }
+        }
+       ]
+      },
+      {
+       "name": "g",
+       "type": "map",
+       "nullable": true,
+       "key": {
+        "name": "key",
+        "type": "string",
+        "nullable": false
+       },
+       "value": {
+        "name": "value",
+        "type": "struct",
+        "nullable": true,
+        "fields": [
+         {
+          "name": "H",
+          "type": "struct",
+          "nullable": true,
+          "fields": [
+           {
+            "name": "i",
+            "type": "list",
+            "nullable": true,
+            "item": {
+             "name": "element",
+             "type": "float64",
+             "nullable": true
+            }
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "rows": [
+    [
+     "1",
+     "[\"1\",\"2\",\"3\"]",
+     "[[\"1\",\"2\"],[\"3\",\"4\"]]",
+     "[[\"k1\",\"1\"],[\"k2\",\"100\"]]",
+     "[[[\"k1\",\"1\"]]]",
+     "{\"A\":\"1\",\"b\":[\"1\"],\"C\":{\"d\":[[{\"E\":\"10\",\"F\":\"aaa\"},{\"E\":\"-10\",\"F\":\"bbb\"}],[{\"E\":\"11\",\"F\":\"c\"}]]},\"g\":[[\"foo\",{\"H\":{\"i\":[\"1.1\"]}}]]}"
+    ],
+    [
+     "2",
+     "[null,\"1\",\"2\",null,\"3\",null]",
+     "[[null,\"1\",\"2\",null],[\"3\",null,\"4\"],[],null]",
+     "[[\"k1\",\"2\"],[\"k2\",null]]",
+     "[[[\"k3\",null],[\"k1\",\"1\"]],null,[]]",
+     "{\"A\":null,\"b\":[null],\"C\":{\"d\":[[{\"E\":null,\"F\":null},{\"E\":\"10\",\"F\":\"aaa\"},{\"E\":null,\"F\":null},{\"E\":\"-10\",\"F\":\"bbb\"},{\"E\":null,\"F\":null}],[{\"E\":\"11\",\"F\":\"c\"},null],[],null]},\"g\":[[\"g1\",{\"H\":{\"i\":[\"2.2\",null]}}],[\"g2\",{\"H\":{\"i\":[]}}],[\"g3\",null],[\"g4\",{\"H\":{\"i\":null}}],[\"g5\",{\"H\":null}]]}"
+    ],
+    [
+     "3",
+     "[]",
+     "[null]",
+     "[]",
+     "[null,null]",
+     "{\"A\":null,\"b\":null,\"C\":{\"d\":[]},\"g\":[]}"
+    ],
+    [
+     "4",
+     null,
+     "[]",
+     "[]",
+     "[]",
+     "{\"A\":null,\"b\":null,\"C\":{\"d\":null},\"g\":null}"
+    ],
+    [
+     "5",
+     null,
+     null,
+     "[]",
+     null,
+     "{\"A\":null,\"b\":null,\"C\":null,\"g\":[[\"foo\",{\"H\":{\"i\":[\"2.2\",\"3.3\"]}}]]}"
+    ],
+    [
+     "6",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "7",
+     null,
+     "[null,[\"5\",\"6\"]]",
+     "[[\"k1\",null],[\"k3\",null]]",
+     null,
+     "{\"A\":\"7\",\"b\":[\"2\",\"3\",null],\"C\":{\"d\":[[],[null],null]},\"g\":null}"
+    ]
+   ]
+  },
+  "repeated_no_annotation.parquet": {
+   "source": "https://github.com/apache/parquet-testing/tree/master/data/repeated_no_annotation.parquet",
+   "sha256": "97d35acb9721e40fc0f66fba916a442c4a1cf77a35992dc891ad0cdcc5a24cfb",
+   "schema": [
+    {
+     "name": "id",
+     "type": "int32",
+     "nullable": false
+    },
+    {
+     "name": "phoneNumbers",
+     "type": "struct",
+     "nullable": true,
+     "fields": [
+      {
+       "name": "phone",
+       "type": "list",
+       "nullable": false,
+       "item": {
+        "name": "phone",
+        "type": "struct",
+        "nullable": false,
+        "fields": [
+         {
+          "name": "number",
+          "type": "int64",
+          "nullable": false
+         },
+         {
+          "name": "kind",
+          "type": "string",
+          "nullable": true
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "rows": [
+    [
+     "1",
+     null
+    ],
+    [
+     "2",
+     null
+    ],
+    [
+     "3",
+     "{\"phone\":[]}"
+    ],
+    [
+     "4",
+     "{\"phone\":[{\"number\":\"5555555555\",\"kind\":null}]}"
+    ],
+    [
+     "5",
+     "{\"phone\":[{\"number\":\"1111111111\",\"kind\":\"home\"}]}"
+    ],
+    [
+     "6",
+     "{\"phone\":[{\"number\":\"1111111111\",\"kind\":\"home\"},{\"number\":\"2222222222\",\"kind\":null},{\"number\":\"3333333333\",\"kind\":\"mobile\"}]}"
+    ]
+   ]
+  }
+ }
+}

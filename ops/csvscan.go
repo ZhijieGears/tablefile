@@ -364,3 +364,16 @@ func (s *csvScanner) position() (int64, int64, int64) {
 	}
 	return s.records + 1, s.line, s.offset()
 }
+
+// CountRecords scans RFC 4180 CSV in UTF-8 from r and counts its records, calling each every 100000 records: the
+// streaming core alone, for the memory test and the benchmarks of large files.
+func CountRecords(r io.Reader, each func()) (int64, error) {
+	s := newCSVScanner(r, dialect{delim: ',', quote: '"', quoting: true}, 0, true, 0, 1, DefaultLimits())
+	var n int64
+	for s.next() {
+		if n++; n%100000 == 0 && each != nil {
+			each()
+		}
+	}
+	return n, s.readErr
+}
