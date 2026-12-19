@@ -1,12 +1,9 @@
 package main
 
-// texts are small tables in the languages each legacy charset is used for: a header and rows of names, places,
-// products and remarks, as exported spreadsheets hold them. They are written here; the charset of each case is the
-// one its bytes were encoded in, so the expected charset is known by construction.
 type text struct {
 	lang    string
-	charset string // the label golang.org/x/text encodes with
-	expect  string // the name detection should give: the charset, or one that decodes these bytes the same
+	charset string
+	expect  string
 	rows    [][]string
 }
 

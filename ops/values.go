@@ -6,14 +6,14 @@ import (
 	"strconv"
 	"strings"
 	"time"
-	// Zones from Go's embedded copy of the IANA database when the system has none (deployments in containers).
+
+	// Go 1.27's embedded copy of the IANA time zone database, for deployments that have none.
 	_ "time/tzdata"
 )
 
 // The canonical texts of cells (contract/openapi.yaml, info.description): formatting from the values the formats
 // store, and reading them back for writing.
 
-// unitDigits are the fraction digits of a time unit.
 func unitDigits(unit string) int {
 	switch unit {
 	case "ms":
@@ -26,7 +26,6 @@ func unitDigits(unit string) int {
 	return 0
 }
 
-// unitPerSecond is how many of a unit make a second.
 func unitPerSecond(unit string) int64 {
 	switch unit {
 	case "ms":
@@ -63,7 +62,6 @@ func civil(days int64) (y int64, m, d int) {
 	return y, m, d
 }
 
-// daysFrom is the inverse of civil (days_from_civil of the same page).
 func daysFrom(y int64, m, d int) int64 {
 	if m <= 2 {
 		y--
@@ -108,7 +106,6 @@ func appendDate(b []byte, days int64) []byte {
 	return pad(append(b, '-'), int64(d), 2)
 }
 
-// appendTime writes hh:mm:ss and the unit's fraction digits for a count of units since midnight.
 func appendTime(b []byte, v int64, unit string) []byte {
 	per := unitPerSecond(unit)
 	sec, frac := v/per, v%per
@@ -130,8 +127,6 @@ func floorDiv(a, b int64) (int64, int64) {
 	return q, r
 }
 
-// formatTimestamp writes a count of units since the epoch: the UTC instant with Z when zoned, else the local date
-// and time.
 func formatTimestamp(v int64, unit string, zoned bool) string {
 	per := unitPerSecond(unit)
 	sec, frac := floorDiv(v, per)
@@ -194,7 +189,6 @@ func formatFloat(f float64, bits int) string {
 	return out + "e-" + strconv.Itoa(1-n)
 }
 
-// formatDecimal writes an unscaled integer with scale fraction digits; a negative scale multiplies.
 func formatDecimal(unscaled *big.Int, scale int) string {
 	s := unscaled.String()
 	neg := strings.HasPrefix(s, "-")
@@ -234,7 +228,6 @@ func formatInterval(months, days int64, t int64, unit string) string {
 	return string(append(b, 'S'))
 }
 
-// parseInterval reads formatInterval's text: months, days and the time in the unit.
 func parseInterval(s, unit string) (months, days, t int64, ok bool) {
 	rest, ok := strings.CutPrefix(s, "P")
 	if !ok {
@@ -270,7 +263,6 @@ func parseInterval(s, unit string) (months, days, t int64, ok bool) {
 	return months, days, t, true
 }
 
-// fraction reads fraction digits as a count of units with digits places.
 func fraction(frac string, digits int) (int64, bool) {
 	if len(frac) > digits {
 		return 0, false
@@ -301,7 +293,6 @@ func digitsOnly(s string) bool {
 	return true
 }
 
-// parseDate reads YYYY-MM-DD (with the expanded years appendDate writes) as days since the epoch.
 func parseDate(s string) (int64, bool) {
 	sign := int64(1)
 	if strings.HasPrefix(s, "-") || strings.HasPrefix(s, "+") {
@@ -421,8 +412,6 @@ func parseTimestamp(s, unit string) (v int64, offset int64, hasOffset, ok bool) 
 	return days*86400*per + tod, offset, hasOffset, true
 }
 
-// zoneOffset is the offset in seconds of a zone (an IANA name, UTC, or +hh:mm) at a local time given as seconds
-// since the epoch read as UTC; a local time skipped by a change of offset takes the offset before it.
 func zoneOffset(zone string, local int64) (int64, bool) {
 	if zone == "UTC" || zone == "Z" || zone == "Etc/UTC" {
 		return 0, true
@@ -459,20 +448,15 @@ func zoneOffset(zone string, local int64) (int64, bool) {
 	return before, true
 }
 
-// loadZone reads an IANA zone from the system's database or Go's embedded copy.
 func loadZone(name string) (*time.Location, error) {
 	return time.LoadLocation(name)
 }
 
-// validZone says a field's timezone is one zoneOffset reads.
 func validZone(zone string) bool {
 	_, ok := zoneOffset(zone, 0)
 	return ok
 }
 
-// parseDecimal reads a decimal text (sign, digits, an optional point and digits, or an exponent) as its unscaled
-// integer at scale: false when it has more fraction digits than the scale, other than zeros, or more digits than the
-// precision.
 func parseDecimal(s string, precision, scale int) (*big.Int, bool) {
 	if !numberText(s) {
 		return nil, false

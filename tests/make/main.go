@@ -117,7 +117,6 @@ func lineEnding(eol string) string {
 	return "cr"
 }
 
-// dialectResult is the Dialect a reader reports: the quote it found, or " when no field is quoted.
 func dialectResult(d csvDialect, rows [][]string) m {
 	q := d.quote
 	if q == "" || !d.needsQuotes(rows) {

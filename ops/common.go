@@ -21,7 +21,6 @@ type Limits struct {
 	SampleBytes  int   `json:"sample_bytes"`
 }
 
-// DefaultLimits are the defaults gear.yaml declares.
 func DefaultLimits() Limits {
 	return Limits{
 		FileBytes: 64 << 20, FieldBytes: 1 << 20, Fields: 16384, Depth: 32, Cells: 4_000_000, Problems: 1000,
@@ -29,7 +28,6 @@ func DefaultLimits() Limits {
 	}
 }
 
-// Check gives the first limit out of the range gear.yaml allows.
 func (l Limits) Check() error {
 	switch {
 	case l.FileBytes < 1 || l.FileBytes > 1<<30:
@@ -52,7 +50,6 @@ func (l Limits) Check() error {
 	return nil
 }
 
-// RequestError is a request the Gear cannot process: gear.invalid_request.
 type RequestError struct{ Detail string }
 
 func (e *RequestError) Error() string { return e.Detail }
@@ -84,7 +81,6 @@ const (
 	IssueQuoting            gen.IssueCode = "quoting"
 )
 
-// IssueCodes are every code above, for the test that holds them to the contract.
 var IssueCodes = [...]gen.IssueCode{
 	IssueNotBase64, IssueTooLarge, IssueLimit, IssueNotTable, IssueMalformed, IssueUnsupported, IssueEncodingUnknown,
 	IssueEncodingInvalid, IssueEncodingMislabeled, IssueUnterminatedQuote, IssueStrayQuote, IssueFieldCount,
@@ -92,13 +88,11 @@ var IssueCodes = [...]gen.IssueCode{
 	IssueQuoting,
 }
 
-// issues collects a file's problems up to the problems limit and counts them all.
 type issues struct {
 	list  []gen.Issue
 	count int64
 	max   int
-	// seen keeps codes that are listed once per file (one encoding_invalid stands for every malformed sequence).
-	seen map[gen.IssueCode]bool
+	seen  map[gen.IssueCode]bool
 }
 
 func newIssues(max int) *issues { return &issues{list: []gen.Issue{}, max: max} }
@@ -129,8 +123,6 @@ func issue(code gen.IssueCode, detail string) gen.Issue {
 	return i
 }
 
-// fileBytes decodes a request's base64 file: nil and the problem when it is not base64 or over the limit. The size
-// is checked on the base64 text first, so an oversized file is never decoded.
 func fileBytes(f gen.File, l Limits) ([]byte, *gen.Issue) {
 	if int64(base64.StdEncoding.DecodedLen(len(f))) > l.FileBytes+2 {
 		i := issue(IssueTooLarge, fmt.Sprintf("over file_bytes (%d)", l.FileBytes))
@@ -148,8 +140,6 @@ func fileBytes(f gen.File, l Limits) ([]byte, *gen.Issue) {
 	return b, nil
 }
 
-// alive is checked between records: the request's deadline (gearkit's Gear-Timeout) stops the reading with the
-// context's error, which gearkit.ProblemFor answers as gear.timeout.
 type alive struct {
 	ctx context.Context
 	n   int

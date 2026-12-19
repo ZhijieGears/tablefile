@@ -14,13 +14,11 @@ import (
 // DetectRequest.delimiters).
 const defaultDelimiters = ",;\t|: "
 
-// detectionText is how much of the sample the dialect is scored on: enough records to tell, bounded work.
 const detectionText = 128 << 10
 
-// detected is a dialect found by detectDialect.
 type detected struct {
 	d          dialect
-	ok         bool // false when the sample has no record
+	ok         bool
 	header     bool
 	fields     int
 	confidence float64
@@ -65,7 +63,6 @@ func detectDialect(text string, complete bool, delimiters string) detected {
 				d := dialect{delim: del, quote: q, quoting: q != 0, escape: e, escaping: e != 0}
 				recs := sampleRecords(text, true, d)
 				score := patternScore(recs) * typeScore(recs)
-				// Ties keep the earlier dialect: the delimiters in the order given, quotes before none, no escape first.
 				if score > bestScore+1e-12 || bestScore < 0 {
 					bestScore = score
 					best = detected{d: d, ok: len(recs) > 0, fields: modeLength(recs)}
@@ -76,7 +73,6 @@ func detectDialect(text string, complete bool, delimiters string) detected {
 			}
 		}
 	}
-	// A dialect whose quote never quotes anything is the same as one without; report the usual quote then.
 	if !best.d.quoting {
 		best.d.quote, best.d.quoting = '"', true
 		if best.d.delim == '"' {
@@ -87,7 +83,6 @@ func detectDialect(text string, complete bool, delimiters string) detected {
 	return best
 }
 
-// cutText keeps whole lines of at most detectionText bytes; a cut sample loses its last, maybe partial, line.
 func cutText(text string, complete bool) string {
 	if len(text) > detectionText {
 		text, complete = text[:detectionText], false
@@ -100,7 +95,6 @@ func cutText(text string, complete bool) string {
 	return text
 }
 
-// sampleRecords parses UTF-8 text in a dialect.
 func sampleRecords(text string, complete bool, d dialect) [][]string {
 	text = cutText(text, complete)
 	s := newCSVScanner(strings.NewReader(text), d, 0, true, 0, 1, DefaultLimits())
@@ -136,7 +130,7 @@ func patternScore(recs [][]string) float64 {
 	return sum / float64(len(counts))
 }
 
-// typeScore is CleverCSV's T: the share of cells of a known type, at least 1e-10 so that it never zeroes P.
+// typeScore is CleverCSV's T (van den Burg et al. (2019), section 4.2): the share of cells of a known type, at least 1e-10 so that it never zeroes P.
 func typeScore(recs [][]string) float64 {
 	cells, known := 0, 0
 	for _, r := range recs {
@@ -180,7 +174,7 @@ const (
 	kindWord
 )
 
-// cellKind is the type of a cell as CleverCSV's type detection (clevercsv/detect_type.py) recognises them: empty,
+// cellKind is the type of a cell as CleverCSV 0.8.5's type detection (clevercsv/detect_type.py) recognises them: empty,
 // numbers (signs, grouping, decimal comma or point, exponents, percentages and currency signs), dates, times and
 // date-times, booleans, URLs, e-mail addresses and the usual texts of missing values; one word of letters is also
 // known (CleverCSV's "unicode alphanumeric" class) and anything else text.
@@ -235,7 +229,6 @@ func isNumberCell(c string) bool {
 	if numberText(c) {
 		return true
 	}
-	// Grouped or with a decimal comma: 1,234.5 1.234,5 1 234,5 1'234.5
 	digits, seps := 0, 0
 	for i, r := range c {
 		switch {
@@ -323,7 +316,6 @@ func detectHeader(recs [][]string) bool {
 				}
 			}
 			if bodyKind != kindText {
-				// A type that differs counts twice as much as a length that does: it rarely happens by chance.
 				if hk != bodyKind && hk != kindEmpty {
 					votes += 2
 				} else {
@@ -345,7 +337,6 @@ func detectHeader(recs [][]string) bool {
 	return votes > 0
 }
 
-// DetectCSV is detectCsv for one file.
 func DetectCSV(f gen.File, req *gen.DetectRequest, l Limits) (gen.DetectResult, error) {
 	is := newIssues(l.Problems)
 	b, bad := fileBytes(f, l)
@@ -369,8 +360,10 @@ func DetectCSV(f gen.File, req *gen.DetectRequest, l Limits) (gen.DetectResult, 
 		is.add(issue(IssueEncodingInvalid, "bytes not valid in "+cs.enc.Name()+" became U+FFFD"))
 	}
 	det := detectDialect(text, complete, delims)
-	res := gen.DetectResult{Valid: true, Problems: is.list, Encoding: gen.NewOptEncodingResult(cs.result()),
+	res := gen.DetectResult{
+		Valid: true, Problems: is.list, Encoding: gen.NewOptEncodingResult(cs.result()),
 		Dialect: gen.NewOptDialect(det.d.result(lineEnding(text))), Header: gen.NewOptBool(det.header),
-		Fields: gen.NewOptInt(det.fields), Confidence: gen.NewOptFloat64(det.confidence)}
+		Fields: gen.NewOptInt(det.fields), Confidence: gen.NewOptFloat64(det.confidence),
+	}
 	return res, nil
 }

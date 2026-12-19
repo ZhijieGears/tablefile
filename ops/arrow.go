@@ -21,15 +21,12 @@ import (
 // The Arrow IPC formats (https://arrow.apache.org/docs/format/Columnar.html#serialization-and-interprocess-communication-ipc)
 // through apache/arrow-go v18.9.0.
 
-// arrowMagic starts and ends the IPC file format.
 const arrowMagic = "ARROW1"
 
 // extensionName is the field metadata key of an Arrow extension type; arrow.uuid is the canonical UUID extension
 // (https://arrow.apache.org/docs/format/CanonicalExtensions.html#uuid).
 const extensionName = "ARROW:extension:name"
 
-// budgetAllocator gives Go memory up to the decoded_bytes limit; past it, it panics with errBudget, which the
-// reader recovers as a limit problem.
 type budgetAllocator struct {
 	left int64
 }
@@ -57,7 +54,6 @@ func (a *budgetAllocator) Reallocate(size int, b []byte) []byte {
 
 func (a *budgetAllocator) Free([]byte) {}
 
-// arrowField maps an Arrow field to the contract's Field; depth counts nesting.
 func arrowField(f arrow.Field, depth int, l Limits) (gen.Field, error) {
 	if depth > l.Depth {
 		return gen.Field{}, fmt.Errorf("nested deeper than the depth limit (%d)", l.Depth)
@@ -188,7 +184,7 @@ func arrowField(f arrow.Field, depth int, l Limits) (gen.Field, error) {
 }
 
 func arrowUnit(u arrow.TimeUnit) gen.TimeUnit {
-	switch u {
+	switch u { //nolint:exhaustive // the default is seconds (Arrow Schema.fbs TimeUnit)
 	case arrow.Millisecond:
 		return "ms"
 	case arrow.Microsecond:
@@ -199,7 +195,6 @@ func arrowUnit(u arrow.TimeUnit) gen.TimeUnit {
 	return "s"
 }
 
-// arrowValue gives the value at i of an array of the field.
 func arrowValue(a arrow.Array, i int, f *gen.Field) any {
 	if a.IsNull(i) {
 		return nil
@@ -313,11 +308,10 @@ func arrowValue(a arrow.Array, i int, f *gen.Field) any {
 	return nil
 }
 
-// arrowBatches reads an IPC file or stream: the schema and each record batch in turn, until each gives false.
 type arrowSource struct {
 	schema *arrow.Schema
 	next   func() (arrow.RecordBatch, error)
-	count  int64 // the rows of an IPC file, which its footer tells; -1 for a stream
+	count  int64
 	close  func()
 }
 
@@ -355,7 +349,6 @@ func openArrow(b []byte, mem memory.Allocator) (arrowSource, gen.TableFormat, er
 	return src, gen.TableFormatArrowStream, nil
 }
 
-// arrowType maps a Field to an Arrow type and its field metadata.
 func arrowType(f *gen.Field) (arrow.DataType, arrow.Metadata) {
 	var md arrow.Metadata
 	switch f.Type {
@@ -431,7 +424,7 @@ func arrowType(f *gen.Field) (arrow.DataType, arrow.Metadata) {
 	case TypeUnion:
 		codes := make([]arrow.UnionTypeCode, len(f.Fields))
 		for i := range codes {
-			codes[i] = arrow.UnionTypeCode(i) //nolint:gosec // at most 127 variants (checked by writeArrow)
+			codes[i] = arrow.UnionTypeCode(i)
 		}
 		return arrow.DenseUnionOf(arrowFields(f.Fields), codes), md
 	}
@@ -459,7 +452,6 @@ func arrowFields(fs []gen.Field) []arrow.Field {
 	return out
 }
 
-// appendArrow appends a value of the field to a builder; an error names what does not read as the type.
 func appendArrow(b array.Builder, f *gen.Field, v any) error {
 	if v == nil {
 		if !f.Nullable && f.Type != TypeNull {
@@ -481,17 +473,17 @@ func appendArrow(b array.Builder, f *gen.Field, v any) error {
 	case *array.Int8Builder:
 		var n int64
 		if n, err = parseIntText(s, 8); err == nil {
-			x.Append(int8(n))
+			x.Append(int8(n)) //nolint:gosec // parsed within the type's bits (strconv.ParseInt, ParseUint)
 		}
 	case *array.Int16Builder:
 		var n int64
 		if n, err = parseIntText(s, 16); err == nil {
-			x.Append(int16(n))
+			x.Append(int16(n)) //nolint:gosec // parsed within the type's bits (strconv.ParseInt, ParseUint)
 		}
 	case *array.Int32Builder:
 		var n int64
 		if n, err = parseIntText(s, 32); err == nil {
-			x.Append(int32(n))
+			x.Append(int32(n)) //nolint:gosec // parsed within the type's bits (strconv.ParseInt, ParseUint)
 		}
 	case *array.Int64Builder:
 		var n int64
@@ -501,17 +493,17 @@ func appendArrow(b array.Builder, f *gen.Field, v any) error {
 	case *array.Uint8Builder:
 		var n uint64
 		if n, err = parseUintText(s, 8); err == nil {
-			x.Append(uint8(n))
+			x.Append(uint8(n)) //nolint:gosec // parsed within the type's bits (strconv.ParseInt, ParseUint)
 		}
 	case *array.Uint16Builder:
 		var n uint64
 		if n, err = parseUintText(s, 16); err == nil {
-			x.Append(uint16(n))
+			x.Append(uint16(n)) //nolint:gosec // parsed within the type's bits (strconv.ParseInt, ParseUint)
 		}
 	case *array.Uint32Builder:
 		var n uint64
 		if n, err = parseUintText(s, 32); err == nil {
-			x.Append(uint32(n))
+			x.Append(uint32(n)) //nolint:gosec // parsed within the type's bits (strconv.ParseInt, ParseUint)
 		}
 	case *array.Uint64Builder:
 		var n uint64

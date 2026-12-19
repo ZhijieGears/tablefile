@@ -20,7 +20,6 @@ import (
 
 var errNotNullable = errors.New("null in a field that is not nullable")
 
-// window is a request's rows: the first data row (from 1) and how many, -1 for all.
 type window struct {
 	first, count int64
 }
@@ -32,12 +31,10 @@ func windowOf(w gen.OptWindow) window {
 	return window{first: w.Value.First.Or(1), count: w.Value.Count.Or(-1)}
 }
 
-// before says row (from 1) comes before the window; after that it is past it.
 func (w window) before(row int64) bool { return row < w.first }
 
 func (w window) after(row int64) bool { return w.count >= 0 && row >= w.first+w.count }
 
-// tableOut collects the rows of a window within the cells limit.
 type tableOut struct {
 	fields []gen.Field
 	rows   gen.Rows
@@ -48,7 +45,6 @@ type tableOut struct {
 	read   int64
 }
 
-// add appends a row; false when the window or the cells limit is full (more is then set).
 func (t *tableOut) room(row int64, w window) bool {
 	if w.after(row) {
 		t.more = true
@@ -77,12 +73,13 @@ func (t *tableOut) result(format gen.TableFormat) gen.ReadTableResult {
 	for i := range t.fields {
 		names[i] = t.fields[i].Name
 	}
-	return gen.ReadTableResult{Valid: true, Format: gen.NewOptTableFormat(format), Schema: t.fields,
+	return gen.ReadTableResult{
+		Valid: true, Format: gen.NewOptTableFormat(format), Schema: t.fields,
 		Table: gen.NewOptTable(gen.Table{Columns: names, Rows: t.rows}), More: gen.NewOptBool(t.more),
-		Records: gen.NewOptInt64(t.read)}
+		Records: gen.NewOptInt64(t.read),
+	}
 }
 
-// projection gives the indexes of the top-level columns asked for, in the request's order.
 func projection(names []string, asked []string, is *issues) []int {
 	if asked == nil {
 		out := make([]int, len(names))
@@ -109,7 +106,6 @@ func projection(names []string, asked []string, is *issues) []int {
 	return out
 }
 
-// tableFormat recognises a table file by its content (the magic numbers of each format's specification).
 func tableFormat(b []byte) (gen.TableFormat, bool) {
 	switch {
 	case len(b) >= 12 && string(b[:4]) == "PAR1" && string(b[len(b)-4:]) == "PAR1":
@@ -119,14 +115,11 @@ func tableFormat(b []byte) (gen.TableFormat, bool) {
 	case len(b) >= 4 && string(b[:4]) == avroMagic:
 		return gen.TableFormatAvro, true
 	case len(b) >= 8 && string(b[:4]) == "\xff\xff\xff\xff":
-		// The continuation marker that starts every encapsulated IPC message (Columnar.html, "Encapsulated
-		// message format").
 		return gen.TableFormatArrowStream, true
 	}
 	return "", false
 }
 
-// ReadTable is readTable for one file.
 func ReadTable(ctx context.Context, f gen.File, req *gen.ReadTableRequest, l Limits) (res gen.ReadTableResult, err error) {
 	is := newIssues(l.Problems)
 	b, bad := fileBytes(f, l)
@@ -138,8 +131,6 @@ func ReadTable(ctx context.Context, f gen.File, req *gen.ReadTableRequest, l Lim
 		return gen.ReadTableResult{Problems: []gen.Issue{issue(IssueNotTable, "")}}, nil
 	}
 	defer func() {
-		// The libraries panic on some malformed input (and the budget allocator past decoded_bytes): the file is
-		// what is wrong, not the request.
 		if r := recover(); r != nil {
 			code, detail := IssueMalformed, fmt.Sprint(r)
 			if _, ok := r.(budgetError); ok {
@@ -150,7 +141,7 @@ func ReadTable(ctx context.Context, f gen.File, req *gen.ReadTableRequest, l Lim
 	}()
 	t := &tableOut{l: l, is: is}
 	w := windowOf(req.Rows)
-	switch format {
+	switch format { //nolint:exhaustive // both Arrow IPC formats go to readArrow
 	case gen.TableFormatParquet:
 		res, err = readParquet(ctx, b, req, w, t)
 	case gen.TableFormatAvro:
@@ -178,7 +169,6 @@ func ReadTable(ctx context.Context, f gen.File, req *gen.ReadTableRequest, l Lim
 	return res, nil
 }
 
-// unsupported is a feature of a file the Gear does not read.
 type unsupported struct{ error }
 
 func readParquet(ctx context.Context, b []byte, req *gen.ReadTableRequest, w window, t *tableOut) (gen.ReadTableResult, error) {
@@ -297,7 +287,6 @@ func unsupportedIf(err error) error {
 	return unsupported{err}
 }
 
-// codecName gives the contract's name of a codec.
 func codecName(s string) string {
 	switch s {
 	case "UNCOMPRESSED", "null", "":
@@ -436,8 +425,8 @@ func readAvro(ctx context.Context, b []byte, req *gen.ReadTableRequest, w window
 			break
 		}
 		for i, k := range sel {
-			if record {
-				values[i] = v.(structVal)[k]
+			if sv, ok := v.(structVal); record && ok {
+				values[i] = sv[k]
 			} else {
 				values[i] = v
 			}
@@ -455,7 +444,6 @@ func readAvro(ctx context.Context, b []byte, req *gen.ReadTableRequest, w window
 	return res, nil
 }
 
-// checkValue checks a cell value against its field: nulls, shapes and every scalar's text.
 func checkValue(f *gen.Field, v any) error {
 	if v == nil {
 		if !f.Nullable && f.Type != TypeNull {
@@ -463,40 +451,37 @@ func checkValue(f *gen.Field, v any) error {
 		}
 		return nil
 	}
-	switch f.Type {
-	case TypeList:
-		for _, it := range v.([]any) {
-			if err := checkValue(f.Item, it); err != nil {
+	switch x := v.(type) {
+	case []any:
+		for _, it := range x {
+			var err error
+			if f.Type == TypeMap {
+				kv, _ := it.([2]any)
+				if err = checkValue(f.Key, kv[0]); err == nil {
+					err = checkValue(f.Value, kv[1])
+				}
+			} else {
+				err = checkValue(f.Item, it)
+			}
+			if err != nil {
 				return err
 			}
 		}
-	case TypeMap:
-		for _, it := range v.([]any) {
-			kv := it.([2]any)
-			if err := checkValue(f.Key, kv[0]); err != nil {
-				return err
-			}
-			if err := checkValue(f.Value, kv[1]); err != nil {
-				return err
-			}
-		}
-	case TypeStruct:
-		for i, c := range v.(structVal) {
+	case structVal:
+		for i, c := range x {
 			if err := checkValue(&f.Fields[i], c); err != nil {
 				return err
 			}
 		}
-	case TypeUnion:
-		u := v.(unionVal)
-		return checkValue(&f.Fields[u.variant], u.v)
-	default:
-		_, err := scalarText(f, v.(string))
+	case unionVal:
+		return checkValue(&f.Fields[x.variant], x.v)
+	case string:
+		_, err := scalarText(f, x)
 		return err
 	}
 	return nil
 }
 
-// WriteTable is writeTable.
 func WriteTable(ctx context.Context, req *gen.WriteTableRequest, l Limits) (gen.WriteResult, error) {
 	t := req.Table
 	if err := checkTable(t, l); err != nil {
@@ -547,7 +532,7 @@ func WriteTable(ctx context.Context, req *gen.WriteTableRequest, l Limits) (gen.
 	var err error
 	codec := req.Codec.Or(gen.WriteTableRequestCodecNone)
 	n := req.RowGroupRows.Or(1 << 20)
-	switch req.Format {
+	switch req.Format { //nolint:exhaustive // both Arrow IPC formats go to writeArrow
 	case gen.TableFormatParquet:
 		err = writeParquet(&buf, req, rows, codec, n)
 	case gen.TableFormatAvro:
@@ -565,8 +550,10 @@ func WriteTable(ctx context.Context, req *gen.WriteTableRequest, l Limits) (gen.
 	if int64(buf.Len()) > l.FileBytes {
 		return gen.WriteResult{Problems: []gen.Issue{issue(IssueLimit, fmt.Sprintf("file_bytes (%d): the file would be larger", l.FileBytes))}}, nil
 	}
-	return gen.WriteResult{Valid: true, Problems: []gen.Issue{}, File: gen.NewOptString(base64.StdEncoding.EncodeToString(buf.Bytes())),
-		Bytes: gen.NewOptInt64(int64(buf.Len()))}, nil
+	return gen.WriteResult{
+		Valid: true, Problems: []gen.Issue{}, File: gen.NewOptString(base64.StdEncoding.EncodeToString(buf.Bytes())),
+		Bytes: gen.NewOptInt64(int64(buf.Len())),
+	}, nil
 }
 
 func writeParquet(w io.Writer, req *gen.WriteTableRequest, rows [][]any, codec gen.WriteTableRequestCodec, n int64) error {
@@ -586,8 +573,10 @@ func writeParquet(w io.Writer, req *gen.WriteTableRequest, rows [][]any, codec g
 		g.nodes = append(g.nodes, node)
 		plans[i] = newPlan(&req.Schema[i], 0, 0, &next)
 	}
-	opts := []parquet.WriterOption{parquet.NewSchema("schema", g), parquet.Compression(c), parquet.MaxRowsPerRowGroup(n),
-		parquet.CreatedBy("tablefile", "0.1.0", "")}
+	opts := []parquet.WriterOption{
+		parquet.NewSchema("schema", g), parquet.Compression(c), parquet.MaxRowsPerRowGroup(n),
+		parquet.CreatedBy("tablefile", "0.1.0", ""),
+	}
 	for _, kv := range req.Metadata {
 		opts = append(opts, parquet.KeyValueMetadata(kv.Key, kv.Value))
 	}
@@ -634,7 +623,7 @@ func writeArrow(w io.Writer, req *gen.WriteTableRequest, rows [][]any, codec gen
 	md := arrow.NewMetadata(keys, vals)
 	schema := arrow.NewSchema(arrowFields(req.Schema), &md)
 	opts := []ipc.Option{ipc.WithSchema(schema)}
-	switch codec {
+	switch codec { //nolint:exhaustive // writeArrow refuses the codecs Arrow IPC has not (Arrow Message.fbs BodyCompression)
 	case gen.WriteTableRequestCodecNone:
 	case gen.WriteTableRequestCodecLz4:
 		opts = append(opts, ipc.WithLZ4())
@@ -684,7 +673,6 @@ func writeArrow(w io.Writer, req *gen.WriteTableRequest, rows [][]any, codec gen
 	return closeW()
 }
 
-// arrowWritable checks the types Arrow's union codes can hold: at most 127 variants (Schema.fbs, Union typeIds).
 func arrowWritable(f *gen.Field) error {
 	if f.Type == TypeUnion && len(f.Fields) > 127 {
 		return badRequest("schema: %q: an Arrow union has at most 127 variants", f.Name)

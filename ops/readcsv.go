@@ -15,7 +15,6 @@ import (
 	"github.com/ZhijieGears/tablefile/gen"
 )
 
-// fileCharset is the charset a file is read in and how it was found.
 type fileCharset struct {
 	enc          charset.Encoding
 	bom          int
@@ -33,7 +32,6 @@ func (c fileCharset) result() gen.EncodingResult {
 	return r
 }
 
-// declaredCharset reads a request's encoding label; 0 when absent.
 func declaredCharset(label gen.OptEncoding) (charset.Encoding, error) {
 	if !label.Set {
 		return 0, nil
@@ -45,7 +43,6 @@ func declaredCharset(label gen.OptEncoding) (charset.Encoding, error) {
 	return e, nil
 }
 
-// sample is the start of the text after any byte order mark, within sample_bytes; complete when it is all of it.
 func sample(b []byte, bom int, l Limits) ([]byte, bool) {
 	b = b[bom:]
 	if len(b) > l.SampleBytes {
@@ -54,8 +51,6 @@ func sample(b []byte, bom int, l Limits) ([]byte, bool) {
 	return b, true
 }
 
-// resolveCharset finds the charset of a file: its byte order mark, else the declared one (read as UTF-8 when the
-// bytes are UTF-8, gearkit charset.Mislabeled), else detected.
 func resolveCharset(b []byte, declared charset.Encoding, l Limits, is *issues) fileCharset {
 	if e, n := charset.Sniff(b); e != 0 {
 		return fileCharset{enc: e, bom: n, source: "bom"}
@@ -71,7 +66,6 @@ func resolveCharset(b []byte, declared charset.Encoding, l Limits, is *issues) f
 	return detectCharset(s, complete)
 }
 
-// decodeSample gives the sample as UTF-8 text.
 func decodeSample(s []byte, enc charset.Encoding) string {
 	if enc == charset.UTF8 && utf8.Valid(s) {
 		return string(s)
@@ -90,7 +84,6 @@ func asciiByte(field, s string) (byte, error) {
 	return s[0], nil
 }
 
-// requestDialect applies the dialect given in a request over a detected or default one.
 func requestDialect(base dialect, d gen.OptDialect) (dialect, error) {
 	if !d.Set {
 		return base, nil
@@ -130,8 +123,10 @@ func requestDialect(base dialect, d gen.OptDialect) (dialect, error) {
 }
 
 func (d dialect) result(lineEnding string) gen.Dialect {
-	out := gen.Dialect{Delimiter: gen.NewOptString(string(d.delim)), Quote: gen.NewOptString(""),
-		Escape: gen.NewOptString(""), Comment: gen.NewOptString("")}
+	out := gen.Dialect{
+		Delimiter: gen.NewOptString(string(d.delim)), Quote: gen.NewOptString(""),
+		Escape: gen.NewOptString(""), Comment: gen.NewOptString(""),
+	}
 	if d.quoting {
 		out.Quote = gen.NewOptString(string(d.quote))
 	}
@@ -147,7 +142,6 @@ func (d dialect) result(lineEnding string) gen.Dialect {
 	return out
 }
 
-// lineEnding is the first line ending of the text: crlf, lf or cr; "" when it has none.
 func lineEnding(text string) string {
 	i := strings.IndexAny(text, "\r\n")
 	switch {
@@ -161,7 +155,6 @@ func lineEnding(text string) string {
 	return "cr"
 }
 
-// multiByte gives the charset whose characters the scanner steps over, 0 when bytes above 0x7F stand alone.
 func multiByte(e charset.Encoding) charset.Encoding {
 	switch e { //nolint:exhaustive // the multi-byte ASCII-compatible charsets of gearkit charset
 	case charset.GBK, charset.GB18030, charset.Big5, charset.ShiftJIS, charset.EUCJP, charset.EUCKR:
@@ -170,8 +163,6 @@ func multiByte(e charset.Encoding) charset.Encoding {
 	return 0
 }
 
-// textReader gives the stream the scanner reads: the raw bytes for ASCII-compatible charsets (offsets exact), the
-// text decoded to UTF-8 for the others.
 func textReader(b []byte, c fileCharset, from int64) (io.Reader, charset.Encoding, bool) {
 	if c.enc.ASCIICompatible() {
 		return bytes.NewReader(b[from:]), multiByte(c.enc), true
@@ -179,7 +170,6 @@ func textReader(b []byte, c fileCharset, from int64) (io.Reader, charset.Encodin
 	return transform.NewReader(bytes.NewReader(b[c.bom:]), c.enc.NewDecoder()), 0, false
 }
 
-// fieldDecoder turns raw fields into text in the file's charset.
 type fieldDecoder struct {
 	enc     charset.Encoding
 	dec     transform.Transformer
@@ -210,7 +200,6 @@ func (d *fieldDecoder) text(b []byte) string {
 	}
 	dec := d.dec
 	if dec == nil {
-		// UTF-8, or a charset decoded before parsing (whose text is UTF-8 now).
 		if utf8.Valid(b) {
 			return string(b)
 		}
@@ -235,7 +224,6 @@ func (d *fieldDecoder) checked(in, out []byte) string {
 	return string(out)
 }
 
-// csvColumn is a column's type in readCsv.
 type csvColumn struct {
 	typ              gen.FieldType
 	precision, scale int
@@ -258,8 +246,10 @@ func (c csvColumn) field(name string) gen.Field {
 }
 
 func csvColumnOf(c gen.CsvColumn) (csvColumn, error) {
-	out := csvColumn{typ: c.Type, precision: c.Precision.Or(38), scale: c.Scale.Or(0), unit: string(c.Unit.Or("us")),
-		zone: c.Timezone.Or("")}
+	out := csvColumn{
+		typ: c.Type, precision: c.Precision.Or(38), scale: c.Scale.Or(0), unit: string(c.Unit.Or("us")),
+		zone: c.Timezone.Or(""),
+	}
 	switch c.Type {
 	case TypeBoolean, TypeInt8, TypeInt16, TypeInt32, TypeInt64, TypeUint8, TypeUint16, TypeUint32, TypeUint64,
 		TypeFloat32, TypeFloat64, TypeString, TypeDate:
@@ -281,7 +271,6 @@ func csvColumnOf(c gen.CsvColumn) (csvColumn, error) {
 	return out, nil
 }
 
-// numbers are the separators of number cells.
 type numbers struct {
 	decimal, grouping byte
 }
@@ -296,7 +285,6 @@ func (n numbers) clean(s string) string {
 	return strings.TrimSpace(s)
 }
 
-// read gives the canonical text of a cell as the column's type; false when it does not read as it.
 func (c csvColumn) read(s string, n numbers) (string, bool) {
 	switch c.typ {
 	case TypeString:
@@ -345,7 +333,6 @@ func (c csvColumn) read(s string, n numbers) (string, bool) {
 	return "", false
 }
 
-// readFloat reads a decimal number or NaN, Infinity, -Infinity (inf and nan in any case too) as a float of bits.
 func readFloat(s string, bits int) (string, bool) {
 	switch strings.ToLower(s) {
 	case "nan":
@@ -365,8 +352,6 @@ func readFloat(s string, bits int) (string, bool) {
 	return formatFloat(f, bits), true
 }
 
-// readTimestamp reads a timestamp text as units since the epoch: in UTC for a zoned column (local times read in
-// the zone), else the local time (an offset is not read).
 func readTimestamp(s, unit, zone string) (int64, bool) {
 	v, offset, hasOffset, ok := parseTimestamp(s, unit)
 	if !ok {
@@ -397,7 +382,6 @@ func intBits(t gen.FieldType) int {
 	return 64
 }
 
-// header makes column names distinct and not empty, reporting each it renames.
 func header(names []string, is *issues) []string {
 	out := make([]string, len(names))
 	taken := make(map[string]bool, len(names))
@@ -422,7 +406,6 @@ func header(names []string, is *issues) []string {
 	return out
 }
 
-// ReadCSV is readCsv for one file.
 func ReadCSV(ctx context.Context, f gen.File, req *gen.ReadCsvRequest, l Limits) (gen.ReadCsvResult, error) {
 	is := newIssues(l.Problems)
 	b, bad := fileBytes(f, l)
@@ -478,9 +461,11 @@ func (r *csvReading) scanner(offset, line, record int64) *csvScanner {
 }
 
 func (r *csvReading) run() (gen.ReadCsvResult, error) {
-	res := gen.ReadCsvResult{Valid: true, Encoding: gen.NewOptEncodingResult(r.cs.result()),
+	res := gen.ReadCsvResult{
+		Valid: true, Encoding: gen.NewOptEncodingResult(r.cs.result()),
 		Dialect: gen.NewOptDialect(r.d.result(lineEnding(decodeSample(r.b[r.cs.bom:min(len(r.b), r.cs.bom+4096)], r.cs.enc)))),
-		Header:  gen.NewOptBool(r.header)}
+		Header:  gen.NewOptBool(r.header),
+	}
 	dec := newFieldDecoder(r.cs)
 	var names []string
 	expected := -1
@@ -606,7 +591,6 @@ func (c csvColumns) of(i int) csvColumn {
 	return csvColumn{typ: TypeString}
 }
 
-// columns places the request's column types by name (or by position when none has a name).
 func (r *csvReading) columns(names []string) (csvColumns, error) {
 	if len(r.req.Columns) == 0 {
 		return nil, nil
@@ -687,7 +671,6 @@ func (r *csvReading) recordIssue(code gen.IssueCode, s *csvScanner, row int64, d
 	return p
 }
 
-// scanProblems lists the problems the scanner found in the current record (row nil for the header).
 func (r *csvReading) scanProblems(s *csvScanner, row *int64) {
 	for _, sp := range s.rec.problems {
 		p := issue(sp.code, sp.detail)

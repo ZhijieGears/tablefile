@@ -91,7 +91,6 @@ def unit_of(t):
 
 
 def field_of(f):
-    # The contract's Field for an Arrow field.
     t = f.type
     out = {"name": f.name, "type": None, "nullable": f.nullable}
     if pa.types.is_dictionary(t):
@@ -140,7 +139,6 @@ def field_of(f):
 
 
 def value_of(f, v):
-    # The cell value of a Python value pyarrow gives (as_py): a canonical text, or lists and dicts for nesting.
     if v is None:
         return None
     t = f["type"]
@@ -160,7 +158,7 @@ def value_of(f, v):
     if t == "date":
         return v.isoformat()
     if t == "time":
-        return v  # replaced by the raw values below
+        return v
     if t == "list":
         return [value_of(f["item"], x) for x in v]
     if t == "map":
@@ -171,7 +169,6 @@ def value_of(f, v):
 
 
 def raw_value(f, arr, i):
-    # Times and timestamps from the integers Arrow stores, not from Python's datetime (which stops at microseconds).
     t = f["type"]
     if t == "time":
         width = pa.int32() if pa.types.is_time32(arr.type) else pa.int64()
@@ -217,7 +214,6 @@ def sha(path):
 
 
 def avro_field(name, s, named):
-    # The contract's Field for an Avro schema as fastavro parses it.
     nullable = False
     if isinstance(s, list):
         rest = [b for b in s if b != "null"]
@@ -283,7 +279,6 @@ def avro_any(name, s):
 
 
 def avro_cell(fi, v):
-    # The written schema's cells (tests/make/tables.go writtenSchema) from fastavro's Python values.
     name, s = fi
     if v is None:
         return None

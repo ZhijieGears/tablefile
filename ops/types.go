@@ -34,7 +34,6 @@ const (
 	TypeUnion       gen.FieldType = "union"
 )
 
-// FieldTypes are every type above, for the test that holds them to the contract.
 var FieldTypes = [...]gen.FieldType{
 	TypeNull, TypeBoolean, TypeInt8, TypeInt16, TypeInt32, TypeInt64, TypeUint8, TypeUint16, TypeUint32, TypeUint64,
 	TypeFloat16, TypeFloat32, TypeFloat64, TypeDecimal, TypeString, TypeBinary, TypeFixedBinary, TypeDate, TypeTime,

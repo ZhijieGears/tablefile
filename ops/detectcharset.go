@@ -11,7 +11,6 @@ import (
 	"golang.org/x/text/transform"
 )
 
-// script is what an encoding's text is written in, for scoring a decoding.
 type script uint8
 
 const (
@@ -46,7 +45,6 @@ const (
 	viet     = "ăâđêôơưĂÂĐÊÔƠƯ"
 )
 
-// legacies is in tie order: the most used charset of each script first.
 var legacies = [...]legacy{
 	{charset.Windows1252, scriptLatin, western},
 	{charset.GBK, scriptHans, ""},
@@ -145,7 +143,6 @@ func containsName(list []string, n string) bool {
 	return false
 }
 
-// trimPartialUTF8 cuts a UTF-8 sequence the end of a sample cut short.
 func trimPartialUTF8(b []byte) []byte {
 	for i := 1; i <= 3 && i <= len(b); i++ {
 		if c := b[len(b)-i]; c >= 0xC0 {
@@ -203,12 +200,8 @@ func hasFourByteGB(s []byte) bool {
 	return false
 }
 
-// common punctuation and symbols of Latin, Cyrillic and Greek text, neither for nor against a decoding.
 const neutral = "€«»‘’‚“”„–—…•°·\u00a0§¿¡ºª×÷‹›†‡™"
 
-// scoreDecoding scores s decoded in a charset, per byte above 0x7F: letters of the charset's script add (more for
-// the letters its languages use most), symbols that rarely occur in text and letters of other scripts subtract, and
-// bytes that are not valid in it subtract most.
 func scoreDecoding(s []byte, c legacy, complete bool) float64 {
 	text, _, err := transform.Bytes(c.enc.NewDecoder(), s)
 	if err != nil {
@@ -216,7 +209,6 @@ func scoreDecoding(s []byte, c legacy, complete bool) float64 {
 	}
 	t := string(text)
 	if !complete {
-		// The sample may end inside a character: its last U+FFFD is not held against the charset.
 		t = strings.TrimSuffix(t, "\uFFFD")
 	}
 	high := 0
@@ -236,12 +228,9 @@ func scoreDecoding(s []byte, c legacy, complete bool) float64 {
 		if wordOther >= 2 && wordOther > 2*wordASCII && c.script == scriptLatin {
 			score -= 1.5 * float64(wordOther)
 		}
-		// A word of Latin letters with letters of another alphabet in it is a wrong decoding.
 		if wordASCII > 0 && wordForeign > 0 {
 			score -= 3 * float64(wordForeign)
 		}
-		// Words of the alphabets are written lower case after their first letter; a decoding in the wrong charset
-		// scatters capitals through them.
 		score -= 2 * float64(wordInnerUpper)
 		wordASCII, wordOther, wordInnerUpper, wordForeign = 0, 0, 0, 0
 	}
@@ -290,19 +279,19 @@ func scoreDecoding(s []byte, c legacy, complete bool) float64 {
 		prev = r
 	}
 	endWord()
-	// About two letters in five of Russian, Ukrainian and Bulgarian text are vowels; a decoding in another
-	// Cyrillic charset mixes them at random, with far fewer.
+	// About two letters in five of Russian, Ukrainian and Bulgarian text are vowels (Wikipedia, "Russian
+	// alphabet", letter frequencies); a decoding in another Cyrillic charset mixes them at random, with far fewer.
 	if c.script == scriptCyrillic && letters >= 8 && float64(vowels) < 0.25*float64(letters) {
 		score -= 1.5 * float64(letters)
 	}
 	if cjkRun > 0 {
 		cjkRuns++
 	}
-	// Chinese and Japanese are written without spaces between words, Korean with them: many CJK runs parted by
+	// Chinese and Japanese are written without spaces between words, Korean with them (Wikipedia, "Word divider"): many CJK runs parted by
 	// spaces speak against the first two, long unspaced runs against Korean.
 	if cjkRuns > 4 {
 		ratio := float64(spacedCJK) / float64(cjkRuns)
-		switch c.script {
+		switch c.script { //nolint:exhaustive // the alphabets score Han characters below
 		case scriptHans, scriptHant, scriptJapanese:
 			if ratio > 0.3 {
 				score -= ratio * float64(high) / 2
@@ -321,7 +310,7 @@ func isCJK(r rune) bool {
 		unicode.Is(unicode.Katakana, r)
 }
 
-// hanTiers gives a Han character's tiers in ops/han.go: simplified, traditional, Jōyō.
+// hanTiers gives a Han character's tiers from internal/genhan/unihan.txt: simplified, traditional, Jōyō.
 func hanTiers(r rune) (int, int, bool) {
 	lo, hi := 0, len(hanTable)/4-1
 	for lo <= hi {
@@ -351,7 +340,7 @@ func scoreRune(r rune, c legacy) float64 {
 		return 0
 	case unicode.Is(unicode.Han, r):
 		hans, hant, joyo := hanTiers(r)
-		switch c.script {
+		switch c.script { //nolint:exhaustive // the alphabets score kana below
 		case scriptHans:
 			return hanScore(hans)
 		case scriptHant:
@@ -366,14 +355,14 @@ func scoreRune(r rune, c legacy) float64 {
 		}
 		return -3
 	case r >= 0xFF61 && r <= 0xFF9F:
-		// Half-width katakana: legacy Japanese systems write them, but every byte 0xA1 to 0xDF is one in
-		// Shift_JIS, so they count little.
+		// Half-width katakana (JIS X 0201): legacy Japanese systems write them, but every byte 0xA1 to 0xDF is one
+		// in Shift_JIS, so they count little.
 		if c.script == scriptJapanese {
 			return 0.5
 		}
 		return -1
 	case unicode.Is(unicode.Hiragana, r) || unicode.Is(unicode.Katakana, r):
-		switch c.script {
+		switch c.script { //nolint:exhaustive // CJK punctuation counts against the alphabets below
 		case scriptJapanese:
 			return 4
 		case scriptHans, scriptHant, scriptKorean:
@@ -395,7 +384,6 @@ func scoreRune(r rune, c legacy) float64 {
 			return -2
 		}
 		if strings.ContainsRune(c.typical, r) || c.script == scriptHebrew || c.script == scriptArabic || c.script == scriptThai {
-			// The alphabets of only one charset family count as much as the most used letters of the others.
 			return 1.5
 		}
 		return 1
@@ -403,7 +391,7 @@ func scoreRune(r rune, c legacy) float64 {
 	return -1
 }
 
-// hanScore scores a Han character by its tier in ops/han.go: a decoding that is not the text's charset gives the
+// hanScore scores a Han character by its tier (internal/genhan/unihan.txt): a decoding that is not the text's charset gives the
 // most frequent characters rarely and characters outside the lists often.
 func hanScore(tier int) float64 {
 	switch tier {
@@ -418,7 +406,7 @@ func hanScore(tier int) float64 {
 }
 
 func inScript(r rune, s script) bool {
-	switch s {
+	switch s { //nolint:exhaustive // the CJK scripts have no alphabet letters
 	case scriptLatin:
 		return unicode.Is(unicode.Latin, r) || unicode.Is(unicode.Mn, r)
 	case scriptCyrillic:

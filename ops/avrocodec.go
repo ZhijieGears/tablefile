@@ -29,11 +29,10 @@ import (
 
 var errAvro = errors.New("malformed Avro data")
 
-// avroReader reads binary-encoded values from a block.
 type avroReader struct {
 	b     []byte
 	i     int
-	limit int // the most bytes one string, bytes or count may claim
+	limit int
 }
 
 func (r *avroReader) long() (int64, error) {
@@ -42,7 +41,7 @@ func (r *avroReader) long() (int64, error) {
 		return 0, errAvro
 	}
 	r.i += n
-	return int64(v>>1) ^ -int64(v&1), nil //nolint:gosec // zig-zag decoding of a 64-bit value (section "Primitive Types")
+	return int64(v>>1) ^ -int64(v&1), nil
 }
 
 func (r *avroReader) bytes() ([]byte, error) {
@@ -64,8 +63,6 @@ func (r *avroReader) fixed(n int) ([]byte, error) {
 	return out, nil
 }
 
-// blocks calls each for every item of an array or map: blocks of a count (negative: followed by a byte size), until
-// a count of 0.
 func (r *avroReader) blocks(each func() error) error {
 	for {
 		n, err := r.long()
@@ -82,7 +79,6 @@ func (r *avroReader) blocks(each func() error) error {
 			}
 		}
 		if n > int64(len(r.b)-r.i) {
-			// Every item takes at least a byte but for nulls; more items than bytes left is a lie.
 			return errAvro
 		}
 		for range n {
@@ -93,7 +89,6 @@ func (r *avroReader) blocks(each func() error) error {
 	}
 }
 
-// decode reads a value of the node as a cell value.
 func (a *anode) decode(r *avroReader) (any, error) {
 	if a.inner != nil {
 		k, err := r.long()
@@ -217,7 +212,6 @@ func (a *anode) decode(r *avroReader) (any, error) {
 	return nil, errAvro
 }
 
-// encode appends a cell value of the node in the binary encoding; the value has passed checkValue.
 func (a *anode) encode(b []byte, v any) ([]byte, error) {
 	if a.inner != nil {
 		if v == nil {
@@ -332,7 +326,7 @@ func (a *anode) encode(b []byte, v any) ([]byte, error) {
 				return nil, errText
 			}
 			raw = binary.LittleEndian.AppendUint32(binary.LittleEndian.AppendUint32(binary.LittleEndian.AppendUint32(nil,
-				uint32(m)), uint32(d)), uint32(ms)) //nolint:gosec // checked against 2^32 above
+				uint32(m)), uint32(d)), uint32(ms))
 		case TypeUUID:
 			raw, err = parseUUIDText(s)
 		case TypeFixedBinary:
@@ -351,11 +345,10 @@ func (a *anode) encode(b []byte, v any) ([]byte, error) {
 	return nil, errText
 }
 
-// minimalTwos writes u in as few big-endian two's complement bytes as hold it (the decimal of bytes).
 func minimalTwos(u *big.Int) []byte {
 	n := 1
 	for {
-		lim := new(big.Int).Lsh(big.NewInt(1), uint(8*n-1)) //nolint:gosec // n stays small: the bytes of a decimal
+		lim := new(big.Int).Lsh(big.NewInt(1), uint(8*n-1))
 		if u.Cmp(lim) < 0 && u.Cmp(new(big.Int).Neg(lim)) >= 0 {
 			return twosBytes(u, n)
 		}
@@ -371,18 +364,17 @@ func appendBytes(b, v []byte) []byte {
 	return append(appendLong(b, int64(len(v))), v...)
 }
 
-// ocfFile is an object container file being read: its metadata, schema and blocks.
 type ocfFile struct {
-	r     avroReader
-	meta  map[string][]byte
-	keys  []string // the metadata keys in file order
-	sync  []byte
-	codec string
-	root  *anode
-	block avroReader
-	left  int64 // the values left in the current block
-	l     Limits
-	zr    *zstd.Decoder
+	r      avroReader
+	meta   map[string][]byte
+	keys   []string
+	sync   []byte
+	codec  string
+	root   *anode
+	block  avroReader
+	left   int64
+	l      Limits
+	zr     *zstd.Decoder
 	blocks int
 }
 
@@ -425,7 +417,6 @@ func openOCF(b []byte, l Limits) (*ocfFile, error) {
 	return f, nil
 }
 
-// next gives the next value, nil at the end of the file.
 func (f *ocfFile) next(budget *int64) (any, bool, error) {
 	for f.left == 0 {
 		if f.r.i == len(f.r.b) {
@@ -457,7 +448,6 @@ func (f *ocfFile) next(budget *int64) (any, bool, error) {
 	return v, true, err
 }
 
-// decompress inflates a block within the decoded_bytes budget: a block that would exceed it is not inflated further.
 func (f *ocfFile) decompress(data []byte, budget *int64) ([]byte, error) {
 	var r io.Reader
 	switch f.codec {
@@ -472,7 +462,8 @@ func (f *ocfFile) decompress(data []byte, budget *int64) ([]byte, error) {
 	case "bzip2":
 		r = bzip2.NewReader(bytes.NewReader(data))
 	case "snappy":
-		// The snappy block and the CRC-32 (big-endian) of the uncompressed data (section "Required Codecs").
+		// The snappy block and the CRC-32 (big-endian) of the uncompressed data (Avro 1.12 specification, section
+		// "Required Codecs").
 		if len(data) < 4 {
 			return nil, errAvro
 		}
@@ -518,7 +509,6 @@ func (f *ocfFile) close() {
 	}
 }
 
-// writeOCF writes an object container file: rows of cell values, n values a block.
 func writeOCF(w io.Writer, fs []gen.Field, rows [][]any, codec gen.WriteTableRequestCodec, n int64, meta []gen.KeyValue) error {
 	js, err := avroSchemaJSON(fs)
 	if err != nil {
@@ -532,12 +522,13 @@ func writeOCF(w io.Writer, fs []gen.Field, rows [][]any, codec gen.WriteTableReq
 	if err != nil {
 		return err
 	}
-	name := map[gen.WriteTableRequestCodec]string{gen.WriteTableRequestCodecNone: "null", gen.WriteTableRequestCodecDeflate: "deflate",
-		gen.WriteTableRequestCodecSnappy: "snappy", gen.WriteTableRequestCodecZstd: "zstandard"}[codec]
+	name := map[gen.WriteTableRequestCodec]string{
+		gen.WriteTableRequestCodecNone: "null", gen.WriteTableRequestCodecDeflate: "deflate",
+		gen.WriteTableRequestCodecSnappy: "snappy", gen.WriteTableRequestCodecZstd: "zstandard",
+	}[codec]
 	if name == "" {
 		return badRequest("codec: Avro writes none, deflate, snappy or zstd")
 	}
-	// The sync marker is a hash of the schema, not random, so that the same table makes the same file.
 	sum := sha256.Sum256([]byte(js))
 	sync := sum[:16]
 	h := []byte(avroMagic)
@@ -565,7 +556,7 @@ func writeOCF(w io.Writer, fs []gen.Field, rows [][]any, codec gen.WriteTableReq
 	}
 	flush := func(block []byte, count int64) error {
 		data := block
-		switch codec {
+		switch codec { //nolint:exhaustive // none is the block as it is
 		case gen.WriteTableRequestCodecDeflate:
 			var buf bytes.Buffer
 			fw, _ := flate.NewWriter(&buf, flate.DefaultCompression)

@@ -18,17 +18,15 @@ import (
 
 const avroMagic = "Obj\x01"
 
-// anode is an Avro schema node with the field it maps to.
 type anode struct {
 	node     *avro.SchemaNode
 	field    gen.Field
-	nullable int // the index of the null branch of a ["null", T] union, -1 otherwise
+	nullable int
 	inner    *anode
-	children []*anode // record fields, union branches; the items of an array, the values of a map
-	names    []string // a union's branch names as twmb/avro tags them
+	children []*anode
+	names    []string
 }
 
-// avroField maps an Avro schema to a field.
 func avroField(n *avro.SchemaNode, name string, depth int, l Limits) (*anode, error) {
 	if depth > l.Depth {
 		return nil, fmt.Errorf("nested deeper than the depth limit (%d)", l.Depth)
@@ -161,7 +159,6 @@ func logicalUnit(lt string) string {
 	return "us"
 }
 
-// branchName is the name twmb/avro tags a union branch with: the full name of a named type, else the type.
 func branchName(b *avro.SchemaNode) string {
 	switch b.Type {
 	case "record", "enum", "fixed":
@@ -173,8 +170,6 @@ func branchName(b *avro.SchemaNode) string {
 	return b.Type
 }
 
-// avroSchema writes the Avro schema of the fields, as a record named row; nested records, enums and fixed types get
-// names from their path so that they are unique.
 type avroNamer struct{ used map[string]bool }
 
 func (n *avroNamer) name(base string) string {
@@ -186,7 +181,6 @@ func (n *avroNamer) name(base string) string {
 	return name
 }
 
-// avroName makes a name of the specification's form [A-Za-z_][A-Za-z0-9_]* (section "Names").
 func avroName(s string) string {
 	var b strings.Builder
 	for i, r := range s {

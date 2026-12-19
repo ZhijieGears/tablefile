@@ -13,7 +13,6 @@ import (
 	"github.com/ZhijieGears/tablefile/gen"
 )
 
-// csvWriter writes records in a dialect; its output is UTF-8, encoded per cell when the charset is another.
 type csvWriter struct {
 	out     bytes.Buffer
 	d       dialect
@@ -38,10 +37,9 @@ func (w *csvWriter) needsQuotes(s string) bool {
 	return s[0] == ' ' || s[len(s)-1] == ' ' || w.d.commenting && s[0] == w.d.comment
 }
 
-// field writes one field; false when it needs quotes the quoting does not allow.
 func (w *csvWriter) field(s string) bool {
 	quote := false
-	switch w.quoting {
+	switch w.quoting { //nolint:exhaustive // minimal is the default
 	case gen.WriteCsvRequestQuotingAll:
 		quote = true
 	case gen.WriteCsvRequestQuotingText:
@@ -80,7 +78,6 @@ func formulaStart(s string) bool {
 	return s != "" && strings.ContainsRune("=+-@\t\r", rune(s[0]))
 }
 
-// WriteCSV is writeCsv.
 func WriteCSV(ctx context.Context, req *gen.WriteCsvRequest, l Limits) (gen.WriteResult, error) {
 	d, err := requestDialect(dialect{delim: ',', quote: '"', quoting: true}, req.Dialect)
 	if err != nil {
@@ -100,7 +97,7 @@ func WriteCSV(ctx context.Context, req *gen.WriteCsvRequest, l Limits) (gen.Writ
 	if enc != charset.UTF8 {
 		w.enc = encoder
 	}
-	switch req.Dialect.Value.LineEnding.Or(gen.DialectLineEndingCrlf) {
+	switch req.Dialect.Value.LineEnding.Or(gen.DialectLineEndingCrlf) { //nolint:exhaustive // CRLF is the default ([RFC 4180] section 2)
 	case gen.DialectLineEndingLf:
 		w.eol = "\n"
 	case gen.DialectLineEndingCr:
@@ -174,11 +171,12 @@ func WriteCSV(ctx context.Context, req *gen.WriteCsvRequest, l Limits) (gen.Writ
 	if is.count > 0 {
 		return gen.WriteResult{Problems: is.list}, nil
 	}
-	return gen.WriteResult{Valid: true, Problems: []gen.Issue{}, File: gen.NewOptString(base64.StdEncoding.EncodeToString(file.Bytes())),
-		Bytes: gen.NewOptInt64(int64(file.Len()))}, nil
+	return gen.WriteResult{
+		Valid: true, Problems: []gen.Issue{}, File: gen.NewOptString(base64.StdEncoding.EncodeToString(file.Bytes())),
+		Bytes: gen.NewOptInt64(int64(file.Len())),
+	}, nil
 }
 
-// unencodable names the first character of s the charset cannot write.
 func unencodable(s string, e *encoding.Encoder, enc charset.Encoding) string {
 	for _, r := range s {
 		if _, err := e.String(string(r)); err != nil {
@@ -188,7 +186,6 @@ func unencodable(s string, e *encoding.Encoder, enc charset.Encoding) string {
 	return enc.Name() + " cannot write the row"
 }
 
-// checkTable checks a request's table: distinct column names, rows as long as the columns, within the cells limit.
 func checkTable(t gen.Table, l Limits) error {
 	seen := make(map[string]bool, len(t.Columns))
 	for _, c := range t.Columns {

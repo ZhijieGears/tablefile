@@ -18,7 +18,6 @@ import (
 	"strings"
 )
 
-// Tiers by rank in kHanyuPinlu: 3 for the 300 most frequent characters, 2 to rank 1200, 1 for the rest.
 const (
 	top    = 300
 	common = 1200

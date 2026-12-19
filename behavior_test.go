@@ -10,6 +10,7 @@ import (
 	"io"
 	"net/http"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"runtime"
 	"slices"
@@ -66,7 +67,6 @@ func TestExtensibleEnumsMatchTheContract(t *testing.T) {
 	}
 }
 
-// writtenFiles are the files the write-table cases produce, by the sha256 of each.
 func writtenFiles(t *testing.T) map[string][]byte {
 	t.Helper()
 	g := newGear(t, "")
@@ -117,7 +117,9 @@ func TestReferenceReadsWrittenFiles(t *testing.T) {
 		t.Fatal(err)
 	}
 	f := readCases(t, filepath.Join("tests", "cases", "write-table.json"))
-	want := f.Cases[0]["request"].(map[string]any)["table"].(map[string]any)["rows"].([]any)
+	req, _ := f.Cases[0]["request"].(map[string]any)
+	table, _ := req["table"].(map[string]any)
+	want, _ := table["rows"].([]any)
 	for name := range files {
 		got, ok := ref.Files[name]
 		if !ok {
@@ -148,7 +150,6 @@ func TestReferenceReadsWrittenFiles(t *testing.T) {
 	}
 }
 
-// Writing a table and reading it back gives it, in every format (the readers and writers agree).
 func TestRoundTrip(t *testing.T) {
 	g := newGear(t, "")
 	f := readCases(t, filepath.Join("tests", "cases", "write-table.json"))
@@ -176,7 +177,6 @@ func TestRoundTrip(t *testing.T) {
 	}
 }
 
-// A file over a limit is a problem of that file, and the reading stops where the limit is.
 func TestLimits(t *testing.T) {
 	ctx := context.Background()
 	g := newGear(t, `{"limits": {"file_bytes": 1000, "field_bytes": 8, "fields": 3, "cells": 6, "decoded_bytes": 100}}`)
@@ -219,7 +219,6 @@ func TestLimits(t *testing.T) {
 	}
 }
 
-// A request whose time budget runs out stops with gear.timeout (gearkit's Gear-Timeout) instead of reading on.
 func TestDeadline(t *testing.T) {
 	s := serverWith(t, dataDir(t), gearkit.Config{})
 	big := []byte(strings.Repeat("1,2,3,4,5,6,7,8,9,10\n", 2_000_000))
@@ -238,7 +237,6 @@ func TestDeadline(t *testing.T) {
 	}
 }
 
-// endless is a CSV of n records made as it is read: the scanner's memory must not grow with it.
 type endless struct {
 	n, i int
 	rest []byte
@@ -283,5 +281,21 @@ func TestStreamingKeepsMemoryBounded(t *testing.T) {
 	}
 	if grew := int64(peak) - int64(before.HeapInuse); grew > 16<<20 {
 		t.Errorf("the heap grew by %d bytes reading the stream", grew)
+	}
+}
+
+// ops/han.go is what internal/genhan writes from internal/genhan/unihan.txt.
+func TestHanTableIsCurrent(t *testing.T) {
+	out := filepath.Join(t.TempDir(), "han.go")
+	if b, err := exec.Command("go", "run", "./internal/genhan", filepath.Join("internal", "genhan", "unihan.txt"), out).CombinedOutput(); err != nil {
+		t.Fatalf("%v: %s", err, b)
+	}
+	got, err := os.ReadFile(out)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want, err := os.ReadFile(filepath.Join("ops", "han.go"))
+	if err != nil || string(got) != string(want) {
+		t.Error("ops/han.go is not what internal/genhan writes: go run ./internal/genhan internal/genhan/unihan.txt ops/han.go")
 	}
 }

@@ -30,17 +30,15 @@ import (
 // parquet-go/parquet-go v0.34.0: pages are read with it; the schema, the record assembly from repetition and
 // definition levels (Melnik et al., "Dremel" (2010), section 4.3) and the limits are here.
 
-// pnode is a node of a Parquet schema as the contract's fields: its levels, its leaves and how to assemble it.
 type pnode struct {
-	field    gen.Field
-	kind     pkind
-	optional bool
-	def, rep int // the levels at this node
-	// For lists and maps: the levels of the repeated node.
+	field      gen.Field
+	kind       pkind
+	optional   bool
+	def, rep   int
 	rdef, rrep int
-	leaf       int // the column of a leaf
+	leaf       int
 	leaves     []int
-	children   []*pnode // struct fields; the element of a list; the key and value of a map
+	children   []*pnode
 	format     func(parquet.Value) string
 }
 
@@ -55,7 +53,6 @@ const (
 
 var errParquet = errors.New("malformed Parquet schema")
 
-// schemaReader walks the flattened schema of the file metadata (depth-first, NumChildren per group).
 type schemaReader struct {
 	els   []format.SchemaElement
 	i     int
@@ -72,7 +69,6 @@ func (s *schemaReader) next() (*format.SchemaElement, error) {
 	return e, nil
 }
 
-// node reads the element at s.i and its children.
 func (s *schemaReader) node(def, rep, depth int) (*pnode, error) {
 	if depth > s.l.Depth {
 		return nil, fmt.Errorf("nested deeper than the depth limit (%d)", s.l.Depth)
@@ -108,15 +104,11 @@ func (s *schemaReader) children(e *format.SchemaElement, def, rep, depth int) ([
 func (s *schemaReader) element(e *format.SchemaElement, def, rep, depth int) (*pnode, error) {
 	r := repetition(e)
 	if r == format.Repeated {
-		// A repeated field outside a LIST or MAP annotation is a list of required elements (LogicalTypes.md,
-		// "Backward-compatibility rules").
 		p := &pnode{field: gen.Field{Name: e.Name, Type: TypeList}, kind: pList, def: def, rep: rep, rdef: def + 1, rrep: rep + 1}
 		el, err := s.plain(e, def+1, rep+1, depth, false)
 		if err != nil {
 			return nil, err
 		}
-		// The element keeps the field's name, as Apache Arrow's reader names it (parquet/arrow/schema.cc of
-		// Apache Arrow 26).
 		p.children = []*pnode{el}
 		p.field.Item = &el.field
 		p.leaves = el.leaves
@@ -128,7 +120,6 @@ func (s *schemaReader) element(e *format.SchemaElement, def, rep, depth int) (*p
 	return s.plain(e, def, rep, depth, r == format.Optional)
 }
 
-// plain reads an element whose own repetition is already counted in def and rep.
 func (s *schemaReader) plain(e *format.SchemaElement, def, rep, depth int, optional bool) (*pnode, error) {
 	p := &pnode{field: gen.Field{Name: e.Name, Nullable: optional}, optional: optional, def: def, rep: rep}
 	n, isGroup := e.NumChildren.Get()
@@ -179,7 +170,6 @@ func (s *schemaReader) plain(e *format.SchemaElement, def, rep, depth int, optio
 		if inner.NumChildren.Valid && in == 1 && inner.Name != "array" && inner.Name != e.Name+"_tuple" {
 			el, err = s.node(p.rdef, p.rrep, depth+1)
 		} else {
-			// The repeated node is itself the element (two-level lists).
 			el, err = s.plain(inner, p.rdef, p.rrep, depth+1, false)
 		}
 		if err != nil {
@@ -203,8 +193,6 @@ func (s *schemaReader) plain(e *format.SchemaElement, def, rep, depth int, optio
 	return p, nil
 }
 
-// leafType sets a leaf's field type and formatter from its physical, logical and converted types (LogicalTypes.md of
-// parquet-format).
 func leafType(e *format.SchemaElement, p *pnode) error {
 	phys, _ := e.Type.Get()
 	ct, hasCT := e.ConvertedType.Get()
@@ -215,7 +203,7 @@ func leafType(e *format.SchemaElement, p *pnode) error {
 		f.Type = TypeDecimal
 		f.Precision, f.Scale = gen.NewOptInt(int(precision)), gen.NewOptInt(int(scale))
 		sc := int(scale)
-		switch phys {
+		switch phys { //nolint:exhaustive // the byte array types share the default
 		case format.Int32:
 			p.format = func(v parquet.Value) string { return formatDecimal(big.NewInt(int64(v.Int32())), sc) }
 		case format.Int64:
@@ -282,7 +270,7 @@ func leafType(e *format.SchemaElement, p *pnode) error {
 		return nil
 	}
 	if hasCT && e.ConvertedType.Valid {
-		switch ct {
+		switch ct { //nolint:exhaustive // LIST, MAP and MAP_KEY_VALUE annotate groups; BSON reads as binary (LogicalTypes.md of parquet-format)
 		case deprecated.UTF8, deprecated.Enum, deprecated.Json:
 			f.Type = TypeString
 			p.format = func(v parquet.Value) string { return string(v.ByteArray()) }
@@ -345,7 +333,7 @@ func leafType(e *format.SchemaElement, p *pnode) error {
 		p.format = func(v parquet.Value) string {
 			i := v.Int96()
 			nanos := int64(i[1])<<32 | int64(i[0])
-			days := int64(int32(i[2])) - 2440588
+			days := int64(i[2]) - 2440588
 			return formatTimestamp(days*86400*1e9+nanos, "ns", false)
 		}
 	case format.Float:
@@ -401,7 +389,6 @@ func parquetUnit(u format.TimeUnit) string {
 	return "us"
 }
 
-// twosComplement reads a big-endian two's complement integer (the decimal of BYTE_ARRAY and FIXED_LEN_BYTE_ARRAY).
 func twosComplement(b []byte) *big.Int {
 	v := new(big.Int).SetBytes(b)
 	if len(b) > 0 && b[0]&0x80 != 0 {
@@ -410,8 +397,6 @@ func twosComplement(b []byte) *big.Int {
 	return v
 }
 
-// assemble builds the value of a node from the values of its leaves in one row (or one instance of an enclosing
-// repeated node): vals[c] are column c's values with their levels.
 func (p *pnode) assemble(vals [][]parquet.Value) any {
 	first := vals[p.leaves[0]]
 	if len(first) == 0 {
@@ -421,7 +406,7 @@ func (p *pnode) assemble(vals [][]parquet.Value) any {
 	if p.optional && def < p.def {
 		return nil
 	}
-	switch p.kind {
+	switch p.kind { //nolint:exhaustive // lists and maps are assembled after the switch
 	case pLeaf:
 		v := first[0]
 		if v.IsNull() {
@@ -438,7 +423,6 @@ func (p *pnode) assemble(vals [][]parquet.Value) any {
 	if def < p.rdef {
 		return []any{}
 	}
-	// Split each leaf's values into the instances of the repeated node: a new one starts at repetition level rrep.
 	var bounds []int
 	for i, v := range first {
 		if i == 0 || v.RepetitionLevel() == p.rrep {
@@ -479,7 +463,6 @@ func (p *pnode) assemble(vals [][]parquet.Value) any {
 	return out
 }
 
-// columnRows reads one leaf column of a row group row by row.
 type columnRows struct {
 	pages parquet.Pages
 	vr    parquet.ValueReader
@@ -513,7 +496,6 @@ func (c *columnRows) fill() error {
 	return nil
 }
 
-// next gives the values of the next row: the first has repetition level 0, the rest more.
 func (c *columnRows) next() ([]parquet.Value, error) {
 	c.row = c.row[:0]
 	for {
@@ -532,8 +514,6 @@ func (c *columnRows) next() ([]parquet.Value, error) {
 	}
 }
 
-// boundedCodec decodes a page into at most the size its header declares (the length of dst parquet-go passes),
-// so that a page whose data expands further (a decompression bomb) is an error, not an allocation.
 type boundedCodec struct {
 	compress.Codec
 }
@@ -542,7 +522,7 @@ var errExpands = errors.New("a page decompresses to more than its header declare
 
 func (c boundedCodec) Decode(dst, src []byte) ([]byte, error) {
 	limit := len(dst)
-	switch c.CompressionCodec() {
+	switch c.CompressionCodec() { //nolint:exhaustive // LZ4 and LZ4_RAW are bounded below; LZO is unsupported (parquet-go v0.34.0 has no LZO codec)
 	case format.Snappy:
 		n, err := snappy.DecodedLen(src)
 		if err != nil {
@@ -561,7 +541,7 @@ func (c boundedCodec) Decode(dst, src []byte) ([]byte, error) {
 	case format.Zstd:
 		// The window a frame may ask for: the page, or the 8 MiB writers use for small frames (zstd's default
 		// window log 23, RFC 8878 section 3.1.1.1.2), not the 512 MiB klauspost/compress v1.21.0 allows by default.
-		r, err := zstd.NewReader(bytes.NewReader(src), zstd.WithDecoderConcurrency(1), zstd.WithDecoderMaxWindow(uint64(max(limit, 8<<20)))) //nolint:gosec // limit is a page size, at most 2^31-1 (format.PageHeader)
+		r, err := zstd.NewReader(bytes.NewReader(src), zstd.WithDecoderConcurrency(1), zstd.WithDecoderMaxWindow(uint64(max(limit, 8<<20))))
 		if err != nil {
 			return nil, err
 		}
@@ -575,7 +555,6 @@ func (c boundedCodec) Decode(dst, src []byte) ([]byte, error) {
 		}
 		return append(dst[:0], src...), nil
 	}
-	// LZ4_RAW blocks decode into dst and stop at its end; the deprecated Hadoop LZ4 frames carry their sizes.
 	out, err := c.Codec.Decode(dst, src)
 	if len(out) > limit {
 		return nil, errExpands
@@ -584,9 +563,8 @@ func (c boundedCodec) Decode(dst, src []byte) ([]byte, error) {
 }
 
 func readBounded(dst []byte, r io.Reader, limit int) ([]byte, error) {
-	out := dst[:0]
 	n, err := io.ReadFull(r, dst[:limit])
-	out = dst[:n]
+	out := dst[:n]
 	if err != nil && !errors.Is(err, io.ErrUnexpectedEOF) && !errors.Is(err, io.EOF) {
 		return nil, err
 	}
@@ -605,8 +583,6 @@ func boundedCodecs() []compress.Codec {
 	return out
 }
 
-// checkPages reads the header of every page of a column chunk (without decoding them) and charges the sizes they
-// declare against the decoded_bytes budget before parquet-go allocates for them.
 func checkPages(b []byte, md *format.ColumnMetaData, budget *int64) error {
 	start := md.DataPageOffset
 	if md.DictionaryPageOffset > 0 && md.DictionaryPageOffset < start {
@@ -640,7 +616,6 @@ func checkPages(b []byte, md *format.ColumnMetaData, budget *int64) error {
 
 var errBudget = errors.New("decoded_bytes")
 
-// parquetNode maps a Field to a Parquet node (LogicalTypes.md); nil for the types Parquet cannot hold.
 func parquetNode(f *gen.Field) (parquet.Node, error) {
 	var n parquet.Node
 	switch f.Type {
@@ -732,7 +707,6 @@ func pqUnit(u string) parquet.TimeUnit {
 	return parquet.Microsecond
 }
 
-// decimalBytes is the fixed length a decimal of the precision takes (LogicalTypes.md, DECIMAL).
 func decimalBytes(precision int) int {
 	n := 1
 	for {
@@ -744,7 +718,6 @@ func decimalBytes(precision int) int {
 	}
 }
 
-// orderedGroup is a group whose fields keep their order (parquet.Group sorts them by name).
 type orderedGroup struct {
 	names []string
 	nodes []parquet.Node
@@ -782,13 +755,12 @@ type shredder struct {
 	cols [][]parquet.Value
 }
 
-// plan is a node of the written schema as shred walks it, with the levels as the reader counts them.
 type plan struct {
 	f        *gen.Field
-	def, rep int // after this node's own optional
+	def, rep int
 	leaf     int
 	children []*plan
-	leaves   int // the first leaf column under it
+	leaves   int
 	nleaves  int
 }
 
@@ -799,7 +771,6 @@ func newPlan(f *gen.Field, def, rep int, next *int) *plan {
 	}
 	switch f.Type {
 	case TypeList:
-		// optional/required group (LIST) > repeated group list > element.
 		p.children = []*plan{newPlan(f.Item, p.def+1, rep+1, next)}
 	case TypeMap:
 		p.children = []*plan{newPlan(f.Key, p.def+1, rep+1, next), newPlan(f.Value, p.def+1, rep+1, next)}
@@ -815,7 +786,6 @@ func newPlan(f *gen.Field, def, rep int, next *int) *plan {
 	return p
 }
 
-// nulls writes a null at every leaf under p at definition level def.
 func (s *shredder) nulls(p *plan, rep, def int) {
 	for c := p.leaves; c < p.leaves+p.nleaves; c++ {
 		s.cols[c] = append(s.cols[c], parquet.NullValue().Level(rep, def, c))
@@ -863,7 +833,11 @@ func (s *shredder) value(p *plan, v any, rep int) error {
 		}
 		return nil
 	}
-	pv, err := parquetLeaf(p.f, v.(string))
+	text, ok := v.(string)
+	if !ok {
+		return errShape
+	}
+	pv, err := parquetLeaf(p.f, text)
 	if err != nil {
 		return err
 	}
@@ -871,7 +845,6 @@ func (s *shredder) value(p *plan, v any, rep int) error {
 	return nil
 }
 
-// parquetLeaf gives the Parquet value of a scalar's canonical text.
 func parquetLeaf(f *gen.Field, s string) (parquet.Value, error) {
 	switch f.Type {
 	case TypeBoolean:
@@ -940,11 +913,10 @@ func parquetLeaf(f *gen.Field, s string) (parquet.Value, error) {
 	return parquet.Value{}, errText
 }
 
-// twosBytes writes u as a big-endian two's complement integer of n bytes.
 func twosBytes(u *big.Int, n int) []byte {
 	v := new(big.Int).Set(u)
 	if v.Sign() < 0 {
-		v.Add(v, new(big.Int).Lsh(big.NewInt(1), uint(n)*8)) //nolint:gosec // n is at most 32 (decimalBytes of precision 76)
+		v.Add(v, new(big.Int).Lsh(big.NewInt(1), uint(n)*8))
 	}
 	b := v.Bytes()
 	out := make([]byte, n)
@@ -953,7 +925,7 @@ func twosBytes(u *big.Int, n int) []byte {
 }
 
 func parquetCodec(c gen.WriteTableRequestCodec) (compress.Codec, error) {
-	switch c {
+	switch c { //nolint:exhaustive // deflate and lz4 are not Parquet codecs (parquet.thrift CompressionCodec)
 	case gen.WriteTableRequestCodecNone:
 		return &parquet.Uncompressed, nil
 	case gen.WriteTableRequestCodecSnappy:

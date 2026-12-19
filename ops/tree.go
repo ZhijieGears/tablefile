@@ -20,7 +20,6 @@ type unionVal struct {
 	v       any
 }
 
-// cellOf writes a value as a cell: the text of a scalar, JSON text for the nested types.
 func cellOf(f *gen.Field, v any) gen.NilString {
 	switch x := v.(type) {
 	case nil:
@@ -106,14 +105,12 @@ func appendString(b []byte, s string) []byte {
 	return append(b, '"')
 }
 
-// nested says a type's cells are JSON text.
 func nested(t gen.FieldType) bool {
 	return t == TypeList || t == TypeStruct || t == TypeMap || t == TypeUnion
 }
 
 var errShape = errors.New("the JSON does not have the field's shape")
 
-// valueOf reads a cell as a value of the field: the text itself for a scalar, parsed JSON for the nested types.
 func valueOf(f *gen.Field, c gen.NilString) (any, error) {
 	if c.Null {
 		return nil, nil
@@ -133,7 +130,6 @@ func valueOf(f *gen.Field, c gen.NilString) (any, error) {
 	return fromJSON(f, raw, 0)
 }
 
-// fromJSON shapes parsed JSON as the field; scalars may be JSON strings or numbers or booleans (taken as their text).
 func fromJSON(f *gen.Field, raw any, depth int) (any, error) {
 	if depth > 1000 {
 		return nil, errShape
@@ -234,7 +230,6 @@ func fieldIndex(fs []gen.Field, name string) int {
 	return -1
 }
 
-// checkSchema checks a schema given for writing: the attributes each type needs, distinct names, depth.
 func checkSchema(fs []gen.Field, depth int, l Limits) error {
 	if depth > l.Depth {
 		return badRequest("schema: nested deeper than the depth limit (%d)", l.Depth)
@@ -293,7 +288,6 @@ func checkSchema(fs []gen.Field, depth int, l Limits) error {
 			return badRequest("schema: the key of map %q cannot be nullable", f.Name)
 		}
 		if f.Type == TypeList || f.Type == TypeMap {
-			// An item, a key and a value are checked one by one: their names need not differ.
 			for _, c := range children {
 				if err := checkSchema([]gen.Field{c}, depth+1, l); err != nil {
 					return err
@@ -308,7 +302,6 @@ func checkSchema(fs []gen.Field, depth int, l Limits) error {
 	return nil
 }
 
-// schemaDepth is how deep the fields nest.
 func schemaDepth(fs []gen.Field) int {
 	d := 0
 	for i := range fs {

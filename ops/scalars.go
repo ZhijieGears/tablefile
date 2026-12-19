@@ -135,10 +135,10 @@ func float16To32(h uint16) float32 {
 	sign := uint32(h>>15) << 31
 	exp := int(h >> 10 & 0x1F)
 	frac := uint32(h & 0x3FF)
-	switch {
-	case exp == 0x1F:
+	switch exp {
+	case 0x1F:
 		return math.Float32frombits(sign | 0x7F800000 | frac<<13)
-	case exp == 0:
+	case 0:
 		if frac == 0 {
 			return math.Float32frombits(sign)
 		}
@@ -190,14 +190,11 @@ func parseFloat16Text(s string) (uint16, error) {
 	}
 	h := float32To16(float32(f))
 	if formatFloat(float64(float16To32(h)), 32) != formatFloat(float64(float32(f)), 32) && !math.IsNaN(f) {
-		// Not exactly a binary16 value: the canonical text of a float16 is its exact value.
 		return 0, errText
 	}
 	return h, nil
 }
 
-// scalarText checks a scalar cell's text against its field and gives its canonical form (the writers check every
-// cell the same way whatever the format).
 func scalarText(f *gen.Field, s string) (string, error) {
 	switch f.Type {
 	case TypeNull:
