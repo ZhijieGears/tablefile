@@ -1,0 +1,6 @@
+# The record of launchpad gears/README.md section 2.3, in the fields of devkit's README (candidates.yaml).
+lang: go
+functions:
+  "CSV 方言与编码探测：分隔符、引号、各种字符集与 BOM": []
+  "大 CSV 流式读写": []
+  "Parquet、Arrow、Avro 读写": []

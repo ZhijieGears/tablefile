@@ -1,0 +1,13 @@
+name: ci
+on:
+  push: {branches: [main], tags: ['v*', 'data/**']}
+jobs:
+  gear:
+    if: "!startsWith(github.ref, 'refs/tags/data/')"
+    uses: ZhijieGears/.github/.github/workflows/go-gear.yml@main
+    with: {race: true}
+    permissions: {contents: write}
+  data:
+    if: "startsWith(github.ref, 'refs/tags/data/')"
+    uses: ZhijieGears/.github/.github/workflows/go-gear-data.yml@main
+    permissions: {contents: write}

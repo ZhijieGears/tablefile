@@ -1,0 +1,29 @@
+name: tablefile
+category: A3
+language: go
+license: Apache-2.0
+contract: contract/openapi.yaml
+operations: {}
+config:
+  type: object
+  additionalProperties: false
+  properties:
+    lazy:
+      type: array
+      items: {type: string}
+      description: Load units loaded on first use instead of at start-up, as path.Match patterns (gearkit's serve --config FILE).
+    needs:
+      type: object
+      additionalProperties: false
+      properties: {}
+      description: >-
+        The configs of the Gears of the needs chain (gear.yaml needs, and theirs), one property per Gear name in the
+        shape of that Gear's gear.yaml config; their data and model directories are not here but where setup installs
+        them (gearkit Config.Need).
+health: /healthz
+models: []
+data: []
+provided: []
+services: []
+needs: []
+build_tags: []
