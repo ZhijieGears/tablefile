@@ -1,0 +1,4 @@
+# What this Gear's own dependencies allocate at init, beyond devkit gearcheck's list: package, the most it may
+# allocate, reason. Measured with GODEBUG=inittrace=1, Go 1.27.5.
+github.com/goccy/go-json 96KiB the JSON codec apache/arrow-go v18.9.0 links through arrow/internal/json for every program that imports arrow (the stdlib one only behind its build tag arrow_json_stdlib, which a host program does not set); arrow-go is the only maintained Go implementation of Arrow IPC (candidates.yaml Arrow IPC 读写); 75808 B in 39 allocs
+github.com/klauspost/compress/flate 48KiB the DEFLATE tables of klauspost/compress v1.21.0, which parquet-go/parquet-go v0.34.0 links for its GZIP codec whether or not a file uses it (candidates.yaml Parquet 读); 42112 B in 15 allocs
