@@ -18,7 +18,7 @@
 
 ## 字符集
 
-解码一律经 gearkit 的 `charset`（WHATWG Encoding Standard 的标签与解码算法，测试逐个指针核对全部索引），与 mail 读邮件是同一份；它现在在 gearkit 的分支 `charset` 上，`go.mod` 用那个提交的伪版本，gearkit 发版后换成版本号。多字节字符集（Shift_JIS、Big5、GBK）里尾字节可能等于 `|` 或 `\`：扫描器按 `charset.CharLen` 跨过整个字符，不在字符中间切字段。
+解码一律经 gearkit 的 `charset`（WHATWG Encoding Standard 的标签与解码算法，测试逐个指针核对全部索引），与 mail 读邮件是同一份（gearkit go/v0.10.0）。多字节字符集（Shift_JIS、Big5、GBK）里尾字节可能等于 `|` 或 `\`：扫描器按 `charset.CharLen` 跨过整个字符，不在字符中间切字段。
 
 - 契约：[`contract/openapi.yaml`](contract/openapi.yaml)；清单：[`gear.yaml`](gear.yaml)。改了契约后跑 `go generate ./gen/...`，再 `go mod tidy`：骨架没有操作，`gen/` 不引用 `github.com/go-faster/errors` 与 `github.com/go-faster/jx`，它们在 `go.mod` 里是 `// indirect`；第一个操作生成后 `gen/` 直接引用它们，`go mod tidy` 把它们改成直接依赖，不提交这一步 gearcheck 的整洁检查就失败。
 - 各语言的实现都要通过的用例：`tests/cases/<操作>.json`，一个操作一个文件（`operation`、`cases`）。每个用例是一批里的一项：`params` 是整批共用的参数，`gear_test.go` 的 `batch` 写明哪几个字段组成请求里的一项（`a_text:a` 把用例的 `a_text` 放进那一项的 `a`，用例里没有的字段不放进那一项；只写一个不带 `:` 的字段时，那一项就是这个字段的值本身），其余字段是这一项的结果；`batch` 的字段为空时，用例的 `request` 是整个请求，其余字段是整个响应。`note` 是用例的说明，不参与比较。用例里的数读成 `json.Number`，保留原文（`1.10` 不变成 `1.1`）原样发出；结果与用例按数值精确比、不按写法（`1.1` 等于 `1.10`，超出 float64 精度的整数也分得开）；结果只能近似时（浮点计算、迭代求解），期望的对象里写 `tolerance`（相对容差，一个数），这个对象自己那一层两边都是数的字段（JSON 数，或两边都是写成数的字符串）在 |实际−期望| ≤ 容差×|期望| 时算相等，嵌套的对象照样精确比，结果里出现 `tolerance` 算不等——读与比只在 `internal/casejson`，`gear_test.go` 与 `bench/` 都用它。同一组 `params` 的用例合成一批发出，超过契约里那个字段的 `maxItems` 时分成几批。

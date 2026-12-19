@@ -5,7 +5,7 @@ go 1.27.5
 tool github.com/ogen-go/ogen/cmd/ogen
 
 require (
-	github.com/ZhijieGears/gearkit/go v0.9.1-0.20261219045816-e866f9d5b465
+	github.com/ZhijieGears/gearkit/go v0.10.0
 	github.com/andybalholm/brotli v1.3.0
 	github.com/apache/arrow-go/v18 v18.9.0
 	github.com/go-faster/errors v0.8.0

@@ -43,7 +43,7 @@ functions:
       new: ['wlynxg/chardet', 'chardet']
       sources: ['pkg.go.dev', 'crates.io', 'PyPI', 'Maven Central', 'npm', 'GitHub', 'OSV', 'kb知识库']
     candidates:
-    - {own: true, lang: 'go', cases: '29/29', uses: ['gearkit/go charset (WHATWG Encoding Standard, branch charset)', 'Unihan 18.0.0 (internal/genhan/unihan.txt)']}
+    - {own: true, lang: 'go', cases: '29/29', uses: ['gearkit/go charset (WHATWG Encoding Standard, v0.10.0)', 'Unihan 18.0.0 (internal/genhan/unihan.txt)']}
     - {name: 'saintfish/chardet', project: 'https://github.com/saintfish/chardet', version: 'v0.0.0-20230101081208-5e3ef4b5456d', lang: 'go', license: 'MIT', cases: '18/29', fit: {extras: '按语言给出结果与置信度', released: '2023-01-01', commits: 0, license_use: 'project', deploy: '进程内，纯 Go 模块', vulns: 'none'}, out: 'maintenance', why: 'ICU CharsetDetector 的 Go 移植；2023-01 以后没有提交，停止维护；用例 18/29，认不出 Shift_JIS、EUC-KR 以外的大多数旧字符集的表格'}
     - {name: 'wlynxg/chardet', project: 'https://github.com/wlynxg/chardet', version: '1.0.5', lang: 'go', license: 'MIT', roles: ['measured'], cases: '21/29', fit: {extras: '按语言过滤；给出全部候选与置信度', released: '2026-05-06', commits: 4, license_use: 'project', deploy: '进程内，纯 Go 模块', vulns: 'none'}, why: 'Python chardet 的 Go 移植；用例 21/29'}
     - {name: 'gogs/chardet', project: 'https://github.com/gogs/chardet', version: 'v0.0.0-20211120154057-b7413eaefb8f', lang: 'go', license: 'MIT', why: 'saintfish/chardet 的分支，同源，已测前者；2021-11 后没有提交'}
@@ -72,7 +72,7 @@ functions:
       sources: ['pkg.go.dev', 'crates.io', 'PyPI', 'Maven Central', 'npm', 'GitHub', 'OSV', 'kb知识库']
     rewrite: {condition: 'flawed', why: 'Go 里能进程内用的只有 encoding/csv 及建在它上面的库（arrow-go csv、csvutil、gocsv）：只认双引号、不认转义符、不报字节偏移、遇坏记录要么报错要么悄悄宽松处理，这些都在读循环里，包一层补不上；多字节字符集要先整体转码，偏移就对不上原文件。别的语言的实现每个单元格都要跨进程或 WASM 边界交回 Go，跨一次的开销比解析一个单元格还多（launchpad gears/README.md 2.3 节第二步）。所以自己写，用例全过，encoding/csv 当差分参照（同一批用例 3/23 一致：它只认得 RFC 4180 的样子）'}
     candidates:
-    - {own: true, lang: 'go', cases: '23/23', chosen: true, uses: ['gearkit/go charset (branch charset)'], why: '适配已定，不测'}
+    - {own: true, lang: 'go', cases: '23/23', chosen: true, uses: ['gearkit/go charset (v0.10.0)'], why: '适配已定，不测'}
     - {name: 'encoding/csv', project: 'https://pkg.go.dev/encoding/csv', version: 'Go 1.27.5', lang: 'go', license: 'BSD-3-Clause', roles: ['reference'], cases: '3/23', fit: {extras: 'none', released: '2026-12-02', commits: 4527, license_use: 'project', deploy: '进程内，标准库', vulns: 'none'}, why: '只认双引号与引号加倍，不认转义符、别的引号、字符集、类型与位置；tests/cases/read-csv.json 只过 3 个'}
     - {name: 'apache/arrow-go csv', project: 'https://github.com/apache/arrow-go', version: '18.9.0', lang: 'go', license: 'Apache-2.0', why: '建在 encoding/csv 上，加类型转换成 Arrow 列；与 encoding/csv 同源'}
     - {name: 'jszwec/csvutil', project: 'https://github.com/jszwec/csvutil', version: '1.10.2', lang: 'go', license: 'MIT', why: '建在 encoding/csv 上，把记录映射到结构体；同源'}
@@ -100,7 +100,7 @@ functions:
       sources: ['pkg.go.dev', 'crates.io', 'PyPI', 'Maven Central', 'npm', 'GitHub', 'OSV', 'kb知识库']
     rewrite: {condition: 'cheap', why: '写 CSV 是按规则加引号与转义的一个循环，重写的代价很低；encoding/csv 的 Writer 只有分隔符与 CRLF 两个选项（引号永远是双引号、只有 minimal），包一层补不上别的引号与策略'}
     candidates:
-    - {own: true, lang: 'go', cases: '6/6', chosen: true, uses: ['gearkit/go charset (branch charset)', 'golang.org/x/text v0.45.0 (encoders)'], why: '适配已定，不测'}
+    - {own: true, lang: 'go', cases: '6/6', chosen: true, uses: ['gearkit/go charset (v0.10.0)', 'golang.org/x/text v0.45.0 (encoders)'], why: '适配已定，不测'}
     - {name: 'encoding/csv', project: 'https://pkg.go.dev/encoding/csv', version: 'Go 1.27.5', lang: 'go', license: 'BSD-3-Clause', roles: ['reference'], cases: '0/6', fit: {extras: 'none', released: '2026-12-02', commits: 4527, license_use: 'project', deploy: '进程内，标准库', vulns: 'none'}, why: '只有分隔符与 CRLF 两个选项；用例都带它没有的选项'}
     - {name: 'rust-csv', project: 'https://github.com/BurntSushi/rust-csv', version: '1.4.0', lang: 'rust', license: 'MIT OR Unlicense', why: '每个单元格要从 Go 交进 WASM 或 cgo，跨边界比写一个单元格还贵'}
     - {name: 'zsv', project: 'https://github.com/liquidaty/zsv', version: '1.4.4', lang: 'c_cpp', license: 'MIT', why: '要 cgo；同 rust-csv 的理由'}
