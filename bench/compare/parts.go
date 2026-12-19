@@ -15,6 +15,7 @@ import (
 	"github.com/ZhijieGears/tablefile/bench/adapt/own"
 	"github.com/ZhijieGears/tablefile/bench/adapt/pqarrow"
 	"github.com/ZhijieGears/tablefile/bench/adapt/stdcsv"
+	"github.com/ZhijieGears/tablefile/bench/adapt/wildcsv"
 	"github.com/ZhijieGears/tablefile/bench/cases"
 	"github.com/ZhijieGears/tablefile/gen"
 	"github.com/ZhijieGears/tablefile/internal/casejson"
@@ -53,10 +54,12 @@ var Parts = []Part{
 	}},
 	{Name: "CSV 方言探测", Check: sameDialect, Candidates: []Candidate{
 		{Name: Own, Footprint: "own-dialect", Prepare: own.Text, Run: own.DetectDialect},
+		{Name: "wildcsv", Footprint: "wildcsv-dialect", Prepare: own.Text, Run: wildcsv.DetectDialect},
 	}},
 	{Name: "CSV 流式读", Check: sameTable, Candidates: []Candidate{
 		{Name: Own, Prepare: own.PrepareReadCSV, Run: own.ReadCSV},
 		{Name: "encoding/csv", Prepare: stdcsv.PrepareRead, Run: stdcsv.Read},
+		{Name: "wildcsv", Prepare: wildcsv.PrepareRead, Run: wildcsv.Read},
 	}},
 	{Name: "CSV 流式写", Check: sameFile, Candidates: []Candidate{
 		{Name: Own, Prepare: own.PrepareWriteCSV, Run: own.WriteCSV},

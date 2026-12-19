@@ -14,15 +14,18 @@ functions:
       standard: none
       complete: ['clevercsv', 'DuckDB sniff_csv']
       used: ['csv.Sniffer']
-      best: {go: ['jfyne/csvd'], rust: ['qsv-sniffer'], c_cpp: ['DuckDB sniff_csv'], python: ['clevercsv'], java: ['univocity-parsers'], javascript: ['Papa Parse']}
-      new: ['DuckDB sniff_csv', 'qsv-sniffer']
+      best: {go: ['wildcsv', 'jfyne/csvd'], rust: ['csv-nose'], c_cpp: ['DuckDB sniff_csv'], python: ['clevercsv'], java: ['univocity-parsers'], javascript: ['Papa Parse']}
+      new: ['csv-nose', 'wildcsv', 'CSVsniffer', 'DuckDB sniff_csv']
       sources: ['pkg.go.dev', 'crates.io', 'PyPI', 'Maven Central', 'npm', 'GitHub', 'OSV', 'kb知识库']
     candidates:
     - {own: true, lang: 'go', cases: '29/29', uses: []}
     - {name: 'clevercsv', project: 'https://github.com/alan-turing-institute/CleverCSV', version: '0.8.5', lang: 'python', license: 'MIT', roles: ['measured', 'blueprint'], cases: '26/29', fit: {extras: '整个文件的读写、类型推断、wrangling 工具', released: '2026-05-11', commits: 37, license_use: 'project', deploy: '单独的 Python 进程或服务，跨进程每次调用都要序列化整个文件（带 C 扩展）', vulns: 'none'}, note: '自己写的实现照它的论文与代码（模式分、类型分）；原生测：bench/native/detect.py'}
     - {name: 'csv.Sniffer', project: 'https://docs.python.org/3/library/csv.html#csv.Sniffer', version: 'Python 3.14', lang: 'python', license: 'PSF-2.0', roles: ['measured'], cases: '26/29', fit: {extras: 'none', released: '2026-12-02', commits: 5261, license_use: 'project', deploy: '单独的 Python 进程或服务，跨进程每次调用都要序列化整个文件', vulns: 'none'}, note: '表头投票的蓝本（Lib/csv.py）；原生测：bench/native/detect.py'}
     - {name: 'DuckDB sniff_csv', project: 'https://github.com/duckdb/duckdb', version: '2.0.1', lang: 'c_cpp', license: 'MIT', why: '要 cgo 链进整个 DuckDB（几十 MB）或单独的进程；为探测一个样本部署成本不相称；dataprep 已把它当表头定位的参照比过'}
-    - {name: 'qsv-sniffer', project: 'https://github.com/jqnatividad/qsv-sniffer', version: '0.12.2', lang: 'rust', license: 'MIT', why: '按 csv.Sniffer 的思路（字段数一致性）加类型推断，与已测的 csv.Sniffer、clevercsv 同类；近一年 2 次提交；进 Go 要 WASM'}
+    - {name: 'wildcsv', project: 'https://github.com/Altitud-Studio-S-L-U/wildcsv', version: '0.1.0', lang: 'go', license: 'MIT', roles: ['measured'], cases: '29/29', fit: {extras: '认出 xlsx、Parquet、压缩包等不是分隔文本的输入；按列猜类型与小数逗号；并行读', released: '2026-11-11', commits: 24, license_use: 'project', deploy: '进程内，纯 Go，只依赖标准库，初始化不分配', vulns: 'none'}, note: '自己的字符集只认 UTF-8、UTF-16、windows-1252，所以比方言时给它的是解成 UTF-8 的文字（与自己写的一样）'}
+    - {name: 'csv-nose', project: 'https://github.com/jqnatividad/csv-nose', version: '2.0.1', lang: 'rust', license: 'MIT', roles: ['measured'], cases: '29/29', fit: {extras: '前导行、列类型、日期偏好、编码转码；自报在 CSVsniffer 的 5 个套件上都第一', released: '2026-11-29', commits: 326, license_use: 'project', deploy: 'Rust 库：编成 WASM 带进 Go 的 Gear（作为数据包发布的原始文件）或 cgo；没有试编 WASM（原生先测，领先再定交付形态）', vulns: 'none'}, note: 'Table Uniformity（García, Data Science 7(2) (2024)）的 Rust 实现；原生测：bench/native/csvnose（Cargo.lock 钉住），用的 CPU 时间约是墙钟的 9 倍（多线程）'}
+    - {name: 'CSVsniffer', project: 'https://github.com/ws-garcia/CSVsniffer', version: 'none', lang: 'python', license: 'MIT', why: 'Table Uniformity 方法作者的 VBA 与 Python 实现和带标注的语料（Pollock、W3C-CSVW、CSV Wrangling 的链接），没有发布；算法由已测的 csv-nose 代表。语料这一轮没并进识别率的比较：CSV Wrangling 的文件来自各处的公开数据、逐个文件的许可不一，W3C-CSVW 的测试按 W3C 的文档许可，要逐个核对后才能放进仓库'}
+    - {name: 'qsv-sniffer', project: 'https://github.com/jqnatividad/qsv-sniffer', version: '0.12.2', lang: 'rust', license: 'MIT', why: '仓库已归档，同一作者以 csv-nose 取代它（csv-nose 已测）'}
     - {name: 'jfyne/csvd', project: 'https://github.com/jfyne/csvd', version: '1.0.0', lang: 'go', license: 'MIT', why: '只按逗号、分号、制表符、竖线的出现次数挑分隔符，不认引号与表头；2016 年后没有提交，停止维护'}
     - {name: 'univocity-parsers', project: 'https://github.com/uniVocity/univocity-parsers', version: '2.9.1', lang: 'java', license: 'Apache-2.0', why: '格式自动探测是解析器的附带功能；2021-01 后没有发布与提交，停止维护；要 JVM'}
     - {name: 'Papa Parse', project: 'https://github.com/mholt/PapaParse', version: '5.7.2', lang: 'javascript', license: 'MIT', why: '只猜分隔符（按候选分隔符逐行字段数的方差），不认引号与表头，是 csv.Sniffer 一类里更简单的；要 Node.js 运行时'}
@@ -49,7 +52,9 @@ functions:
     - {name: 'gogs/chardet', project: 'https://github.com/gogs/chardet', version: 'v0.0.0-20211120154057-b7413eaefb8f', lang: 'go', license: 'MIT', why: 'saintfish/chardet 的分支，同源，已测前者；2021-11 后没有提交'}
     - {name: 'chardetng', project: 'https://github.com/hsivonen/chardetng', version: '1.0.0', lang: 'rust', license: 'Apache-2.0 OR MIT', roles: ['measured'], cases: '28/29', fit: {extras: '按顶级域名提示；Firefox 实际用的探测', released: '2026-03-30', commits: 7, license_use: 'project', deploy: 'Rust 库：编成 WASM 带进 Go 的 Gear（作为数据包发布的原始文件）或 cgo', vulns: 'none'}, note: '原生测：bench/native/chardetng（Cargo.lock 钉住）'}
     - {name: 'charset-normalizer', project: 'https://github.com/jawah/charset_normalizer', version: '3.5.3', lang: 'python', license: 'MIT', roles: ['measured'], cases: '25/29', fit: {extras: '给出语言、多个候选与解出的文字', released: '2026-11-23', commits: 242, license_use: 'project', deploy: '单独的 Python 进程或服务，跨进程每次调用都要序列化整个文件', vulns: 'none'}, note: '原生测：bench/native/detect.py'}
-    - {name: 'chardet', project: 'https://github.com/chardet/chardet', version: '7.7.0', lang: 'python', license: '0BSD', roles: ['measured'], cases: '27/29', fit: {extras: '给出语言与置信度；7.x 是 2025 年起的重写', released: '2026-10-18', commits: 750, license_use: 'project', deploy: '单独的 Python 进程或服务，跨进程每次调用都要序列化整个文件', vulns: 'none'}, note: '原生测：bench/native/detect.py'}
+    - {name: 'chardet', project: 'https://github.com/chardet/chardet', version: '7.7.0', lang: 'python', license: '0BSD', roles: ['measured'], cases: '27/29', fit: {extras: '给出语言与置信度；99 种编码，含 EBCDIC、UTF-7', released: '2026-10-18', commits: 750, license_use: 'project', deploy: '单独的 Python 进程或服务，跨进程每次调用都要序列化整个文件', vulns: 'none'}, note: '测的是 7.7.0（bench/native.yaml 钉住）。7.x 是 2026 年的重写，从 LGPL 改为 0BSD，是否真的脱离了旧的 LGPL 代码有公开的争议：只当实测的参照，不当重写的蓝本（许可的判断归维护者）；原生测：bench/native/detect.py'}
+    - {name: 'chardet-rs', project: 'https://github.com/thanatosmoe/chardet-rs', version: '0.1.0', lang: 'rust', license: '0BSD', why: 'chardet 7 的 Rust 移植，2026-10 刚出、0.1.0；与已测的 chardet 同源'}
+    - {name: 'charset-norm', project: 'https://github.com/RustedBytes/charset-norm', version: '4.1.0', lang: 'rust', license: 'MIT', why: 'charset-normalizer 的 Rust 移植，2026-10 刚出；与已测的 charset-normalizer 同源'}
     - {name: 'uchardet', project: 'https://gitlab.freedesktop.org/uchardet/uchardet', version: '0.0.8', lang: 'c_cpp', license: 'MPL-1.1 OR GPL-2.0-or-later OR LGPL-2.1-or-later', why: 'Mozilla 旧 universalchardet 的 C++ 版，与 chardet 同源（chardet 已测）；进 Go 要 cgo 或 WASM'}
     - {name: 'ICU CharsetDetector', project: 'https://github.com/unicode-org/icu', version: '79.1', lang: 'c_cpp', license: 'Unicode-3.0', why: 'saintfish/chardet 是它的移植，同源已测；ICU 整个库几十 MB，为一个探测功能带进来部署成本不相称'}
     - {name: 'juniversalchardet', project: 'https://github.com/albfernandez/juniversalchardet', version: '2.5.0', lang: 'java', license: 'MPL-1.1', why: 'Mozilla universalchardet 的 Java 移植，与 chardet 同源；要 JVM，为微秒级的功能起 JVM 服务部署成本不相称'}
@@ -67,13 +72,15 @@ functions:
       standard: none
       complete: ['univocity-parsers', 'DuckDB read_csv']
       used: ['encoding/csv', 'pandas read_csv']
-      best: {go: ['encoding/csv'], rust: ['rust-csv'], c_cpp: ['zsv', 'DuckDB read_csv'], python: ['pandas read_csv', 'polars read_csv'], java: ['univocity-parsers'], javascript: ['Papa Parse']}
-      new: ['zsv', 'polars read_csv']
+      best: {go: ['encoding/csv', 'wildcsv'], rust: ['rust-csv', 'csv-core'], c_cpp: ['zsv', 'DuckDB read_csv'], python: ['pandas read_csv', 'polars read_csv'], java: ['univocity-parsers'], javascript: ['Papa Parse']}
+      new: ['zsv', 'polars read_csv', 'wildcsv']
       sources: ['pkg.go.dev', 'crates.io', 'PyPI', 'Maven Central', 'npm', 'GitHub', 'OSV', 'kb知识库']
     rewrite: {condition: 'flawed', why: 'Go 里能进程内用的只有 encoding/csv 及建在它上面的库（arrow-go csv、csvutil、gocsv）：只认双引号、不认转义符、不报字节偏移、遇坏记录要么报错要么悄悄宽松处理，这些都在读循环里，包一层补不上；多字节字符集要先整体转码，偏移就对不上原文件。别的语言的实现每个单元格都要跨进程或 WASM 边界交回 Go，跨一次的开销比解析一个单元格还多（launchpad gears/README.md 2.3 节第二步）。所以自己写，用例全过，encoding/csv 当差分参照（同一批用例 3/23 一致：它只认得 RFC 4180 的样子）'}
     candidates:
     - {own: true, lang: 'go', cases: '23/23', chosen: true, uses: ['gearkit/go charset (v0.10.0)'], why: '适配已定，不测'}
     - {name: 'encoding/csv', project: 'https://pkg.go.dev/encoding/csv', version: 'Go 1.27.5', lang: 'go', license: 'BSD-3-Clause', roles: ['reference'], cases: '3/23', fit: {extras: 'none', released: '2026-12-02', commits: 4527, license_use: 'project', deploy: '进程内，标准库', vulns: 'none'}, why: '只认双引号与引号加倍，不认转义符、别的引号、字符集、类型与位置；tests/cases/read-csv.json 只过 3 个'}
+    - {name: 'wildcsv', project: 'https://github.com/Altitud-Studio-S-L-U/wildcsv', version: '0.1.0', lang: 'go', license: 'MIT', cases: '20/23', fit: {extras: '并行读且保序；认出不是分隔文本的输入', released: '2026-11-11', commits: 24, license_use: 'project', deploy: '进程内，纯 Go，只依赖标准库，初始化不分配', vulns: 'none'}, why: '有字段、记录、字段数的上限与带偏移的错误，但引号后跟文字、未闭合的引号都是读不下去的错误（宽松模式也一样），契约要报出并读下去，这在它的读循环里，包一层补不上；另一个不过的是按列读类型，那一层建在它上面的 Gear 自己写（适配器只补了列名的规则）；字符集要经 Options.Decode 交给 gearkit charset'}
+    - {name: 'csv-core', project: 'https://github.com/BurntSushi/rust-csv', version: '0.1.12', lang: 'rust', license: 'MIT OR Unlicense', why: 'rust-csv 底下不分配内存的 DFA 状态机；自己写的扫描器没有照它（按特殊字节表找运行段，见 ops/csvscan.go），所以不记作蓝本；作为解析器同 rust-csv 的理由'}
     - {name: 'apache/arrow-go csv', project: 'https://github.com/apache/arrow-go', version: '18.9.0', lang: 'go', license: 'Apache-2.0', why: '建在 encoding/csv 上，加类型转换成 Arrow 列；与 encoding/csv 同源'}
     - {name: 'jszwec/csvutil', project: 'https://github.com/jszwec/csvutil', version: '1.10.2', lang: 'go', license: 'MIT', why: '建在 encoding/csv 上，把记录映射到结构体；同源'}
     - {name: 'gocarina/gocsv', project: 'https://github.com/gocarina/gocsv', version: 'v0.0.0-20261212214654-b282c2f0144e', lang: 'go', license: 'MIT', why: '建在 encoding/csv 上，把记录映射到结构体；同源'}
@@ -95,13 +102,14 @@ functions:
       standard: none
       complete: ['univocity-parsers', 'Python csv']
       used: ['encoding/csv', 'Python csv']
-      best: {go: ['encoding/csv'], rust: ['rust-csv'], c_cpp: ['zsv'], python: ['Python csv'], java: ['univocity-parsers'], javascript: ['Papa Parse']}
-      new: ['zsv']
+      best: {go: ['encoding/csv', 'wildcsv'], rust: ['rust-csv'], c_cpp: ['zsv'], python: ['Python csv'], java: ['univocity-parsers'], javascript: ['Papa Parse']}
+      new: ['zsv', 'wildcsv']
       sources: ['pkg.go.dev', 'crates.io', 'PyPI', 'Maven Central', 'npm', 'GitHub', 'OSV', 'kb知识库']
     rewrite: {condition: 'cheap', why: '写 CSV 是按规则加引号与转义的一个循环，重写的代价很低；encoding/csv 的 Writer 只有分隔符与 CRLF 两个选项（引号永远是双引号、只有 minimal），包一层补不上别的引号与策略'}
     candidates:
     - {own: true, lang: 'go', cases: '6/6', chosen: true, uses: ['gearkit/go charset (v0.10.0)', 'golang.org/x/text v0.45.0 (encoders)'], why: '适配已定，不测'}
     - {name: 'encoding/csv', project: 'https://pkg.go.dev/encoding/csv', version: 'Go 1.27.5', lang: 'go', license: 'BSD-3-Clause', roles: ['reference'], cases: '0/6', fit: {extras: 'none', released: '2026-12-02', commits: 4527, license_use: 'project', deploy: '进程内，标准库', vulns: 'none'}, why: '只有分隔符与 CRLF 两个选项；用例都带它没有的选项'}
+    - {name: 'wildcsv', project: 'https://github.com/Altitud-Studio-S-L-U/wildcsv', version: '0.1.0', lang: 'go', license: 'MIT', why: '只读：v0.1.0 的 API（Detect、NewReader）没有写入'}
     - {name: 'rust-csv', project: 'https://github.com/BurntSushi/rust-csv', version: '1.4.0', lang: 'rust', license: 'MIT OR Unlicense', why: '每个单元格要从 Go 交进 WASM 或 cgo，跨边界比写一个单元格还贵'}
     - {name: 'zsv', project: 'https://github.com/liquidaty/zsv', version: '1.4.4', lang: 'c_cpp', license: 'MIT', why: '要 cgo；同 rust-csv 的理由'}
     - {name: 'Python csv', project: 'https://docs.python.org/3/library/csv.html', version: 'Python 3.14', lang: 'python', license: 'PSF-2.0', why: '单独的 Python 进程或服务，跨进程每次调用都要序列化整个文件'}
@@ -119,15 +127,16 @@ functions:
       standard: ['parquet-java']
       complete: ['pyarrow']
       used: ['pyarrow', 'parquet-java']
-      best: {go: ['parquet-go/parquet-go', 'apache/arrow-go'], rust: ['parquet (arrow-rs)'], c_cpp: ['pyarrow'], python: ['pyarrow'], java: ['parquet-java'], javascript: ['hyparquet']}
+      best: {go: ['parquet-go/parquet-go', 'apache/arrow-go', 'apache/arrow-go parquet/file'], rust: ['parquet (arrow-rs)'], c_cpp: ['pyarrow'], python: ['pyarrow'], java: ['parquet-java'], javascript: ['hyparquet']}
       new: ['hyparquet']
       sources: ['pkg.go.dev', 'crates.io', 'PyPI', 'Maven Central', 'npm', 'GitHub', 'OSV', 'kb知识库']
     rewrite: {condition: 'flawed', why: 'Go 里的 Parquet 实现：apache/arrow-go 部署不适配（初始化分配超过额度、带 gRPC），xitongsys/parquet-go 停止维护；parquet-go/parquet-go 读页可靠，但按行重建 Go 值时遇结构不符会 panic，解压时按页头声明的大小直接分配、不封顶。所以页用 parquet-go 读，模式映射、记录拼装与限额自己写，并有用例与 pyarrow 的读数逐格对照'}
     candidates:
     - {own: true, lang: 'go', cases: '17/17', chosen: true, uses: ['parquet-go/parquet-go v0.34.0', 'klauspost/compress v1.21.0', 'andybalholm/brotli'], why: '适配已定，不测'}
     - {name: 'parquet-go/parquet-go', project: 'https://github.com/parquet-go/parquet-go', version: '0.34.0', lang: 'go', license: 'Apache-2.0', fit: {extras: '按 Go 结构体读写、行组合并与排序、布隆过滤器、Variant', released: '2026-12-15', commits: 449, license_use: 'project', deploy: '进程内，纯 Go；初始化时 klauspost/compress/flate 分配 42112 B（init-allocations.txt）', vulns: 'none'}, why: '不是另一个候选，是自己写的实现读写页用的库；单独用时按行重建 Go 值遇结构不符会 panic、解压按页头声明的大小分配不封顶、写入的组按名字排序列'}
-    - {name: 'apache/arrow-go', project: 'https://github.com/apache/arrow-go', version: '18.9.0', lang: 'go', license: 'Apache-2.0', cases: '14/17', fit: {extras: 'Arrow 计算内核、Flight、按列谓词下推', released: '2026-11-16', commits: 1035, license_use: 'project', deploy: '进程内，纯 Go；但 parquet 包链进 arrow/compute 与 Flight（gRPC）：初始化共分配约 1.1 MB（arrow/compute 568088 B），超过 gearcheck 1 MiB 的总额度，二进制 44 MB', vulns: 'none'}, out: 'deploy', why: 'pqarrow 读 parquet-testing 的 17 个文件 14 个与 pyarrow 一致；部署不适配：初始化分配超过 gearcheck 的总额度并带进 gRPC'}
+    - {name: 'apache/arrow-go', project: 'https://github.com/apache/arrow-go', version: '18.9.0', lang: 'go', license: 'Apache-2.0', cases: '14/17', fit: {extras: 'Arrow 计算内核、Flight、按列谓词下推', released: '2026-11-16', commits: 1035, license_use: 'project', deploy: '进程内，纯 Go；但 parquet 包链进 arrow/compute 与 Flight（gRPC）：初始化共分配约 1.1 MB（arrow/compute 568088 B），超过 gearcheck 1 MiB 的总额度，二进制 44 MB', vulns: 'none'}, note: 'pqarrow（读成 Arrow 列）；低层的 parquet/file 另列一项', out: 'deploy', why: 'pqarrow 读 parquet-testing 的 17 个文件 14 个与 pyarrow 一致；部署不适配：初始化分配超过 gearcheck 的总额度并带进 gRPC'}
     - {name: 'pyarrow', project: 'https://github.com/apache/arrow', version: '26.0.1', lang: 'python', license: 'Apache-2.0', roles: ['reference'], fit: {extras: 'Arrow C++ 的全部：数据集、计算、S3', released: '2026-11-03', commits: 1384, license_use: 'project', deploy: '单独的 Python 进程或服务，跨进程每次调用都要序列化整个文件', vulns: 'none'}, why: '差分参照：它读出的结果存在 tests/sources/pyarrow-read-table.json，是 read-table 用例的期望值'}
+    - {name: 'apache/arrow-go parquet/file', project: 'https://github.com/apache/arrow-go', version: '18.9.0', lang: 'go', license: 'Apache-2.0', fit: {extras: '页索引、加密、布隆过滤器、按列的低层读写器', released: '2026-11-16', commits: 1035, license_use: 'project', deploy: '进程内，纯 Go；不经 pqarrow 只导入 parquet/file，初始化仍分配 763400 B：parquet/file 也导入 arrow/compute（568088 B），另有 goccy/go-json 61416 B、parquet/metadata 29520 B、klauspost flate 26880 B（GODEBUG=inittrace=1，Go 1.27.5，2026-12-19）', vulns: 'none'}, out: 'deploy', why: '低层的 parquet/file 与 pqarrow 是两个候选，但它同样把 arrow/compute 带进初始化，一个包就分配 568088 B，远超每个包 16 KiB 的额度，要豁免；没写适配器'}
     - {name: 'xitongsys/parquet-go', project: 'https://github.com/xitongsys/parquet-go', version: '1.6.2', lang: 'go', license: 'Apache-2.0', why: '2021-12 后没有发布与提交，停止维护'}
     - {name: 'parquet (arrow-rs)', project: 'https://github.com/apache/arrow-rs', version: '60.2.0', lang: 'rust', license: 'Apache-2.0', why: '每个单元格要从 WASM 或 cgo 交回 Go，跨边界比解码一个值贵；整个文件进出 WASM 内存还要复制'}
     - {name: 'parquet-java', project: 'https://github.com/apache/parquet-java', version: '1.18.2', lang: 'java', license: 'Apache-2.0', why: '规范作者的参照实现；要 JVM 与 Hadoop 依赖，部署成本不相称；参照由 pyarrow 担着'}
@@ -144,7 +153,7 @@ functions:
       standard: ['parquet-java']
       complete: ['pyarrow']
       used: ['pyarrow', 'parquet-java']
-      best: {go: ['parquet-go/parquet-go', 'apache/arrow-go'], rust: ['parquet (arrow-rs)'], c_cpp: ['pyarrow'], python: ['pyarrow'], java: ['parquet-java'], javascript: ['hyparquet']}
+      best: {go: ['parquet-go/parquet-go', 'apache/arrow-go', 'apache/arrow-go parquet/file'], rust: ['parquet (arrow-rs)'], c_cpp: ['pyarrow'], python: ['pyarrow'], java: ['parquet-java'], javascript: ['hyparquet']}
       new: ['hyparquet']
       sources: ['pkg.go.dev', 'crates.io', 'PyPI', 'Maven Central', 'npm', 'GitHub', 'OSV', 'kb知识库']
     rewrite: {condition: 'flawed', why: '同 Parquet 读：arrow-go 部署不适配，xitongsys 停止维护；parquet-go/parquet-go 的写入要从 Go 结构体或排好序的 Group 建模式，列顺序会变，所以模式与拆值自己写、页的编码用它'}
@@ -153,6 +162,7 @@ functions:
     - {name: 'parquet-go/parquet-go', project: 'https://github.com/parquet-go/parquet-go', version: '0.34.0', lang: 'go', license: 'Apache-2.0', fit: {extras: '按 Go 结构体读写、行组合并与排序、布隆过滤器、Variant', released: '2026-12-15', commits: 449, license_use: 'project', deploy: '进程内，纯 Go；初始化时 klauspost/compress/flate 分配 42112 B（init-allocations.txt）', vulns: 'none'}, why: '不是另一个候选，是自己写的实现读写页用的库；单独用时按行重建 Go 值遇结构不符会 panic、解压按页头声明的大小分配不封顶、写入的组按名字排序列'}
     - {name: 'apache/arrow-go', project: 'https://github.com/apache/arrow-go', version: '18.9.0', lang: 'go', license: 'Apache-2.0', fit: {extras: 'Arrow 计算内核、Flight、按列谓词下推', released: '2026-11-16', commits: 1035, license_use: 'project', deploy: '进程内，纯 Go；但 parquet 包链进 arrow/compute 与 Flight（gRPC）：初始化共分配约 1.1 MB（arrow/compute 568088 B），超过 gearcheck 1 MiB 的总额度，二进制 44 MB', vulns: 'none'}, out: 'deploy', why: '部署不适配：初始化分配超过 gearcheck 的总额度并带进 gRPC'}
     - {name: 'pyarrow', project: 'https://github.com/apache/arrow', version: '26.0.1', lang: 'python', license: 'Apache-2.0', roles: ['reference'], fit: {extras: 'Arrow C++ 的全部：数据集、计算、S3', released: '2026-11-03', commits: 1384, license_use: 'project', deploy: '单独的 Python 进程或服务，跨进程每次调用都要序列化整个文件', vulns: 'none'}, why: '差分参照：读回自己写的文件，读出的表存在 tests/sources/written.json（TestReferenceReadsWrittenFiles）'}
+    - {name: 'apache/arrow-go parquet/file', project: 'https://github.com/apache/arrow-go', version: '18.9.0', lang: 'go', license: 'Apache-2.0', fit: {extras: '页索引、加密、布隆过滤器、按列的低层读写器', released: '2026-11-16', commits: 1035, license_use: 'project', deploy: '进程内，纯 Go；不经 pqarrow 只导入 parquet/file，初始化仍分配 763400 B：parquet/file 也导入 arrow/compute（568088 B），另有 goccy/go-json 61416 B、parquet/metadata 29520 B、klauspost flate 26880 B（GODEBUG=inittrace=1，Go 1.27.5，2026-12-19）', vulns: 'none'}, out: 'deploy', why: '低层的 parquet/file 与 pqarrow 是两个候选，但它同样把 arrow/compute 带进初始化，一个包就分配 568088 B，远超每个包 16 KiB 的额度，要豁免；没写适配器'}
     - {name: 'xitongsys/parquet-go', project: 'https://github.com/xitongsys/parquet-go', version: '1.6.2', lang: 'go', license: 'Apache-2.0', why: '2021-12 后没有发布与提交，停止维护'}
     - {name: 'parquet (arrow-rs)', project: 'https://github.com/apache/arrow-rs', version: '60.2.0', lang: 'rust', license: 'Apache-2.0', why: '每个单元格要从 WASM 或 cgo 交回 Go，跨边界比解码一个值贵；整个文件进出 WASM 内存还要复制'}
     - {name: 'parquet-java', project: 'https://github.com/apache/parquet-java', version: '1.18.2', lang: 'java', license: 'Apache-2.0', why: '规范作者的参照实现；要 JVM 与 Hadoop 依赖，部署成本不相称；参照由 pyarrow 担着'}

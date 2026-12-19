@@ -5,8 +5,9 @@ go 1.27.5
 replace github.com/ZhijieGears/tablefile => ../
 
 require (
+	github.com/Altitud-Studio-S-L-U/wildcsv v0.1.0
 	github.com/ZhijieGears/devkit/go v0.17.0
-	github.com/ZhijieGears/gearkit/go v0.9.1-0.20261219045816-e866f9d5b465
+	github.com/ZhijieGears/gearkit/go v0.10.0
 	github.com/ZhijieGears/tablefile v0.0.0
 	github.com/apache/arrow-go/v18 v18.9.0
 	github.com/linkedin/goavro/v2 v2.15.0

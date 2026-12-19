@@ -12,6 +12,7 @@
 
 ## 不可信的输入与限额
 
+- 不可信输入的语料在 `tests/data/hostile`（parquet-testing 的 bad_data、arrow-testing 的 clusterfuzz 用例、Avro 的必须拒绝的向量，来源与许可在 `sources.json`）：每个都读成一个结果，不出错、不崩溃。
 - 文件从谁那里来都可能：读不了的文件是正常的结果（`valid: false` 与问题），坏在里面的地方报出位置、读下去；错误只有处理不了的请求（`gear.invalid_request`）与时间用完（`gear.timeout`，读循环每一千条查一次截止时间）。
 - 限额在 `gear.yaml` 的 `config.limits`（契约的 `info.description` 列出默认值）：文件大小、一个字段、字段数、嵌套深度、一次回答的格子数、问题数、解压与解码的字节、探测读的样本。Parquet 在解码之前先读每页的页头，按声明的大小扣预算，解压按声明的大小封顶（解压炸弹不会被展开）；Arrow 经有预算的分配器；Avro 块的声明大小与解压后的大小一起封顶。
 - **大文件怎样到达**：现在文件以 base64 放在请求里（不超过 `file_bytes`，最大 1 GiB），读按窗口分页、内存只随一页增长。核心从 `io.Reader` 按 64 KiB 块读（`ops.CountRecords` 与 `TestStreamingKeepsMemoryBounded`：读约 190 MB 的流，测试限它的堆增长在 16 MiB 以内），所以以后按引用传的文件（文件存储的短期链接，与 [dataprep #2](https://github.com/ZhijieGears/dataprep/issues/2) 是同一个未决问题）只要把读者换成按范围读的 `io.Reader`；CSV 的 `next` 已经给出下一页开始的字节偏移。
@@ -45,11 +46,11 @@
 结论（各项数字与五类候选见 [`candidates.yaml`](candidates.yaml)）：
 
 - **只有自己写的实现通过适配、不计时的部分**（适配已定，不测）：
-  - CSV 流式读、写：Go 里能进程内用的只有 `encoding/csv` 一系，它只认双引号、没有转义符与位置，同一批用例读只过 3/23、写 0/6；别的语言的实现要逐格跨边界交回 Go，跨一次比解析一格还贵。
+  - CSV 流式读、写：`encoding/csv` 只认双引号、没有转义符与位置，读只过 3/23、写 0/6；wildcsv 读 20/23，引号后跟文字、未闭合的引号是读不下去的错误，也没有写入；别的语言的实现要逐格跨边界交回 Go，跨一次比解析一格还贵。
   - Parquet 读、写：apache/arrow-go 的 pqarrow 读 parquet-testing 的 17 个文件 14 个一致，但初始化分配约 1.1 MB（超过 gearcheck 的总额度）并带进 gRPC；xitongsys/parquet-go 停止维护。页用 parquet-go/parquet-go 读写，模式映射、记录拼装与限额自己写；读出的格子与 pyarrow 26.0.1 逐个一致，写出的文件 pyarrow 读回一致。
   - Arrow IPC：apache/arrow-go 是 Go 里唯一的实现，自己写的建在它上面。
   - Avro：容器与二进制编码自己写。twmb/avro 把 map 当 Go 的 map，条目顺序随机，同一张表每次写出不同的字节（补了一个乱序 map 的用例，它只过 1/5）；hamba/avro 有三个未修的漏洞，local-timestamp 按主机时区换算；linkedin/goavro 不认 local-timestamp 与 zstd。
-- **要计时的部分**（按识别率比）：字符集探测（自己写 29/29，chardetng 28/29，chardet 27/29，charset-normalizer 25/29，wlynxg/chardet 21/29），CSV 方言探测（自己写 29/29，clevercsv 26/29，csv.Sniffer 26/29）。读数等量过再写。
+- **要计时的部分**（按识别率比）：字符集探测（自己写 29/29，chardetng 28/29，chardet 27/29，charset-normalizer 25/29，wlynxg/chardet 21/29），CSV 方言探测（自己写、wildcsv、csv-nose 都是 29/29，clevercsv、csv.Sniffer 26/29）。读数等量过再写。
 - **什么时候该复测**：Go、parquet-go、arrow-go 或 twmb/avro 换大版本，或 chardetng、clevercsv 有新版本时；pyarrow、fastavro 换大版本时重跑 `tests/sources/reference.sh` 再看差别。
 
 用 devkit 的 `gearbench` 量（用法与 `bench/` 的约定见 devkit 的 README），原始输出在 `bench/results/`；报“可以测了”之前跑 `gearbench -check <部分名>…`。`bench/` 的分工：
@@ -58,7 +59,7 @@
 - `bench/adapt/<候选>`：每个候选怎样调，`Prepare(用例) 输入` 与 `Run(输入) 结果`；计时的只有 `Run`。
 - `bench/compare/parts.go`：每个部分的 `Part` 与候选；判定（`Check`）按部分：字符集按解出的文字，方言按分隔符、表头与引号，表按格子。
 - `bench/footprint/<程序>/main.go`：每个计时的候选一个常驻内存程序，`baseline` 什么都不带。
-- `bench/native.yaml`：别的语言按原生方式量的候选：chardetng（`bench/native/chardetng`，Rust，`Cargo.lock` 钉住），charset-normalizer、chardet、clevercsv、csv.Sniffer（`bench/native/detect.py`，`uv` 钉住版本）。
+- `bench/native.yaml`：别的语言按原生方式量的候选：chardetng（`bench/native/chardetng`，Rust，`Cargo.lock` 钉住），charset-normalizer、chardet、clevercsv、csv.Sniffer（`bench/native/detect.py`，`uv` 钉住版本），csv-nose（`bench/native/csvnose`，Rust）。
 
 ## 版本
 
